@@ -16,8 +16,10 @@
 
 For example: Say there was an issue number 123 titled _Foo does not work_. The branch name should be `issue-123-fix-foo` and the title of the commit should be _Fix foo in case of bar (resolves #123)_. 
 
-9. Until the PR is merged it should be continually rebased by the author on top of master.
+9. We distinguish between author (the person filing the PR) and reviewer (the person to which the PR is assigned). Only the reviewer of a PR can merge it.
 
-10. We distinguish between author (the person filing the PR) and reviewer (the person to which the PR is assigned). Only the reviewer of a PR can merge it.
+10. Until the PR is merged it should be continually rebased by the author on top of master.
 
-11. Multi-author PRs can have more than one commit. They must *not* be rebased because that would create havoc for the other contributors. To keep a multi-author PR up-to-date with master, merge from master instead of rebasing on top of master. A PR starts off as single-author and can be changed to multi-author upon request via comment (typically by the reviewer) in the PR. The author of a single-author has to explicitly grant the request. Before the PR is merged, it may transition back to single-author mode, again via comment request in the PR. Every contributor has to acknowledge the request after making sure they don't have any unpushed changes they care about. This is necessary because a single-author PR can be rebased and rebasing would make it hard to integrate these unpushed commits.
+11. Multi-author PRs can have more than one commit. They must *not* be rebased because that would create havoc for the other contributors. To keep a multi-author PR up-to-date with master, merge from master instead of rebasing on top of master. A PR starts off as single-author and can be changed to multi-author upon request via comment (typically by the reviewer) in the PR. The author of a single-author has to explicitly grant the request. Before the PR is merged, it may transition back to single-author mode, again via comment request in the PR. Every contributor to the PR has to acknowledge the request after making sure they don't have any unpushed changes they care about. This is necessary because a single-author PR can be rebased and rebasing would make it hard to integrate these unpushed commits.
+
+12. PRs that address multiple issues use the `(resolves #123, resolves#234)` suffix in the PR's title. Those PRs can and should contain multiple commits, each commit's message referencing the specific issue(s) it addresses. We may or may not squash the commits in those PRs.
