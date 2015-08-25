@@ -6,11 +6,11 @@
 
 4. PRs are built automatically by Jenkins.
 
-5. Ideally, a PR should contain a single commit that addresses a single, specific issue.
+5. Ideally, a PR should contain a single commit that addresses a single, specific issue. Rebasing and squashing can be used to achieve that goal, but read the section on _multi-author_ PRs below.
 
-6. The branch name for a PR starts with `issue-` followed by the issue number, followed by a short, snake-case description of the change. There can be many open PRs with their associated branches at any given point in time and this convention ensures that we can easily identify branches. 
+6. The branch name for a PR starts with `issue-` followed by the issue number, followed by a short, snake-case description of the change. There can be many open PRs with their associated branches at any given point in time and this convention ensures that we can easily identify branches.
 
-7. **The commit message of the first commit in a PR needs to end in `(resolves #` followed by the issue number followed by `)`.**
+7. The commit message of the first commit in a PR needs to end in `(resolves #` followed by the issue number followed by `)`.
 
 8. The title of the PR needs to have the same `(resolves #...)` suffix as the commit message. This enables Waffle to stack the PR and the associated issue. GitHub automatically  pre-populates the title of the PR with the message of the first commit in the PR.
 
