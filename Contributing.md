@@ -1,6 +1,6 @@
 1. We use PRs for every change, except truly trivial ones. 
 
-2. The commit message of direct commits to master must end in `(resolves #` followed by the issue number followed by `)`.** 
+2. The commit message of direct commits to master must end in `(resolves #` followed by the issue number followed by `)`.
 
 3. We strive to never break the build on master.
 
@@ -8,7 +8,7 @@
 
 5. Ideally, a PR should contain a single commit that addresses a single, specific issue. Rebasing and squashing can be used to achieve that goal, but read the section on _multi-author_ PRs below.
 
-6. The branch name for a PR starts with `issue-` followed by the issue number, followed by a short, snake-case description of the change. There can be many open PRs with their associated branches at any given point in time and this convention ensures that we can easily identify branches.
+6. The branch name for a PR starts with `issues/` followed by the issue number (or numbers separated by dash), followed by a short, snake-case description of the change. There can be many open PRs with their associated branches at any given point in time and this convention ensures that we can easily identify branches.
 
 7. The commit message of the first commit in a PR needs to end in `(resolves #` followed by the issue number followed by `)`.
 
