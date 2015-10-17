@@ -14,7 +14,7 @@
 
 8. The title of the PR needs to have the same `(resolves #...)` suffix as the commit message. This enables Waffle to stack the PR and the associated issue. Fortunately, GitHub automatically pre-populates the title of the PR with the message of the first commit in the PR, so this isn't additional work.
 
-For example: Say there was an issue number 123 titled _Foo does not work_. The branch name should be `issue/123-fix-foo` and the title of the commit should be _Fix foo in case of bar (resolves #123)_. 
+For example: Say there was an issue number 123 titled _Foo does not work_. The branch name should be `issues/123-fix-foo` and the title of the commit should be _Fix foo in case of bar (resolves #123)_. 
 
 9. We distinguish between author (the person filing the PR) and reviewer (the person to which the PR is assigned). Only the reviewer of a PR can merge it.
 
