@@ -15,3 +15,5 @@
    just less efficient if the log level set above info. String interpolation isn't exactly cheap so its desirable to only do it if the log message is actually delivered.
 
 * Don't waste pixels, use single-quoted strings by default.
+
+* No need to call `threading.Queue.task_done()` unless you intend to call `join()` on that queue. Note that `threading.Queue.join()` is different from `threading.Thread.join()`. 
