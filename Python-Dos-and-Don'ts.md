@@ -14,4 +14,4 @@
 
    just less efficient, if the log level set above info.
 
-* Don't waste pixel, use single-quoted strings.
+* Don't waste pixels, use single-quoted strings by default.
