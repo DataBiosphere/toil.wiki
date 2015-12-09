@@ -16,4 +16,37 @@
 
 * Don't waste pixels, use single-quoted strings by default.
 
-* No need to call `threading.Queue.task_done()` unless you intend to call `join()` on that queue. Note that `threading.Queue.join()` is different from `threading.Thread.join()`. 
+* No need to call `threading.Queue.task_done()` unless you intend to call `join()` on that queue. Note that `threading.Queue.join()` is different from `threading.Thread.join()`.
+
+* Avoid backslash for line continuations. Python can infer a line continuation if it occurs within a balanced construct like parentheses, braces and brackets. I sometimes even introduce an otherwise redundant pair of parens if that lets me avoid backslashes. So don't
+
+  ```
+  log( "Bla, bla, bla %s %s %s", foo, \
+       bar, \
+       ding )
+  ```
+
+  but do
+
+  ```
+  log( "Bla, bla, bla %s %s %s", foo,
+       bar,
+       ding )
+
+  ```
+
+  And don't
+
+  ```
+  from germany import bmw, \
+      mercedes, \
+      audi
+  ```
+  
+  but do
+
+  ```
+  from germany import (bmw,
+      mercedes, 
+      audi)
+  ```
