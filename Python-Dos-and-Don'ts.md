@@ -25,7 +25,8 @@ Document the non-obvious. Don't document the how, do document the why. Recently 
   from toil_scripts.batch_alignment.bwa_alignment import docker_call
   ```
 
-#### Don't use ASCII art for decorative purposes.
+#### Don't use ASCII art for decorative purposes
+
   ```
   #############################
   # Look at me, look at me!!! #
