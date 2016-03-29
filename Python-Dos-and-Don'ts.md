@@ -33,9 +33,13 @@ Document the non-obvious. Don't document the how, do document the why. Recently 
   ```
   When I say that writing good software is an art, I don't mean that.
 
-#### Don't waste pixels, use single-quoted string literals by default. Use double-quoted string literals if the string value contains single quotes.
+#### Don't waste pixels, …
 
-#### Avoid backslash for line continuations. Python can infer a line continuation if it occurs within a balanced construct like parentheses, braces and brackets. I sometimes even introduce an otherwise redundant pair of parens if that lets me avoid backslashes. So don't
+… use single-quoted string literals by default. Use double-quoted string literals if the string value contains single quotes.
+
+#### Avoid backslash for line continuations
+
+Python can infer a line continuation if it occurs within a balanced construct like parentheses, braces and brackets. I sometimes even introduce an otherwise redundant pair of parens if that lets me avoid backslashes. So don't
 
   ```
   log( "Bla, bla, bla %s %s %s", foo, \
@@ -68,7 +72,9 @@ Document the non-obvious. Don't document the how, do document the why. Recently 
       audi)
   ```
 
-#### When iterating a dictionary d, don't
+#### When iterating a dictionary d, …
+
+… don't
 
   ```
   for k in d:
