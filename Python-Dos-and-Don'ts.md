@@ -1,14 +1,65 @@
+#### Don't piggy-back resource deallocation
+
+For things that require closing/shutdown/cleanup, slavishly follow this schema:
+
+```Python
+thing = Thing()
+try:
+    thing.doIt()
+finally:
+    thing.shutdown()
+```
+
+If you have two things, nest this structure:
+
+```Python
+thing1 = Thing1()
+try:
+    thing2 = Thing2()
+    try:
+        thing1.doIt()
+        thing2.doIt()
+    finally:
+        thing2.shutdown()
+finally:
+    thing1.shutdown()
+```
+
+Do not piggy-back, the following is broken:
+
+```Python
+thing1 = Thing1()
+thing2 = Thing2()
+try:
+    thing1.doIt()
+    thing2.doIt()
+finally:
+    thing2.shutdown()
+    thing1.shutdown()
+```
+
+If thing2 fails (raises an exception) to initialize or shutdown, thing1 isn't shutdown. That may be what you want but if it is, you need to document the intent as this is an uncommon scenario.
+
+If the nesting annoys you (as it should), make Thing1 and Thing2 context managers and use them like this:
+
+```Python
+with Thing1() as thing1:
+    with Thing2() as thing2:
+        thing1.doIt()
+        thing2.doIt()
+```
+
 #### Don't use `format()` or `%` to format log messages
 
 The logger's `debug()`, `info()`, `warn()`, etc. methods are all variadic, and the extra arguments will be interpolated into the log message. IOW, 
 
-  ```
+  ```Python
   logger.info('Hello, %s' % world)
   ```
 
   is equivalent to
 
-  ```
+  ```Python
   logger.info('Hello, %s', world)
   ```
 
@@ -17,7 +68,7 @@ The logger's `debug()`, `info()`, `warn()`, etc. methods are all variadic, and t
 #### Don't document the obvious
 
 Document the non-obvious. Don't document the how, do document the why. Recently came across this:
-  ```
+  ```Python
   # toil imports
   from toil.job import Job
 
@@ -27,7 +78,7 @@ Document the non-obvious. Don't document the how, do document the why. Recently 
 
 #### Don't use ASCII art for decorative purposes
 
-  ```
+  ```Python
   #############################
   # Look at me, look at me!!! #
   #############################
@@ -42,7 +93,7 @@ Document the non-obvious. Don't document the how, do document the why. Recently 
 
 Python can infer a line continuation if it occurs within a balanced construct like parentheses, braces and brackets. I sometimes even introduce an otherwise redundant pair of parens if that lets me avoid backslashes. So don't
 
-  ```
+  ```Python
   log( "Bla, bla, bla %s %s %s", foo, \
        bar, \
        ding )
@@ -50,7 +101,7 @@ Python can infer a line continuation if it occurs within a balanced construct li
 
   but do
 
-  ```
+  ```Python
   log( "Bla, bla, bla %s %s %s", foo,
        bar,
        ding )
@@ -59,7 +110,7 @@ Python can infer a line continuation if it occurs within a balanced construct li
 
   And don't
 
-  ```
+  ```Python
   from germany import bmw, \
       mercedes, \
       audi
@@ -67,7 +118,7 @@ Python can infer a line continuation if it occurs within a balanced construct li
   
   but do
 
-  ```
+  ```Python
   from germany import (bmw,
       mercedes, 
       audi)
@@ -77,14 +128,14 @@ Python can infer a line continuation if it occurs within a balanced construct li
 
 … don't
 
-  ```
+  ```Python
   for k in d:
       stuff(k, d[k])
   ```
 
   but do 
 
-  ```
+  ```Python
   for k,v in k.iteritems():
      stuff(k,v)
   ```
