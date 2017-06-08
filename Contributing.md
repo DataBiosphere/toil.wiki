@@ -1,3 +1,3 @@
 Before proposing a pull request, please read our [Contributor's Guide][1].
 
-  [1]: https://toil.readthedocs.io/en/latest/contributing/pull-requests.html "Toil Contributor's Guide"
+  [1]: https://toil.readthedocs.io/en/latest/contributing/contributing.html#contributing "Toil Contributor's Guide"
