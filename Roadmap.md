@@ -1,0 +1,28 @@
+This page captures the goals of the Toil workflow engine project. These are divided into three categories based on when they will be addressed. Given that the project advances thanks to a team of mostly students and external collaborators, these are only rough estimates.
+
+Feedback is welcome. Every effort will be made to put resources on any critical goals.
+
+# Near Term (In Progress)       
+* Improve the documentation.
+* Improve the release process.
+* Bring CWL support up to 100%.
+* WDL support.
+* Python 3 support.
+* Better local testing.
+
+# Medium Term (~ 6-month goals)
+* Run Toil within Popper. 
+* Improve the user experience.
+* Update the Azure jobStore.
+* Add an Azure provisioner.
+* Switch to Travis.
+* Improve provisioning (e.g. Ansible).
+* Add a linter
+* Add a code coverage tool.
+* Organize tests.
+
+# Long Term
+* Google Cloud provisioner.
+* Singularity support.
+* Uniform configuration (i.e. not just environment variables).
+* A web UI.
