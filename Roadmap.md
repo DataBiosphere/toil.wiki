@@ -6,12 +6,12 @@ Feedback is welcome. Every effort will be made to put resources on any critical 
 * Improve the documentation.
 * Improve the release process.
 * Bring CWL support up to 100%.
-* WDL support.
+* Basic WDL support.
 * Python 3 support.
 * Better local testing.
+* Run Toil within Popper (https://cross.ucsc.edu/tag/popper/).
 
 # Medium Term (~ 6-month goals)
-* Run Toil within Popper. 
 * Improve the user experience.
     * Change the thread pool model to improve single machine usage.
     * Better feedback (error messages, logging).
