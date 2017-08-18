@@ -31,3 +31,4 @@ Feedback is welcome. Every effort will be made to put resources on any critical 
 * Singularity support.
 * Uniform configuration (i.e. not just environment variables).
 * Add management and monitoring UIs.
+* TES support
