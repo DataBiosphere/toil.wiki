@@ -24,6 +24,7 @@ Feedback is welcome. Every effort will be made to put resources on any critical 
     * Add a code coverage tool.
     * Organize tests.
     * Better access to tests for external developers.
+    * Turn off or remove forking to enable easier debugging.
 * Better track versions of specifications (e.g. CWL, WDL) and dependencies.
 
 # Long Term
