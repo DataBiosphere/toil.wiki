@@ -6,7 +6,7 @@ In practice, lower target times mean faster, more parallelized runs with more la
 
 **NodeReservation Object:** Represents a series of Shape objects, with each Shape object representing the resources used for a reserved portion of time on a given instance.  This list is linear in time, so self.Shape represents the current reservation object, and self.nReservation represents the resources that will be used next for a different length of time.  To move through this list, self.nReservation is called recursively to fetch each reservation in order.
 
-**ClusterScaler:** Manages automatically scaling the number of worker nodes.  Calls the batch system to add or delete nodes.  This is run with the ScalerThread wrapper as a Thread.  It periodically runs a "check" on the batch every config.scaleInterval and calls on the provisioner to add, delete, ignore, unignore nodes as appropriate.
+**ClusterScaler:** Manages automatically scaling the number of worker nodes.  Calls the batch system to add or delete nodes.  This is run with the ScalerThread wrapper as a Thread.  It periodically runs a "check" on the batch every config.scaleInterval and calls on the provisioner to add or delete nodes as appropriate.  This will ignore or unignore nodes and generally keeps track of the queue, what jobs are completed, and what is currently running.
 
 **ScalerThread:** Wraps the ClusterScaler as a thread.
 
