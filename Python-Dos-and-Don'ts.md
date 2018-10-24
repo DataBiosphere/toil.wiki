@@ -149,7 +149,7 @@ Python can infer a line continuation if it occurs within a balanced construct li
 
 Use threading.Event only if you need to efficiently block on the event to occur. Otherwise use a simple bool variable. The GIL takes care of the rest.
 
-#### Minimize the body of `try:`, maximize the specificity of the exception type in `except:`
+#### Minimize the body of `try:`, maximize the specificity of `except:`
 
 Don't
 
