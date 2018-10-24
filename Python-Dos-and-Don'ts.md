@@ -148,3 +148,29 @@ Python can infer a line continuation if it occurs within a balanced construct li
 #### Don't use threading.Event to signal boolean conditions between threads
 
 Use threading.Event only if you need to efficiently block on the event to occur. Otherwise use a simple bool variable. The GIL takes care of the rest.
+
+#### Minimize the body of `try:`, maximize the specificity of the exception type in except:
+
+Don't
+
+```
+try:
+   d2 = d1[k1]
+   x = d2[k2]
+except:
+   log.warning('…')
+```
+
+but do
+
+
+```
+try:
+   d2 = d1[k1]
+except KeyError:
+   log.warning('…')
+else:
+   x = d2[k2]
+```
+
+Here the invariant is that if the first lookup succeeds so must the second. The first version does not enforce that invariant. The second version does. The first version would swallow a violation of the invariant because the body incorporates both look-ups.  It also swallows other potential issues because the except clause is too broad.
