@@ -139,7 +139,7 @@ sudo shutdown -r now
 
 Then when it came back up I unpaused it in the Gitlab web interface, and it started running jobs. A few jobs failed, and to debug them I set the docker image to the `vg_ci_prebake` that vg uses (to provide packages like `python-virtualenv`) and added `python3-dev` to the packages that that image carries.
 
-# Docker Maintainance
+# Docker Maintenance
 
 To make more changes to the image, commit to https://github.com/vgteam/vg_ci_prebake and Quay will automatically rebuild it. If you don't have rights to do that and don't want to wait around for a PR, clone the repo, edit it, and make a new Quay project to build your own version.
 
