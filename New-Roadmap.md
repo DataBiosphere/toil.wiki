@@ -1,8 +1,12 @@
-- [ ] Enable AWS Testing in Gitlab
-- [ ] Enable Google Testing in Gitlab
-- [ ] Azure Testing is Off, Change Documentation
-- [ ] Check Batch System Testing (I Believe Most of this is Not Being Tested ATM)
-  - [ ] Ask Hannes about the Old Setup?
+- [ ] Add in Missing CWL Options
+- [ ] Get back into bcbio with current cwltool support
+- [ ] No Test Left Behind
+  - [ ] Finish auto-scaling tester
+  - [ ] Enable AWS Testing in Gitlab
+  - [ ] Enable Google Testing in Gitlab
+  - [ ] Azure Testing is Off, Change Documentation
+  - [ ] Check Batch System Testing (I Believe Most of this is Not Being Tested ATM)
+    - [ ] Ask Hannes about the Old Setup?
 - [ ] Shore Up Function Coverage by Adding More Testing
   - [ ] Prioritize the Least Covered Portions of Code First
   - [ ] Adding Tests May or May Not Involve Refactoring the Tests and/or Source
@@ -10,16 +14,13 @@
   - [ ] Create or Post Existing User-Friendly Tutorials on Cactus and VG in the Toil Docs
   - [ ] Look at Long Running Tests and See if They Can't Be Made Shorter
   - [ ] Delete Redundant Tests
-- [ ] Delete `contrib/azure`?
 - [ ] Update Versions
   - [ ] Ubuntu -> 18
   - [ ] Update CoreOS (Consider UbuntuCore?)
   - [ ] Cloud-config Moved to Ignition
   - [ ] Python Library Dependencies
 - [ ] Decide When/Whether to Drop python2.7 and Go Only python3 (Should be Coordinated with Michael Crusoe if/when they/we do this)
-- [ ] Update CWL
-  - [X] Version and Hash to Support their Conformance Tests
-  - [ ] Add in Missing Options
+  - Probably after Python2.7 goes out of support
 
 
 "Nice Things"
