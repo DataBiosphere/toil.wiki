@@ -18,7 +18,7 @@
   - [ ] Python Library Dependencies
 - [ ] Decide When/Whether to Drop python2.7 and Go Only python3 (Should be Coordinated with Michael Crusoe if/when they/we do this)
 - [ ] Update CWL
-  - [ ] Version and Hash to Support their Conformance Tests
+  - [X] Version and Hash to Support their Conformance Tests
   - [ ] Add in Missing Options
 
 
