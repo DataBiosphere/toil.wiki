@@ -1,4 +1,4 @@
-- [] Enable AWS Testing in Gitlab
+- [ ] Enable AWS Testing in Gitlab
 - [] Enable Google Testing in Gitlab
 - [] Azure Testing is Off, Change Documentation
 - [] Check Batch System Testing (I Believe Most of this is Not Being Tested ATM)
