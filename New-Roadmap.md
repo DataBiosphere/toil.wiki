@@ -1,0 +1,34 @@
+- [] Enable AWS Testing in Gitlab
+- [] Enable Google Testing in Gitlab
+- [] Azure Testing is Off, Change Documentation
+- [] Check Batch System Testing (I Believe Most of this is Not Being Tested ATM)
+  - [] Ask Hannes about the Old Setup?
+- [] Shore Up Function Coverage by Adding More Testing
+  - [] Prioritize the Least Covered Portions of Code First
+  - [] Adding Tests May or May Not Involve Refactoring the Tests and/or Source
+  - [] Add Scripts for Beefier Scale Tests (Cactus + VG) to be Run Every 1 to 2 Month(s)
+  - [] Create or Post Existing User-Friendly Tutorials on Cactus and VG in the Toil Docs
+  - [] Look at Long Running Tests and See if They Can't Be Made Shorter
+  - [] Delete Redundant Tests
+- [] Delete `contrib/azure`?
+- [] Update Versions
+  - [] Ubuntu -> 18
+  - [] Update CoreOS (Consider UbuntuCore?)
+  - [] Cloud-config Moved to Ignition
+  - [] Python Library Dependencies
+- [] Decide When/Whether to Drop python2.7 and Go Only python3 (Should be Coordinated with Michael Crusoe if/when they/we do this)
+- [] Update CWL
+  - [] Version and Hash to Support their Conformance Tests
+  - [] Add in Missing Options
+
+
+"Nice Things"
+- [] Fix Google Jobstore
+- [] Single-Line Run Command for Launching a Cluster (would also likely benefit from a config file)
+- [] Replace simpleDB (dynamoDB?)
+- [] WDL Beta
+  - [] New Arch with Bash Scripting
+  - [] Conformance Tests (Separate Repo like the CWL Peeps?)
+  - [] Linter
+  - [] Update Grammar File
+- [] Clean Up Leftover Test Cruft in AWS (Daemon??)
