@@ -34,9 +34,8 @@
 
 1. Tag that image with latest and 1.2.0 on quay.io.
 
-1. PyPI (**WARNING: This step cannot be redone.):
+1. **PyPI** - **WARNING: This step cannot be redone!  Make sure that the proper credentials are in `~/.pypirc`:
 
-        Make sure that the proper credentials are in ~/.pypirc.
         pip install setuptools --upgrade
         python setup.py egg_info sdist bdist_egg upload
         pip install wheel twine
@@ -45,10 +44,9 @@
 
 1. In a direct edit to the `releases/1.2.x` branch on GitHub, bump project version from `1.2.0` to `1.2.1a1` in `version_template.py`.
 
-1. On http://readthedocs.org/projects/toil/:
+1. On http://readthedocs.org/projects/toil/, from admin/versions, set version `1.2.0` to active and build it (click Submit).
 
-        From admin/versions, set version `1.2.0` to active and build it (click Submit).
-        In admin/advanced, set `1.2.0` to be the default version.
+1. On http://readthedocs.org/projects/toil/, in admin/advanced, set `1.2.0` to be the default version.
 
 1. In GitHub, go to settings/branches and add `releases/1.2.x` as a protected branch if it is not already.
 
