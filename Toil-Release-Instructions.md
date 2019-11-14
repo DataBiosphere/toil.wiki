@@ -34,9 +34,7 @@
 
 1. Tag that image with latest and 1.2.0 on quay.io.
 
-1. **PyPI** - **WARNING**: This step cannot be redone!
-
-First make sure that the proper credentials are in `~/.pypirc`, then:
+1. **PyPI** - **WARNING**: This step cannot be redone!  First make sure that the proper credentials are in `~/.pypirc`, then:
 
         pip install setuptools --upgrade
         python setup.py egg_info sdist bdist_egg upload
