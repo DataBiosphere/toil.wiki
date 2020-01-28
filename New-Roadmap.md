@@ -1,12 +1,9 @@
 - [ ] Add in Missing CWL Options
-- [ ] Get back into bcbio with current cwltool support
 - [ ] No Test Left Behind
   - [ ] Finish auto-scaling tester
   - [ ] Enable AWS Testing in Gitlab
   - [ ] Enable Google Testing in Gitlab
-  - [ ] Azure Testing is Off, Change Documentation
-  - [ ] Check Batch System Testing (I Believe Most of this is Not Being Tested ATM)
-    - [ ] Ask Hannes about the Old Setup?
+  - [ ] Enable Batch System Testing in Gitlab
 - [ ] Shore Up Function Coverage by Adding More Testing
   - [ ] Prioritize the Least Covered Portions of Code First
   - [ ] Adding Tests May or May Not Involve Refactoring the Tests and/or Source
