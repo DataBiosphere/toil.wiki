@@ -1,6 +1,83 @@
-I have set up an autoscaling Gitlab runner, like vg uses, to run multiple tests in parallel.
+# Kubernetes-based setup
 
-# Setup
+Since we were spending too much money with out [AWS-based CI setup](#Old-AWS-Based-Setup), I deployed a new set of autoscaling Gitlab runners on our Kubernetes cluster, the compute for which we buy in bulk at a lower cost.
+
+To do this, I followed [this tutorial on how to do it using a Helm chart](https://docs.gitlab.com/runner/install/kubernetes.html). This is pretty easy with Helm 3, since Helm doesn't actually need to be pre-installed on the cluster. The main problems come from the lack of ability to make arbitrary configuration changes; you can only do what the chart supports.
+
+The basic structure is the same as in the AWS deployment: a persistent runner runs (this time as a Kubernetes pod), signs up to do jobs, and then runs the jobs in their own containers (this time as Kubernetes pods).
+
+With this setup, the `ENTRYPOINT` of the Docker container that the `.gitlab-ci.yml` file asks to run in never runs, so I made some changes to `quay.io/vgteam/dind` and `quay.io/vgteam/vg_ci_prebake` to provide `startdocker` and `stopdocker` commands to start/stop the daemon in the container. I added these to the `.gitlab-ci.yml` of Toil:
+
+```
+image: quay.io/vgteam/vg_ci_prebake:latest
+
+before_script:
+  - startdocker || true
+...
+
+after_script:
+  - stopdocker || true
+```
+
+Unfortunately, for reasons I have not yet been able to work out, **starting Docker this way in a Kubernetes container requires the container to be privileged**. When starting via the `ENTRYPOINT` on ordinary non-Kubernetes Docker this isn't the case, so in theory we should be able to overcome it, but I just gave up and let the containers run as privileged, which we can do on our own cluster.
+
+I also had to adjust the Toil tests to not rely on having AWS access via an IAM role assigned to the hosting instances. The Kubernetes pods don't run on machines with IAM roles that they can use, but there's also no way to tell Gitlab to mount the Kubernetes secret we usually use for AWS access inside the CI jobs' containers. I switched everything to use Gitlab-managed secret credential files instead, both for AWS access to actually test AWS, and for the credentials we formerly kept in the AWS secrets manager.
+
+To actually set up the Gitlab runner, I grabbed the runner registration token for the Gitlab entity I wanted to own the runner (in this case, the DataBiosphere organization) and made a `values.yml` file with it to configure the Helm chart:
+
+```
+cat >values.yml <<EOF
+imagePullPolicy: Always
+gitlabUrl: "https://ucsc-ci.com/"
+runnerRegistrationToken: "!!!PASTE_TOKEN_HERE!!!"
+concurrent: 10
+checkInterval: 30
+rbac:
+  create: false
+  serviceAccountName: toil-svc
+runners:
+  image: "quay.io/vgteam/vg_ci_prebake"
+  privileged: true
+  pollTimeout: 86400
+  outputLimit: 40960
+  namespace: toil
+  serviceAccountName: toil-svc
+  builds:
+    cpuLimit: 4000m
+    memoryLimit: 15Gi
+    cpuRequests: 4000m
+    memoryRequests: 15Gi
+  services:
+    cpuLimit: 4000m
+    memoryLimit: 15Gi
+    cpuRequests: 4000m
+    memoryRequests: 15Gi
+EOF
+```
+
+I upped the `pollTimeout` substantially from what was given in the tutorial, because the runner isn't clever enough to work out when the Kubernetes cluster is busy. It will happily sign up for 10 jobs at once from Gitlab, and then not be able to get any of its pods to start because there's no room. Upping the timeout lets it wait for a long time with the pods in Kubernetes' queue.
+
+After making the `values.yml` file, I used Helm 3 to deploy:
+
+```
+helm install --namespace toil gitlab-toil-kubernetes-runner -f values.yml gitlab/gitlab-runner
+```
+
+For this to work, I had to have access to create `configmaps` resources on the cluster, which Erich hadn't granted yet.
+
+I had to tweak the `values.yml` a few times to get it working. To apply the changes, I ran:
+
+```
+helm upgrade --recreate-pods --namespace toil gitlab-toil-kubernetes-runner -f values.yml gitlab/gitlab-runner
+```
+
+Note that every time you do this (or the pod restarts) it registers a new runner with Gitlab and gets rid of the old one. So if you had it paused before, it will become unpaused and start running jobs.
+
+Also, to make this work, I had to get Erich to set a sensible default disk request and limit of 10 GB on the namespace. The Helm chart only allows you to set the CPU and memory requests and limits, and was using a disk limit of `500 Mi`, which was much too small. Unfortunately, this setting has to be configured at the namespace level, so it affects anything else in the namespace that doesn't specify its own disk request/limit. This setting is now configured on the `toil` and `vg` namespaces.
+
+# Old AWS-Based Setup
+
+I have set up an autoscaling Gitlab runner on AWS to run multiple tests in parallel.
 
 I am basically following the tutorial at https://docs.gitlab.com/runner/configuration/runner_autoscale_aws/
 
@@ -139,11 +216,11 @@ sudo shutdown -r now
 
 Then when it came back up I unpaused it in the Gitlab web interface, and it started running jobs. A few jobs failed, and to debug them I set the docker image to the `vg_ci_prebake` that vg uses (to provide packages like `python-virtualenv`) and added `python3-dev` to the packages that that image carries.
 
-# Docker Maintenance
+## Docker Maintenance
 
 To make more changes to the image, commit to https://github.com/vgteam/vg_ci_prebake and Quay will automatically rebuild it. If you don't have rights to do that and don't want to wait around for a PR, clone the repo, edit it, and make a new Quay project to build your own version.
 
-# Future Work
+## Future Work
 
 One change I have not yet made might be to set a high `output_limit` as described in https://stackoverflow.com/a/53541010 in case the CI logs get too long.
 
