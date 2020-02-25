@@ -15,7 +15,7 @@
    1. `git tag -a 'releases/1.2.0' -m 'release 1.2.0'`
    2. `git push origin releases/1.2.0`
    3. On GitHub create a release pointing to this tag. Include release notes giving an overview of bug fixes and new features in this release. Use the number of commits to master since the last release to see the changes. Note contributors.
-6. Push Docker
+6. Push Docker.
     1. `docker login quay.io`
     2. `export TOIL_DOCKER_REGISTRY=quay.io/ucsc_cgl`
     3. `export TOIL_DOCKER_NAME=toil`
