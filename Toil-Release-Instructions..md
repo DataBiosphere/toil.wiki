@@ -38,6 +38,6 @@
 
 0. PR the necessary changes to the 1.2.x branch, and test it.
 1. Create a fresh clone and switch to the branch `releases/1.2.x`.
-   1. `git clone https://github.com/BD2KGenomics/toil.git`
+   1. `git clone https://github.com/Databiosphere/toil.git`
    2. `git checkout releases/1.2.x`
 2. Do step #3 above and the following steps, using 1.2.1, instead of 1.2.0.
