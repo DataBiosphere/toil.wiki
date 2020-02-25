@@ -1,6 +1,6 @@
 1. Create a fresh clone and create branch `releases/1.2.x`:
 
-        git clone https://github.com/BD2KGenomics/toil.git
+        git clone https://github.com/Databiosphere/toil.git
         git checkout -b releases/1.2.x
         git push origin releases/1.2.x
 
@@ -10,10 +10,9 @@
 
 1. Build the updated branch from a fresh clone:
 
-        git clone https://github.com/BD2KGenomics/toil.git
+        git clone https://github.com/Databiosphere/toil.git
         git checkout releases/1.2.x
-        export BUILD_NUMBER=12345
-        virtualenv --system-site-packages --never-download venv
+        virtualenv --system-site-packages -p python3.6 --never-download venv
         . venv/bin/activate
         make prepare
         make develop extras=[all] (must be the same as the extras in Dockerfile.py)
@@ -54,7 +53,7 @@
 
 1. Create a fresh clone and switch to the branch `releases/1.2.x`:
 
-        git clone https://github.com/BD2KGenomics/toil.git
+        git clone https://github.com/Databiosphere/toil.git
         git checkout releases/1.2.x
 
 1. Do step #3 above and the following steps, using `1.2.1`, instead of `1.2.0`.
