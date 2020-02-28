@@ -1,5 +1,6 @@
 ## Maintainance:
 * Release on the 1st Wednesday of each month
+  * markd: does train leave the station model still make sense for Toil?
 
 ## Toil Roadmap Near-Term
 * More efficient kubernetes support
@@ -21,6 +22,7 @@
 * Automatic idle worker termination and fixes to ignored nodes.
 * Updates on caching (should we enable by default?).
 * Incorporate a cactus integration test to better support cactus
+* Improved ease of debugging
 ## Stretch Goals:
 * Google Support
 * Batch System Support
