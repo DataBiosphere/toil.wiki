@@ -1,9 +1,9 @@
 # Toil plans for 2020
 
-# Maintainance:
+## Maintainance:
 * Release on the 1st Wednesday of each month
 
-# Toil Roadmap Near-Term
+## Toil Roadmap Near-Term
  - [ ] More efficient kubernetes support
     * Host-path caching
     * Toil-integrated within-pod scheduler)
