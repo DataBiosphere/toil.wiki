@@ -8,6 +8,7 @@
         * Toil-integrated within-pod scheduler
 * More robust Kubernetes support
      * Handle Kubernetes communication timeouts without restarting the leader
+* Rework SingleMachineBarchSystem to eliminate thread limit exhaustion issues
 * CWL 1.1+ Support
     * 13 failing CWL 1.1 conformance tests currently
     * Conditional support (CWL 1.2)
