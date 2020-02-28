@@ -6,7 +6,7 @@
 ## Toil Roadmap Near-Term
 * More efficient kubernetes support
     * Host-path caching
-    * Toil-integrated within-pod scheduler)
+    * Toil-integrated within-pod scheduler
 * More robust Kubernetes support
      * Handle Kubernetes communication timeouts without restarting the leader
 * CWL 1.1+ Support
