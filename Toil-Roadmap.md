@@ -1,5 +1,3 @@
-# Toil plans for 2020
-
 ## Maintainance:
 * Release on the 1st Wednesday of each month
 
