@@ -13,7 +13,7 @@
     * 13 failing CWL 1.1 conformance tests currently
     * Conditional support (CWL 1.2)
     * Add Kaushik's conditional support tests
-# Toil Roadmap Long-Term
+## Toil Roadmap Long-Term
  - [ ] Move away from mesos before/as Ubuntu 16.04 goes out of support
      * probably in favor of auto-deployed Kubernetes somehow
  - [ ] Running in-house VG WDL workflows
@@ -22,7 +22,7 @@
  - [ ] Automatic idle worker termination and fixes to ignored nodes.
  - [ ] Updates on caching (should we enable by default?).
  - [ ] Incorporate a cactus integration test to better support cactus
-# Stretch Goals:
+## Stretch Goals:
  - [ ] Google Support
  - [ ] Batch System Support
  - [ ] Update boto libraries to boto3
