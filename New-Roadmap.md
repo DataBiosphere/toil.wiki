@@ -1,32 +1,39 @@
-- [ ] Add in Missing CWL Options
-- [ ] No Test Left Behind
-  - [ ] Finish auto-scaling tester
-  - [ ] Enable AWS Testing in Gitlab
-  - [ ] Enable Google Testing in Gitlab
-  - [ ] Enable Batch System Testing in Gitlab
-- [ ] Shore Up Function Coverage by Adding More Testing
-  - [ ] Prioritize the Least Covered Portions of Code First
-  - [ ] Adding Tests May or May Not Involve Refactoring the Tests and/or Source
-  - [ ] Add Scripts for Beefier Scale Tests (Cactus + VG) to be Run Every 1 to 2 Month(s)
-  - [ ] Create or Post Existing User-Friendly Tutorials on Cactus and VG in the Toil Docs
-  - [ ] Look at Long Running Tests and See if They Can't Be Made Shorter
-  - [ ] Delete Redundant Tests
-- [ ] Update Versions
-  - [ ] Ubuntu -> 18
-  - [ ] Update CoreOS (Consider UbuntuCore?)
-  - [ ] Cloud-config Moved to Ignition
-  - [ ] Python Library Dependencies
-- [ ] Decide When/Whether to Drop python2.7 and Go Only python3 (Should be Coordinated with Michael Crusoe if/when they/we do this)
-  - Probably after Python2.7 goes out of support
+# Toil plans for 2020
 
+# Maintainance:
+* Release on the 1st Wednesday of each month
 
-"Nice Things"
-- [ ] Fix Google Jobstore
-- [ ] Single-Line Run Command for Launching a Cluster (would also likely benefit from a config file)
-- [ ] Replace simpleDB (dynamoDB?)
-- [ ] WDL Beta
-  - [ ] New Arch with Bash Scripting
-  - [ ] Conformance Tests (Separate Repo like the CWL Peeps?)
-  - [ ] Linter
-  - [ ] Update Grammar File
-- [ ] Clean Up Leftover Test Cruft in AWS (Daemon??)
+# Toil Roadmap Near-Term
+ - [ ] More efficient kubernetes support
+    * Host-path caching
+    * Toil-integrated within-pod scheduler)
+ - [ ] More robust Kubernetes support
+     * Handle Kubernetes communication timeouts without restarting the leader
+ - [ ] CWL 1.1+ Support
+    * 13 failing CWL 1.1 conformance tests currently
+    * Conditional support (CWL 1.2)
+    * Add Kaushik's conditional support tests
+# Toil Roadmap Long-Term
+ - [ ] Move away from mesos before/as Ubuntu 16.04 goes out of support
+     * probably in favor of auto-deployed Kubernetes somehow
+ - [ ] Running in-house VG WDL workflows
+ - [ ] WDL compliance test suite
+ - [ ] Increase test coverage
+ - [ ] Automatic idle worker termination and fixes to ignored nodes.
+ - [ ] Updates on caching (should we enable by default?).
+ - [ ] Incorporate a cactus integration test to better support cactus
+# Stretch Goals:
+ - [ ] Google Support
+ - [ ] Batch System Support
+ - [ ] Update boto libraries to boto3
+ - [ ] Move from simpleDB to a better supported service
+ - [ ] More scalable Kubernetes support
+      * moving to watches
+      * handling more pods in queue than we can loop over before our continue tokens expire
+ - [ ] Restart/recovery improvements
+      * Changing CWL parameters
+      * Managing a failed task that cannot be recovered in a large pipeline
+      * Checkpointing
+ - [ ] Better support for heterogeneous tasks (e.g. customizing disk size per instance type, (maybe) FPGA support for DRAGEN).
+ - [ ] AWS custom/multi security group support
+ - [ ] AWS multi-zone support
