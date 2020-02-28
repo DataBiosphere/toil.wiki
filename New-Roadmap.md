@@ -12,7 +12,6 @@
 * CWL 1.1+ Support
     * 13 failing CWL 1.1 conformance tests currently
     * Conditional support (CWL 1.2)
-    * Add Kaushik's conditional support tests
 ## Toil Roadmap Long-Term
 * Move away from mesos before/as Ubuntu 16.04 goes out of support
      * probably in favor of auto-deployed Kubernetes somehow
