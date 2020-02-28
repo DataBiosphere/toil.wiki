@@ -14,6 +14,7 @@
     * 13 failing CWL 1.1 conformance tests currently
     * Conditional support (CWL 1.2)
 ## Toil Roadmap Long-Term
+* Reduce thread usage in singleMachine mode
 * Move away from mesos before/as Ubuntu 16.04 goes out of support
      * probably in favor of auto-deployed Kubernetes somehow
 * Running in-house VG WDL workflows
