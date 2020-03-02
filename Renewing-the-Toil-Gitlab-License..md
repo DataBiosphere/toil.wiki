@@ -10,6 +10,7 @@ If you did anyway, ignore what it says here:
 	If you have any questions, email the team at opensource@gitlab.com for assistance.
 
 And ignore what https://about.gitlab.com/solutions/open-source/program/ says:
+
 	Renewal process
 
 	    Please reach out to us via opensource@gitlab.com approximately one month before your license expires and let us know if there is anything that needs to be modified on your subscription.
