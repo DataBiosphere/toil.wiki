@@ -38,9 +38,12 @@ Implementation Time estimates are in engineering days and very back-of-the-envel
     * This is more of an ongoing task than clearly defined project.  
     * Adjust log levels based on experience.
     * Time estimate: not scoped yet
-1. Google Support
+
+## Contributions welcome
+
+1. Google Job Store Support
     * Time estimate: not scoped yet
-1. Batch System Support
+1. More/better HPC Queueing System Support
     * Time estimate: not scoped yet
 1. Update boto libraries to boto3
     * Time estimate: not scoped yet
