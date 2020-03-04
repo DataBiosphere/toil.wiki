@@ -13,13 +13,11 @@ Implementation Time estimates are in engineering days and very back-of-the-envel
 1. More robust Kubernetes support
     * Handle Kubernetes communication timeouts without restarting the leader
     * Time estimate: not scoped yet
-1. Rework SingleMachineBarchSystem to eliminate thread limit exhaustion issues
+1. Rework SingleMachineBarchSystem to eliminate thread limit exhaustion issues; Reduce thread usage in singleMachine mode
     * Time estimate: not scoped yet
 1. CWL 1.1+ Support
     * 13 failing CWL 1.1 conformance tests currently
     * Conditional support (CWL 1.2)
-    * Time estimate: not scoped yet
-1. Reduce thread usage in singleMachine mode
     * Time estimate: not scoped yet
 1. Move away from mesos before/as Ubuntu 16.04 goes out of support
      * probably in favor of auto-deployed Kubernetes somehow
