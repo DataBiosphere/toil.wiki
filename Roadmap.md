@@ -5,7 +5,7 @@
 
 Implementation Time estimates are in engineering days and very back-of-the-envelope.
 
-1. ***ore efficient kubernetes support**
+1. **More efficient kubernetes support**
     * One of:
         * Host-path caching
         * Toil-integrated within-pod scheduler
