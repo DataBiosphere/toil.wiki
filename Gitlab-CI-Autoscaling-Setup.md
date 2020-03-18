@@ -228,7 +228,7 @@ I also have not yet destroyed the old shell runner. I want to leave it in place 
 
 # Github Web Hooks
 
-It's also useful to connect your Github repo to your Gitlab repo with a web hook on the Github side, to speed up pull mirroring. THe Gitlab docs for how to do this are [here](https://docs.gitlab.com/ee/ci/ci_cd_for_external_repos/github_integration.html#connect-manually). We've been using a Gitlab user named "vgbot" with sufficient access to each project to refresh the mirroring, and getting access tokens for it using Gitlab administrator powers.
+It's also useful to connect your Github repo to your Gitlab repo with a web hook on the Github side, to speed up pull mirroring. THe Gitlab docs for how to do this are [here](https://docs.gitlab.com/ee/ci/ci_cd_for_external_repos/github_integration.html#connect-manually), starting from step 4, where you make a token on Gitlab and configure a hook to be called by Github. We've been using a Gitlab user named "vgbot" with sufficient access to each project to refresh the mirroring, and getting access tokens for it using Gitlab administrator powers.
 
 
 
