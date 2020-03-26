@@ -5,12 +5,12 @@
 
 Implementation Time estimates are in engineering days and very back-of-the-envelope.
 
-1. **More efficient kubernetes support**
+1. [🚧WIP](https://github.com/DataBiosphere/toil/pull/3012) **More efficient kubernetes support**
     * One of:
         * Host-path caching
         * Toil-integrated within-pod scheduler
     * Time estimate: not scoped yet
-1. **More robust Kubernetes support**
+1. [🚧WIP](https://github.com/DataBiosphere/toil/pull/3002) **More robust Kubernetes support**
     * Handle Kubernetes communication timeouts without restarting the leader
     * Time estimate: not scoped yet
 1. [🎉DONE](https://github.com/DataBiosphere/toil/pull/2999) **Rework SingleMachineBarchSystem to eliminate thread limit exhaustion issues; Reduce thread usage in singleMachine mode**
