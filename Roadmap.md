@@ -15,7 +15,7 @@ Implementation Time estimates are in engineering days and very back-of-the-envel
     * Time estimate: not scoped yet
 1. [🎉DONE](https://github.com/DataBiosphere/toil/pull/2999) **Rework SingleMachineBarchSystem to eliminate thread limit exhaustion issues; Reduce thread usage in singleMachine mode**
     * Time estimate: not scoped yet
-1. [🚧WIP] (https://github.com/DataBiosphere/toil/pull/3058)**CWL 1.1+ Support**
+1. [🚧WIP](https://github.com/DataBiosphere/toil/pull/3058) **CWL 1.1+ Support**
     * 13 failing CWL 1.1 conformance tests currently
     * Conditional support (CWL 1.2)
     * Time estimate: not scoped yet
