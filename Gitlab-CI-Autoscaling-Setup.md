@@ -65,6 +65,8 @@ helm install --namespace toil gitlab-toil-kubernetes-runner -f values.yml gitlab
 
 For this to work, I had to have access to create `configmaps` resources on the cluster, which Erich hadn't granted yet.
 
+An `Error: Kubernetes cluster unreachable` message can be solved by adding `--kubeconfig ~/.kube/path.to.your.config` to the `helm` command.
+
 I had to tweak the `values.yml` a few times to get it working. To apply the changes, I ran:
 
 ```
