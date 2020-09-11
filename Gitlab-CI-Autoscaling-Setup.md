@@ -1,6 +1,6 @@
 # Kubernetes-based setup
 
-Since we were spending too much money with out [AWS-based CI setup](#Old-AWS-Based-Setup), I deployed a new set of autoscaling Gitlab runners on our Kubernetes cluster, the compute for which we buy in bulk at a lower cost.
+Since we were spending too much money with our [AWS-based CI setup](#Old-AWS-Based-Setup), I deployed a new set of autoscaling Gitlab runners on our Kubernetes cluster, the compute for which we buy in bulk at a lower cost.
 
 To do this, I followed [this tutorial on how to do it using a Helm chart](https://docs.gitlab.com/runner/install/kubernetes.html). This is pretty easy with Helm 3, since Helm doesn't actually need to be pre-installed on the cluster. The main problems come from the lack of ability to make arbitrary configuration changes; you can only do what the chart supports.
 
