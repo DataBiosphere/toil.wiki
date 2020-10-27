@@ -90,7 +90,7 @@ We could run it on the leader, but we'd definitely need to impose a limit then, 
 
 ### Instances with ephemeral storage
 
-When we deploy workers on instance types with ephemeral storage, we need 
+When we deploy workers on instance types with ephemeral local storage, we need the sort of scripting that Toil has to RAID, format, and mount the ephemeral storage. We also will need to configure Kubernetes to store its temporary data (Docker images, pod ephemeral storage) there instead of on `/`.
 
 ### Handling Reboots
 
