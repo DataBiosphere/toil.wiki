@@ -82,10 +82,19 @@ To make an autoscaling Kubernetes cluster on AWS:
 
 The cluster should be working at this point. It will automatically scale up as work is available. Note that it will not scale away the last worker, because as soon as the cluster scales up for real work, the metrics service pod finds a node to run on on a best-effort basis, and remains there.
 
-## Metrics Server Improvements
+## Future Work
+
+### Metrics Server Improvements
 
 We could run it on the leader, but we'd definitely need to impose a limit then, because we don't want it to take down the whole leader if it turns out that the cluster has have too many nodes for the available leader memory. We could [set it up with a "pod nanny" to automatically resize it](https://github.com/kubernetes/kubernetes/blob/e39bdd4ac123217a101ae5099938a566e00059b0/cluster/gce/gci/configure-helper.sh#L2576-L2593) according to the number of nodes in the cluster, but the metrics server pod actually has to start running before the pod nanny can scale it, and it's not clear what would happen if the metrics server pod managed to hit its resource limits before the nanny could scale it up.
 
+### Instances with ephemeral storage
+
+When we deploy workers on instance types with ephemeral storage, we need 
+
+### Handling Reboots
+
+Because EC2 instances don't have persistent hostnames or addresses across reboots by default (when no IPv6 is available), the workers will be unable to find the leader if the leader ever reboots or is otherwise replaced. Also, if a leader or worker reboots, its Kubernetes node name isn't going to match its hostname anymore, unless Kubernetes is smart enough to change it.
 
 # Leader Policy
 
