@@ -80,7 +80,11 @@ To make an autoscaling Kubernetes cluster on AWS:
         - [ ] A tag k8s.io/cluster-autoscaler/node-template/resources/ephemeral-storage, with value "24G" (or another lower bound on how much ephemeral storage a new node will provide), without "tag new instances".
 - [ ] Submit work using `kubectl` as `core` on the leader.
 
-The cluster should be working at this point. It will automatically scale up as work is available. Note that it will not scale away the last worker, because as soon as the cluster scales up for real work, the metrics service pod (which cannot appropriately size itself for the size of the cluster) finds a node to run on on a best-effort basis, and remains there. We could run it on the leader, but we don't want it to take down the whole leader if it turns out you have too many nodes for the available leader memory.
+The cluster should be working at this point. It will automatically scale up as work is available. Note that it will not scale away the last worker, because as soon as the cluster scales up for real work, the metrics service pod finds a node to run on on a best-effort basis, and remains there.
+
+## Metrics Server Improvements
+
+We could run it on the leader, but we'd definitely need to impose a limit then, because we don't want it to take down the whole leader if it turns out that the cluster has have too many nodes for the available leader memory. We could [set it up with a "pod nanny" to automatically resize it](https://github.com/kubernetes/kubernetes/blob/e39bdd4ac123217a101ae5099938a566e00059b0/cluster/gce/gci/configure-helper.sh#L2576-L2593) according to the number of nodes in the cluster, but the metrics server pod actually has to start running before the pod nanny can scale it, and it's not clear what would happen if the metrics server pod managed to hit its resource limits before the nanny could scale it up.
 
 
 # Leader Policy
