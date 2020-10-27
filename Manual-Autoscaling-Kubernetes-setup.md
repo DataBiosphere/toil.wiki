@@ -1,5 +1,17 @@
 We have ambitions to give Toil the ability to launch autoscaling Kubernetes clusters. Here's how to create one manually. We plan to automate this process in future versions of Toil, and also to apply some of these techniques to our shared-tenancy Kubernetes cluster here at the GI.
 
+This setup uses numerous pieces of software, because Kubernetes does not include batteries. We use (roughly in order):
+* [`kubeadm`](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/#initializing-your-control-plane-node) to install Kubernetes
+* [Kubernetes itself](https://github.com/kubernetes/kubernetes#kubernetes) to *be* Kubernetes
+* The [Kubernetes AWS Cloud Provider](https://github.com/kubernetes/cloud-provider-aws#cloud-provider-aws) to let Kubernetes understand the correspondence between Kubernetes Nodes and AWS Instances. (This *should* also teach it to use AWS load balancers and persistent storage, but it hasn't been tested.)
+* [Flannel](https://github.com/coreos/flannel#deploying-flannel-manually), to provide the internal inter-pod VPN that Kubernetes requires but does not include.
+* [Kubelet Rubber Stamp](https://github.com/kontena/kubelet-rubber-stamp#kubelet-rubber-stamp), a signing bot for the internal Kubernetes certificate authority that can automatically issue certificates for new nodes that join the cluster. Note that this could allow a rogue worker to intercept secure traffic from the cluster to any domain, by pretending that it has that hostname and getting a certificate issued to it by the leader.
+* The [Kubernetes Cluster Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/cluster-autoscaler#cluster-autoscaler) to scale the cluster up and down.
+* The [Kubernetes Metrics Server](https://github.com/kubernetes-sigs/metrics-server#kubernetes-metrics-server), which collects RAM and CPU usage information from all the nodes to present when you run `kubectl top nodes`.
+* A custom service to delete Kubernetes nodes that have been scaled away, as [Kubernetes is supposed to do this itself, but doesn't](https://github.com/kubernetes/autoscaler/issues/3639).
+
+We do *not* install the Kubernetes dashboard.
+
 To make an autoscaling Kubernetes cluster on AWS:
 
 - [ ] (Optional) Make sure the VPCs in your AWS account have been configured to assign IPv6 addresses, so your nodes will have persistent addresses if they restart.
