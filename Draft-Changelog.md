@@ -32,19 +32,19 @@ The following batch system names are now deprecated (#3225) and replaced by:
 * Create a stdout and stderr file for each WDL task. #3181
 * Prevent job kind filenames from getting too long. #3230
 * Add WDL write functions and builtin tests. #3236
- - write_lines
- - write_tsv
- - write_json
- - write_map
+	 - write_lines
+	 - write_tsv
+	 - write_json
+	 - write_map
 * Add WDL read functions and builtin tests. #3244
- - read_lines
- - read_tsv
- - read_json
- - read_map
- - read_int
- - read_string
- - read_float
- - read_boolean
+	 - read_lines
+	 - read_tsv
+	 - read_json
+	 - read_map
+	 - read_int
+	 - read_string
+	 - read_float
+	 - read_boolean
 * Add a retry decorator. #3144 
 * Adding Labels to Pods/Jobs. #3233
 * Make kubernetes & botocore packages fully optional. #3259
