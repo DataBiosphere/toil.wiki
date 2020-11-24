@@ -1,5 +1,7 @@
 The following items should be added to the changelog for the next Toil release, at which point the list should be cleared. Add new items at the bottom:
 
+# Version 5.0.0 Draft
+
 CWL v1.1 is now fully supported and passing all conformance tests.
 
 The following batch system names are now deprecated (#3225) and replaced by:
