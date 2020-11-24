@@ -65,7 +65,9 @@ The following batch system names are now deprecated (#3225) and replaced by:
 * More CWL v1.2 conformance tests. #3336
 * Record the maximum memory used by LSF jobs. #3327
 * Remove custom math functions and replace with built ins. #3338
-* Add a retry logic for BucketNotEmpty error. #3341
+* Define a changelog process. #3316
+* Implement WDL Pair type. #3304
+* CWL: Reformat w/ Black and better support for tmpdir_prefix with suffix. #3333
 
 _Bug Fixes_
 * Turn off watch code in Kubernetes. #3175
@@ -80,8 +82,6 @@ _Bug Fixes_
 * Fix broken stdout/stderr in torque job. #3306
 * Add doubleMem for LSF jobs that die due to imposed memory limit. #3313
 * Add 500 status to the list of retriable SDB BotoServerErrors. #3329
-* Define a changelog process. #3316
-* Implement WDL Pair type. #3304
-* CWL: Reformat w/ Black and better support for tmpdir_prefix with suffix. #3333
+* Add a retry logic for BucketNotEmpty error. #3341
 
 Thank you to our contributors: @mr-c, @arostamianfar, @adamnovak, @diekhans, @w-gao, @jonathanxu18, @jeffrey856, @davidlougheed, @altairwei, @mberacochea, @drkennetz, @ionox0!
