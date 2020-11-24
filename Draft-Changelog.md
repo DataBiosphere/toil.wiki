@@ -77,7 +77,7 @@ _Bug Fixes_
 * Move checkForDeadlocks() in the leader. #3234
 * Fix boto3 migration bugs. #3243
 * Fix None check when parsing WDL JSON file. #3272
-* Fix broken stdout/stderr in torque job. (#3254) #3306
+* Fix broken stdout/stderr in torque job. #3306
 * Add doubleMem for LSF jobs that die due to imposed memory limit. #3313
 * Add 500 status to the list of retriable SDB BotoServerErrors. #3329
 * Define a changelog process. #3316
