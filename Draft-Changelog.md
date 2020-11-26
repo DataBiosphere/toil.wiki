@@ -16,21 +16,20 @@ The following batch system names are now deprecated (#3225) and replaced by:
  - k8s -> kubernetes
 
 ## Changelog
-* Allow Caching By Default. #3111
+
+### CWL
 * Upgrade to a CWL v1.2.0 capable cwltool (3.0.20200709181526 -> 3.0.20200807132242). #3137
-* Update dependencies and loosen restrictions slightly. #3139
-* Ensure that falsey (but non-null) values are considered. #3143
-* Remove pathlib. #3169
-* Add ceil() and floor() WDL functions. #3168
 * Export to a bucket if cwl's CreateFile is specified. #3124
-* Move AWS job store uploads/downloads to boto3. #3153
-* Update prom/node-exporter to use quay.io. #3186
-* Add support for TOIL_CUSTOM_INIT_COMMAND. #3183
-* Update docker module version to 4.3.1. #3222
-* Add 'stream' and 'demux' options to apiDockerCall. #3224
-* Use boto3 to create our leader node. #3145
+* CWL v1.1 Support: loadContents if True for StepValueFrom objects. #3266
+* CWL: Fix workdir permissions. #3229
+* Test CWL secondary file from s3. #3311
+* CWL v1.1 Support: Inplace update has side effect on directory content. #3280
+* More CWL v1.2 conformance tests. #3336
+* CWL: Reformat w/ Black and better support for tmpdir_prefix with suffix. #3333
+
+### WDL
+* Add ceil() and floor() WDL functions. #3168
 * Create a stdout and stderr file for each WDL task. #3181
-* Prevent job kind filenames from getting too long. #3230
 * Add WDL write functions and builtin tests. #3236
 	 - write_lines
 	 - write_tsv
@@ -45,29 +44,39 @@ The following batch system names are now deprecated (#3225) and replaced by:
 	 - read_string
 	 - read_float
 	 - read_boolean
-* Add a retry decorator. #3144 
+* Add transpose() WDL function. #3273
+* Add length() WDL function. #3307
+* Implement WDL Pair type. #3304
+
+### Kubernetes
 * Adding Labels to Pods/Jobs. #3233
 * Make kubernetes & botocore packages fully optional. #3259
 * KubeWatch optimization. #3227
 * Catch other kubernetes imports. #3261
-* CWL v1.1 Support: loadContents if True for StepValueFrom objects. #3266
-* Add transpose() WDL function. #3273
 * Automatically infer singularity for kubernetes. #3279
-* CWL: Fix workdir permissions. #3229
+
+### Misc
+
+* Allow Caching By Default. #3111
+* Update dependencies and loosen restrictions slightly. #3139
+* Ensure that falsey (but non-null) values are considered. #3143
+* Remove pathlib. #3169
+* Move AWS job store uploads/downloads to boto3. #3153
+* Update prom/node-exporter to use quay.io. #3186
+* Add support for TOIL_CUSTOM_INIT_COMMAND. #3183
+* Update docker module version to 4.3.1. #3222
+* Add 'stream' and 'demux' options to apiDockerCall. #3224
+* Use boto3 to create our leader node. #3145
+* Prevent job kind filenames from getting too long. #3230
+* Add a retry decorator. #3144 
 * Remove mesos offer messages. #3308
 * Job Concept Unification. #3250
 * Add reporting for accessed files of failed jobs. #3309
-* Add length() WDL function. #3307
 * Add coverage and refactor. #3314
-* Test CWL secondary file from s3. #3311
 * Expose --statePollingWait param through toil. #3321
-* CWL v1.1 Support: Inplace update has side effect on directory content. #3280
-* More CWL v1.2 conformance tests. #3336
 * Record the maximum memory used by LSF jobs. #3327
 * Remove custom math functions and replace with built ins. #3338
 * Define a changelog process. #3316
-* Implement WDL Pair type. #3304
-* CWL: Reformat w/ Black and better support for tmpdir_prefix with suffix. #3333
 * SLURM: getting job details from `scontrol show jobs` was non-functional and has now been fixed. This behavior in the case of `sacct` not being configured now works. #3346
 
 _Bug Fixes_
