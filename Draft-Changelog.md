@@ -68,6 +68,7 @@ The following batch system names are now deprecated (#3225) and replaced by:
 * Define a changelog process. #3316
 * Implement WDL Pair type. #3304
 * CWL: Reformat w/ Black and better support for tmpdir_prefix with suffix. #3333
+* SLURM: getting job details from `scontrol show jobs` was non-functional and has now been fixed. This behavior in the case of `sacct` not being configured now works. #3346
 
 _Bug Fixes_
 * Turn off watch code in Kubernetes. #3175
