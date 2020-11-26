@@ -2,7 +2,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 # Version 5.0.0 Draft
 
-CWL v1.1 is now fully supported and passing all conformance tests.
+CWL v1.1 is now fully supported and passing all conformance tests. CWL v1.2 is almost complete, only two conformance tests do not yet pass.
 
 The following batch system names are now deprecated (#3225) and replaced by:
  - singleMachine -> single_machine
