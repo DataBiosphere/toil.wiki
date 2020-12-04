@@ -46,11 +46,16 @@ The following batch system names are now deprecated (#3225) and replaced by:
 	 - read_boolean
 * Add transpose() WDL function. #3273
 * Add length() WDL function. #3307
+* Add sub() WDL function. #3252
+* Add range() WDL function. #3277
+* Add size() WDL function. #3255
+* Add zip() WDL function. #3355
 * Implement WDL Pair type. #3304
+* Refactor WDL types #3335
 
 ### Kubernetes
 * Adding Labels to Pods/Jobs. #3233
-* Make kubernetes & botocore packages fully optional. #3259
+* Make kubernetes & botocore packages fully optional. #3259 #3261
 * KubeWatch optimization. #3227
 * Catch other kubernetes imports. #3261
 * Automatically infer singularity for kubernetes. #3279
@@ -78,6 +83,9 @@ The following batch system names are now deprecated (#3225) and replaced by:
 * Remove custom math functions and replace with built ins. #3338
 * Define a changelog process. #3316
 * SLURM: getting job details from `scontrol show jobs` was non-functional and has now been fixed. This behavior in the case of `sacct` not being configured now works. #3346
+* LSF: handle unicode configuration files #3354
+* Replace abssympath w/ builtin. #3356
+* 
 
 _Bug Fixes_
 * Turn off watch code in Kubernetes. #3175
@@ -93,5 +101,9 @@ _Bug Fixes_
 * Add doubleMem for LSF jobs that die due to imposed memory limit. #3313
 * Add 500 status to the list of retriable SDB BotoServerErrors. #3329
 * Add a retry logic for BucketNotEmpty error. #3341
+* Fix None check when parsing WDL JSON file. #3272
+* Warn when trying to clean non-existent job store #3288
+* Only rm a statefile that exists. #3348
+* CWL: Remove unprocessed secondaryFiles from both Dict and List types.
 
 Thank you to our contributors: @mr-c, @arostamianfar, @adamnovak, @diekhans, @w-gao, @jonathanxu18, @jeffrey856, @davidlougheed, @altairwei, @mberacochea, @drkennetz, @ionox0!
