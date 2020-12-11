@@ -19,6 +19,6 @@ Short description here if there are breaking changes or notable items.
 * 
 
 _Bug Fixes_
-* 
+* Better error message for insufficient disk.
 
 Thank you to our contributors: !
