@@ -35,9 +35,8 @@
 
 1. **PyPI** - **WARNING**: This step cannot be redone!  First make sure that the proper credentials are in `~/.pypirc`, then:
 
-        pip install setuptools --upgrade
+        pip install setuptools wheel twine --upgrade
         python setup.py egg_info sdist bdist_egg upload
-        pip install wheel twine
         python setup.py bdist_wheel
         twine upload dist/*whl
 
