@@ -16,7 +16,7 @@ Short description here if there are breaking changes or notable items.
 * 
 
 ### Misc
-* 
+* Clean up memoize.py.
 
 _Bug Fixes_
 * 
