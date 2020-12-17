@@ -7,7 +7,7 @@ Short description here if there are breaking changes or notable items.
 ## Changelog
 
 ### CWL
-* 
+* Update to the latest cwltool (3.0.20201121085451 -> 3.0.20201203173111).  #3375
 
 ### WDL
 * 
@@ -16,7 +16,8 @@ Short description here if there are breaking changes or notable items.
 * 
 
 ### Misc
-* Clean up memoize.py.
+* Clean up memoize.py.  #3374
+* Refactor bioio library, simplify logging, and small adjustments to utils.  #3351
 
 _Bug Fixes_
 * 
