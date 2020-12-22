@@ -18,6 +18,7 @@ Short description here if there are breaking changes or notable items.
 ### Misc
 * Clean up memoize.py.  #3374
 * Refactor bioio library, simplify logging, and small adjustments to utils.  #3351
+* Use regular division for memory calculation on LSF. #3387
 
 _Bug Fixes_
 * 
