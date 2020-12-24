@@ -21,6 +21,6 @@ Short description here if there are breaking changes or notable items.
 * Use regular division for memory calculation on LSF. #3387
 
 _Bug Fixes_
-* 
+* Preserve file permissions on imported/exported files. #3322
 
 Thank you to our contributors: !
