@@ -10,7 +10,7 @@ Short description here if there are breaking changes or notable items.
 * 
 
 ### WDL
-* Internal update to the dictionary structures in AnalyzeWDL
+* Internal update to the dictionary structures in AnalyzeWDL (#3416)
 
 ### Kubernetes
 * 
