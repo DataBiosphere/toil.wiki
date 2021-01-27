@@ -16,7 +16,7 @@ Short description here if there are breaking changes or notable items.
 * 
 
 ### Misc
-* Allow setOptions to accept argparse groups.
+* Allow setOptions to accept argparse groups. (#3426)
 
 _Bug Fixes_
 * 
