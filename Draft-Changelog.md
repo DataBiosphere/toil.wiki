@@ -17,6 +17,8 @@ Short description here if there are breaking changes or notable items.
 
 ### Misc
 * Allow setOptions to accept argparse groups. (#3426)
+* Update dependencies (boto, boto3, futures) to be more recent and slightly more forgiving. (#3424)
+* Update dev dependencies (pytest, pytest-cov, setuptools). (#3424)
 
 _Bug Fixes_
 * 
