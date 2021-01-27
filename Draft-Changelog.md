@@ -7,7 +7,7 @@ Short description here if there are breaking changes or notable items.
 ## Changelog
 
 ### CWL
-* 
+* Additional check for predecessors. (#3417)
 
 ### WDL
 * Internal update to the dictionary structures in AnalyzeWDL (#3416)
