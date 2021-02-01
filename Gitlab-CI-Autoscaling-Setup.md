@@ -57,6 +57,59 @@ EOF
 
 I upped the `pollTimeout` substantially from what was given in the tutorial, because the runner isn't clever enough to work out when the Kubernetes cluster is busy. It will happily sign up for 10 jobs at once from Gitlab, and then not be able to get any of its pods to start because there's no room. Upping the timeout lets it wait for a long time with the pods in Kubernetes' queue.
 
+**Note that for Helm chart 0.23+ you should, and for Helm chart version 1.0+ you MUST, use a new syntax for the configuration, like this example for the VG runner:**
+
+```
+checkInterval: 30
+concurrent: 10
+imagePullPolicy: Always
+rbac:
+  create: false
+  serviceAccountName: vg-svc
+gitlabUrl: https://ucsc-ci.com/
+runnerRegistrationToken: "!!!PASTE_TOKEN_HERE!!!"
+runners:
+  cache:
+    secretName: shared-s3-credentials-literal
+  config: |
+    [[runners]]
+      name = "Kubernetes Runner"
+      output_limit = 40960
+      [runners.kubernetes]
+        namespace = "vg"
+        image = "quay.io/vgteam/vg_ci_prebake"
+        poll_timeout = 86400
+        privileged = true
+        service_account = "vg-svc"
+        cpu_limit = "8000m"
+        cpu_request = "8000m"
+        memory_limit = "30Gi"
+        memory_request = "30Gi"
+        ephemeral_storage_limit = "35Gi"
+        ephemeral_storage_request = "10Gi"
+        service_cpu_limit = "4000m"
+        service_cpu_request = "4000m"
+        service_memory_limit = "8Gi"
+        service_memory_request = "8Gi"
+        service_ephemeral_storage_limit = "35Gi"
+        service_ephemeral_storage_request = "10Gi"
+        helper_cpu_limit = "500m"
+        helper_cpu_request = "500m"
+        helper_memory_limit = "256M"
+        helper_memory_request = "256M"
+        helper_ephemeral_storage_limit = "35Gi"
+        helper_ephemeral_storage_request = "10Gi"
+      [runners.cache]
+        Type = "s3"
+        Path = "vg_ci/cache"
+        Shared = true
+        [runners.cache.s3]
+          ServerAddress = "s3.amazonaws.com"
+          BucketName = "vg-data"
+          BucketLocation = "us-west-2"
+          Insecure = false
+```
+
 After making the `values.yml` file, I used Helm 3 to deploy:
 
 ```
