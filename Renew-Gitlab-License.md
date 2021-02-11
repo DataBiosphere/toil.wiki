@@ -26,4 +26,4 @@ Definitely definitely ignore this page where it says you're on the free plan and
 
 Because all of this is a lie and you can find a button to renew everything (and opensource@gitlab.com will never ever reply to you) here:
 
-    https://customers.gitlab.com/subscriptions
+https://customers.gitlab.com/subscriptions
