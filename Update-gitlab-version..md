@@ -12,7 +12,9 @@ To connect:
 
     ssh -i "allspark.pem" ubuntu@ec2-34-220-182-252.us-west-2.compute.amazonaws.com
 
-sudo apt-get update
+Then run:
+
+    sudo apt-get update
 
 If the GPG Key is out of date, you may have to refresh it before running sudo apt-get update:
 
