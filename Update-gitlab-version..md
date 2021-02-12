@@ -1,12 +1,12 @@
 Updating gitlab for ucsc-ci.com:
 
-EC2 Instance is "allspark"
+ - EC2 Instance is "allspark"
 
-AWS account: platform-dev
+ - AWS account: platform-dev
 
-Region: us-west-2
+ - Region: us-west-2
 
-SSH Key is an AWS secret
+ - SSH Key is an AWS secret
 
 To connect:
 
