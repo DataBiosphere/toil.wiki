@@ -20,6 +20,7 @@ Short description here if there are breaking changes or notable items.
 * Update dependencies (boto, boto3, futures) to be more recent and slightly more forgiving. (#3424)
 * Update dev dependencies (pytest, pytest-cov, setuptools). (#3424)
 * Better Google check when testing. (#3423)
+* Retry on AWS throttling errors (#3483, #1837)
 
 _Bug Fixes_
 * 
