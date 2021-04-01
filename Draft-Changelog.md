@@ -1,6 +1,6 @@
 The following items should be added to the changelog for the next Toil release, at which point the list should be cleared. Add new items at the bottom:
 
-# Version 5.3.0 Draft
+# Version 5.4.0 Draft
 
 Short description here if there are breaking changes or notable items.
 
@@ -21,6 +21,7 @@ Short description here if there are breaking changes or notable items.
 * Update dev dependencies (pytest, pytest-cov, setuptools). (#3424)
 * Better Google check when testing. (#3423)
 * Retry on AWS throttling errors (#3483, #1837)
+* Add an admin clean up script for simpledb domains and s3 buckets (#3373).
 
 _Bug Fixes_
 * 
