@@ -13,7 +13,8 @@ Short description here if there are breaking changes or notable items.
 * Internal update to the dictionary structures in AnalyzeWDL (#3416)
 
 ### Kubernetes
-* 
+* Toil Kubernetes clusters can now use ephemeral instance SSDs on AWS (#3528)
+
 
 ### Misc
 * Allow setOptions to accept argparse groups. (#3426)
@@ -22,6 +23,8 @@ Short description here if there are breaking changes or notable items.
 * Better Google check when testing. (#3423)
 * Retry on AWS throttling errors (#3483, #1837)
 * Add an admin clean up script for simpledb domains and s3 buckets (#3373).
+* Ephemeral instance storage can again be mounted on AWS (#3500)
+* AMI used to start AWS clusters is now reported
 
 _Bug Fixes_
 * 
