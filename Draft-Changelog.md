@@ -25,6 +25,7 @@ Short description here if there are breaking changes or notable items.
 * Add an admin clean up script for simpledb domains and s3 buckets (#3373).
 * Ephemeral instance storage can again be mounted on AWS (#3500)
 * AMI used to start AWS clusters is now reported
+* Add make mypy back into cicd (#3530)
 
 _Bug Fixes_
 * 
