@@ -26,6 +26,7 @@ Short description here if there are breaking changes or notable items.
 * Ephemeral instance storage can again be mounted on AWS (#3500)
 * AMI used to start AWS clusters is now reported
 * Add make mypy back into cicd (#3530)
+* Single machine batch system keeps better track of child processes so their children can be stopped (#3482)
 
 _Bug Fixes_
 * 
