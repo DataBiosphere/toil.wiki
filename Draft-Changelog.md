@@ -23,12 +23,12 @@ Short description here if there are breaking changes or notable items.
 * Better Google check when testing. (#3423)
 * Retry on AWS throttling errors (#3483, #1837)
 * Add an admin clean up script for simpledb domains and s3 buckets (#3373).
-* Ephemeral instance storage can again be mounted on AWS (#3500)
 * AMI used to start AWS clusters is now reported
 * Add make mypy back into cicd (#3530)
 * Single machine batch system keeps better track of child processes so their children can be stopped (#3482)
+* Provide additional info when "Permission denied" error is encountered when SSHing (#2006)
 
 _Bug Fixes_
-* 
+* Ephemeral instance storage can again be mounted on AWS (#3500)
 
 Thank you to our contributors: !
