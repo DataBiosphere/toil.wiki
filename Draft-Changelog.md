@@ -29,6 +29,11 @@ Short description here if there are breaking changes or notable items.
 * Provide additional info when "Permission denied" error is encountered when SSHing (#2006)
 * Type hints added to:
     * `convert_units()` (#3589)
+    * `printq()` (#3591)
+    * `truncExpBackOff()` (#3591)
+    * `__str__()` (#3591)
+    * `call_command()` (#3591)
+
 
 
 _Bug Fixes_
