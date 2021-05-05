@@ -27,6 +27,9 @@ Short description here if there are breaking changes or notable items.
 * Add make mypy back into cicd (#3530)
 * Single machine batch system keeps better track of child processes so their children can be stopped (#3482)
 * Provide additional info when "Permission denied" error is encountered when SSHing (#2006)
+* Type hints added to:
+    * `convert_units()` (#3589)
+
 
 _Bug Fixes_
 * Ephemeral instance storage can again be mounted on AWS (#3500)
