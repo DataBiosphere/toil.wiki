@@ -38,5 +38,6 @@ Short description here if there are breaking changes or notable items.
 
 _Bug Fixes_
 * Ephemeral instance storage can again be mounted on AWS (#3500)
+* `getNodeId()` now will always return something interpretable as a UUID (#3602)
 
 Thank you to our contributors: !
