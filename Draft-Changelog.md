@@ -33,6 +33,7 @@ Short description here if there are breaking changes or notable items.
     * `truncExpBackOff()` (#3591)
     * `__str__()` (#3591)
     * `call_command()` (#3591)
+* Allow users to change the local port where grafana is forwarded
 
 
 
