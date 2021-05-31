@@ -1,0 +1,1 @@
+http://www.obsis.unb.br/gitlab/help/administration/job_artifacts.md#using-object-storage
