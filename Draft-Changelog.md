@@ -35,6 +35,10 @@ Short description here if there are breaking changes or notable items.
     * `call_command()` (#3591)
     * `encrypt()` (#3570)
     * `decrypt()` (#3570)
+    * `main()` (#3598)
+    * `loadModules()` (#3598)
+    * `printHelp()` (#3598)
+    * `printVersion()` (#3598)
 * Allow users to change the local port where grafana is forwarded (#2131)
 * Clean up docker containers by default.  Set `remove=False` in `apiDockerCall()` to leave the containers untouched and running. (#3505)
 
