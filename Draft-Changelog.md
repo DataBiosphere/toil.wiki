@@ -39,6 +39,7 @@ Short description here if there are breaking changes or notable items.
     * `loadModules()` (#3598)
     * `printHelp()` (#3598)
     * `printVersion()` (#3598)
+    * toilStatus.py (#3623)
 * Allow users to change the local port where grafana is forwarded (#2131)
 * Clean up docker containers by default.  Set `remove=False` in `apiDockerCall()` to leave the containers untouched and running. (#3505)
 
