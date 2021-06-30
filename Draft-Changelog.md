@@ -42,6 +42,7 @@ Short description here if there are breaking changes or notable items.
     * toilStatus.py (#3623)
     * `src/toil/utils/toilDebugFile.py`(#3657)
     * src/toil/statsAndLogging.py (#3682)
+    * src/toil/realtimeLogger.py (#3684)
 * Allow users to change the local port where grafana is forwarded (#2131)
 * Clean up docker containers by default.  Set `remove=False` in `apiDockerCall()` to leave the containers untouched and running. (#3505)
 * Changes the encoding from binary to string in `tutorial_staging.py` and adds it under testing (#3668)
