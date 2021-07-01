@@ -47,7 +47,7 @@ Short description here if there are breaking changes or notable items.
 * Allow users to change the local port where grafana is forwarded (#2131)
 * Clean up docker containers by default.  Set `remove=False` in `apiDockerCall()` to leave the containers untouched and running. (#3505)
 * Changes the encoding from binary to string in `tutorial_staging.py` and adds it under testing (#3668)
-
+* Adjust leader.py expected file prefix for batch jobs stdout and stderr files. Fixes issue Batch systems stdout and stderr logs not reported back by leader (#3679)
 
 
 _Bug Fixes_
