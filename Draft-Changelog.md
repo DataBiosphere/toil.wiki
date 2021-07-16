@@ -8,12 +8,16 @@ Short description here if there are breaking changes or notable items.
 
 ### CWL
 * Additional check for predecessors. (#3417)
+* CWL 1.2 tests 35, 39, 42, and 56 now run (#3538, #3539, #3540, #3541)
+* CWL tools which use input files where the paths are specified in the tool definition will now have their input files imported properly (#3538)
+* `--bypass-file-store` lets `toil-cwl-runner` support `inplaceUpdateRequirement` (#3651)
 
 ### WDL
 * Internal update to the dictionary structures in AnalyzeWDL (#3416)
 
 ### Kubernetes
 * Toil Kubernetes clusters can now use ephemeral instance SSDs on AWS (#3528)
+* Kubernetes batch system no longer runs the root job an extra time on the cluster if it is a CWL local job (#3538)
 
 
 ### Misc
@@ -48,6 +52,8 @@ Short description here if there are breaking changes or notable items.
 * Clean up docker containers by default.  Set `remove=False` in `apiDockerCall()` to leave the containers untouched and running. (#3505)
 * Changes the encoding from binary to string in `tutorial_staging.py` and adds it under testing (#3668)
 * Adjust leader.py expected file prefix for batch jobs stdout and stderr files. Fixes issue Batch systems stdout and stderr logs not reported back by leader (#3679)
+* Job descriptions track the version number of the description, for debugging job description update logic (#3628)
+* Debug logging for promise tracking has been expanded (#3628)
 
 
 _Bug Fixes_
