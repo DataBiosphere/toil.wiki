@@ -54,7 +54,7 @@ Short description here if there are breaking changes or notable items.
 * Adjust leader.py expected file prefix for batch jobs stdout and stderr files. Fixes issue Batch systems stdout and stderr logs not reported back by leader (#3679)
 * Job descriptions track the version number of the description, for debugging job description update logic (#3628)
 * Debug logging for promise tracking has been expanded (#3628)
-* Use streaming functions from the jobStore to unpickle jobs as opposed to downloading the whole file and reading it back
+* Use streaming functions from the jobStore to unpickle jobs as opposed to downloading the whole file and reading it back (#3722)
 
 
 _Bug Fixes_
