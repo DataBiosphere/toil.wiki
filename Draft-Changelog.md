@@ -11,6 +11,7 @@ Short description here if there are breaking changes or notable items.
 * CWL 1.2 tests 35, 39, 42, and 56 now run (#3538, #3539, #3540, #3541)
 * CWL tools which use input files where the paths are specified in the tool definition will now have their input files imported properly (#3538)
 * `--bypass-file-store` lets `toil-cwl-runner` support `inplaceUpdateRequirement` (#3651)
+* Warn users if a different cwltool version is installed from what Toil is meant to use (#3686)
 
 ### WDL
 * Internal update to the dictionary structures in AnalyzeWDL (#3416)
