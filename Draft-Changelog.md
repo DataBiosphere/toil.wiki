@@ -56,6 +56,7 @@ Short description here if there are breaking changes or notable items.
 * Job descriptions track the version number of the description, for debugging job description update logic (#3628)
 * Debug logging for promise tracking has been expanded (#3628)
 * Use streaming functions from the jobStore to unpickle jobs as opposed to downloading the whole file and reading it back (#3722)
+* Add storage system to the AWS provisioner (##3714)
 
 
 _Bug Fixes_
