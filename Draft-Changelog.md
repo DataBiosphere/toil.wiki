@@ -58,6 +58,7 @@ Short description here if there are breaking changes or notable items.
 * Debug logging for promise tracking has been expanded (#3628)
 * Use streaming functions from the jobStore to unpickle jobs as opposed to downloading the whole file and reading it back (#3722)
 * Add storage system to the AWS provisioner (##3714)
+* Implement batched delete (the only batching possible) in the GoogleJobStore (#3301)
 
 
 _Bug Fixes_
