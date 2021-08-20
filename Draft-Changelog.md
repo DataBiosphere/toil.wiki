@@ -12,7 +12,7 @@ Short description here if there are breaking changes or notable items.
 * CWL tools which use input files where the paths are specified in the tool definition will now have their input files imported properly (#3538)
 * `--bypass-file-store` lets `toil-cwl-runner` support `inplaceUpdateRequirement` (#3651)
 * Warn users if a different cwltool version is installed from what Toil is meant to use (#3686)
-* Add streaming feature for cwltoil when caching is disabled and the jobstore is not a local filesystem
+* Add streaming feature for cwltoil when caching is disabled and the jobstore is not a local filesystem (#3694)
 
 ### WDL
 * Internal update to the dictionary structures in AnalyzeWDL (#3416)
