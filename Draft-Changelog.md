@@ -21,6 +21,9 @@ Short description here if there are breaking changes or notable items.
 * Toil Kubernetes clusters can now use ephemeral instance SSDs on AWS (#3528)
 * Kubernetes batch system no longer runs the root job an extra time on the cluster if it is a CWL local job (#3538)
 
+### LSF
+
+* LSF users don't get errors from lsadmin and bparams printed in their logs anymore.
 
 ### Misc
 * Allow setOptions to accept argparse groups. (#3426)
