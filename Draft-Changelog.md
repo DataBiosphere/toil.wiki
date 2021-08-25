@@ -22,8 +22,7 @@ Short description here if there are breaking changes or notable items.
 * Kubernetes batch system no longer runs the root job an extra time on the cluster if it is a CWL local job (#3538)
 
 ### LSF
-
-* LSF users don't get errors from lsadmin and bparams printed in their logs anymore.
+* LSF users don't get errors from lsadmin and bparams printed in their logs anymore. (#3751)
 
 ### Misc
 * Allow setOptions to accept argparse groups. (#3426)
