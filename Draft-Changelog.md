@@ -62,6 +62,7 @@ Short description here if there are breaking changes or notable items.
 * Add storage system to the AWS provisioner (##3714)
 * Implement batched delete (the only batching possible) in the GoogleJobStore (#3301)
 * Migrate cloud-config to ignition (#3487)
+* AWS autoscaling groups for Toil Kubernetes clusters now balance across the zones in an AWS region (#3527)
 
 
 _Bug Fixes_
