@@ -24,6 +24,9 @@ Short description here if there are breaking changes or notable items.
 ### LSF
 * LSF users don't get errors from lsadmin and bparams printed in their logs anymore. (#3751)
 
+### Slurm
+*  Don't set Config.statePollingWait to 1 by default. Fixing this allows the Slurm backend to query the SchedulerTimeSlice or AcctGatherNodeFreq for a sane default; the code to do so previously existed but was being bypassed. (#3774)
+
 ### Misc
 * Allow setOptions to accept argparse groups. (#3426)
 * Update dependencies (boto, boto3, futures) to be more recent and slightly more forgiving. (#3424)
