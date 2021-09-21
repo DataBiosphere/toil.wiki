@@ -74,5 +74,6 @@ _Bug Fixes_
 * Torque jobs that'll take over 24 hours no longer produce an error (#3702)
 * Add per-job environment variables to batch systems & set number of cores based on `job.cores` for OpenMP applications (#3573)
 * Fixed chainedJobs AttributeError in leader.py (#3741)
+* `readGlobalFile(symlink=False)` can no longer produce a hardlink to a symlink with FileJobStore and linked imports. (#3794)
 
 Thank you to our contributors: !
