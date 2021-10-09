@@ -2,6 +2,13 @@ The following items should be added to the changelog for the next Toil release, 
 
 # Version 5.6.0 Draft
 
+## Changelog
+
+### Misc
+
+Fixed two typos found by Debian's lintian checks #3814
+
+
 # Version 5.5.0 Draft 
 
 # Version 5.4.0 Draft
