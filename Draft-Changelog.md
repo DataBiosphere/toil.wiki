@@ -4,9 +4,20 @@ The following items should be added to the changelog for the next Toil release, 
 
 ## Changelog
 
+### CWL
+
+- CWL helper jobs: better disk & memory requirements #3834
+- Upgrade to cwltool 3.1.20211004060744 #3833
+  -   Fix erroneous URL encoding of final output filenames
+  -    Remove temporary directories when cache dir is empty string.
+        This also fixes https://github.com/common-workflow-language/cwltool/issues/1542
+       (Intermediary outputs are not deleted after workflow completion)!
+- Fix exception checking for `exit_code`; otherwise an `AttributeError` is raised instead of the correct exception (#3830)
+
 ### Misc
 
-Fixed two typos found by Debian's lintian checks #3814
+- Fixed two typos found by Debian's lintian checks #3814
+- CI: Enable codeql-analysis for Python code #3825
 
 
 # Version 5.5.0 Draft 
