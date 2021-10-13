@@ -18,6 +18,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 - Fixed two typos found by Debian's lintian checks #3814
 - CI: Enable codeql-analysis for Python code #3825
+- Enabled Dependabot to check and test updates of our dependencies. (#3826)
 
 
 # Version 5.5.0 Draft 
