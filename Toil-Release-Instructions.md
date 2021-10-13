@@ -38,11 +38,7 @@
 
 1. In a direct edit to the `releases/1.2.x` branch on GitHub, bump project version from `1.2.0` to `1.2.1a1` in `version_template.py`.
 
-1. On http://readthedocs.org/projects/toil/, from admin/versions, set version `1.2.0` to active and build it (click Submit).
-
-1. On http://readthedocs.org/projects/toil/, in admin/advanced, set `1.2.0` to be the default version.
-
-1. In GitHub, go to settings/branches and add `releases/1.2.x` as a protected branch if it is not already.
+1. On http://readthedocs.org/projects/toil/, check to make sure that the latest docs built correctly.
 
 # Hotfix Release, e.g. `1.2.1`
 
