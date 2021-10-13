@@ -24,9 +24,7 @@
 
 1. On GitHub create a release pointing to this tag. Include release notes giving an overview of bug fixes and new features in this release. Use the number of commits to `master` since the last release to see the changes. Note contributors.
 
-1. Push Docker:
-
-CI/CD now takes care of this so this step is unnecessary.
+1. CI/CD now takes care of this so this step is unnecessary, but left here as a reminder.
 
         docker login quay.io
         export TOIL_DOCKER_REGISTRY=quay.io/ucsc_cgl
