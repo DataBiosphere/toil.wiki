@@ -6,7 +6,7 @@
 
 1. In a direct commit/push to `master`, bump project version from `1.2.0a1` to `1.3.0a1` in `version_template.py`.
 
-1. In a direct commit/push to `releases/1.2.x`, bump project version from `1.2.0a1` to `1.2.0` in version_template.py.
+1. In a direct commit/push to `releases/1.2.x`, bump project version from `1.2.0a1` to `1.2.0` in `version_template.py`.
 
 1. Build the updated branch from a fresh clone:
 
