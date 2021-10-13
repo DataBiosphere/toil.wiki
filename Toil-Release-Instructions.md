@@ -26,12 +26,14 @@
 
 1. Push Docker:
 
+CI/CD now takes care of this so this step is unnecessary.
+
         docker login quay.io
         export TOIL_DOCKER_REGISTRY=quay.io/ucsc_cgl
         export TOIL_DOCKER_NAME=toil
         make push_docker
 
-1. Tag that image with `latest` and `1.2.0`: https://quay.io/repository/ucsc_cgl/toil?tab=tags.
+1. Once the images are created (CI/CD appliance tests conclude), tag the images with `latest` and `1.2.0`: https://quay.io/repository/ucsc_cgl/toil?tab=tags.
 
 1. **PyPI** - **WARNING**: This step cannot be redone!  First make sure that the proper credentials are in `~/.pypirc`, then:
 
