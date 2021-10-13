@@ -15,7 +15,7 @@
         virtualenv --system-site-packages -p python3.6 --never-download venv
         . venv/bin/activate
         make prepare
-        make develop extras=[all] (must be the same as the extras in Dockerfile.py)
+        make develop extras=[all]  # (must be the same as the extras in Dockerfile.py)
 
 1.  Once the tests in step 2 finish, tag the HEAD commit on the `releases/1.2.x` branch as `releases/1.2.0` and push that tag:
 
