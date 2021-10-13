@@ -24,12 +24,7 @@
 
 1. On GitHub create a release pointing to this tag. Include release notes giving an overview of bug fixes and new features in this release. Use the number of commits to `master` since the last release to see the changes. Note contributors.
 
-1. CI/CD now takes care of this so this step is unnecessary, but left here as a reminder.
-
-        docker login quay.io
-        export TOIL_DOCKER_REGISTRY=quay.io/ucsc_cgl
-        export TOIL_DOCKER_NAME=toil
-        make push_docker
+1. CI/CD will create and upload the appliance images to quay.io.  Note: This used to be done manually with `make push_docker`.
 
 1. Once the images are created (CI/CD appliance tests conclude), tag the images with `latest` and `1.2.0`: https://quay.io/repository/ucsc_cgl/toil?tab=tags.
 
