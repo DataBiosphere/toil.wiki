@@ -13,6 +13,7 @@ The following items should be added to the changelog for the next Toil release, 
         This also fixes https://github.com/common-workflow-language/cwltool/issues/1542
        (Intermediary outputs are not deleted after workflow completion)!
 - Fix exception checking for `exit_code`; otherwise an `AttributeError` is raised instead of the correct exception (#3830)
+- Bump cwltest from 2.1.20210626101542 to 2.2.20210901154959 and greater (#3848)
 
 ### Misc
 
