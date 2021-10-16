@@ -20,7 +20,7 @@ The following items should be added to the changelog for the next Toil release, 
 - CI: Enable codeql-analysis for Python code #3825
 - Enabled Dependabot to check and test updates of our dependencies. (#3826)
 - Dependabot-suggested dependency updates and wider dependency version ranges #3851
-
+- Update docker module version (#3860)
 
 # Version 5.5.0 Draft 
 
