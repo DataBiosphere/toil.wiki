@@ -15,6 +15,9 @@ The following items should be added to the changelog for the next Toil release, 
 - Fix exception checking for `exit_code`; otherwise an `AttributeError` is raised instead of the correct exception (#3830)
 - Bump cwltest from 2.1.20210626101542 to 2.2.20210901154959 and greater (#3848)
 
+### Slurm
+- The SlurmBatchSystem.Worker now knows how to coalesce status calls. This significantly reduces the load on the Slurm accounting and control system. (#3822)
+
 ### Misc
 
 - Fixed two typos found by Debian's lintian checks #3814
