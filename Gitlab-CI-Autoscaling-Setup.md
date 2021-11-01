@@ -35,8 +35,6 @@ rbac:
 gitlabUrl: https://ucsc-ci.com/
 runnerRegistrationToken: "!!!PASTE TOKEN HERE!!!"
 runners:
-  cache:
-    secretName: shared-s3-credentials-literal
   config: |
     [[runners]]
       name = "Kubernetes Runner"
