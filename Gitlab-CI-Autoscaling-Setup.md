@@ -26,6 +26,50 @@ I also had to adjust the Toil tests to not rely on having AWS access via an IAM 
 To actually set up the Gitlab runner, I grabbed the runner registration token for the Gitlab entity I wanted to own the runner (in this case, the DataBiosphere organization) and made a `values.yml` file with it to configure the Helm chart:
 
 ```
+checkInterval: 30
+concurrent: 20
+imagePullPolicy: Always
+rbac:
+  create: false
+  serviceAccountName: toil-svc
+gitlabUrl: https://ucsc-ci.com/
+runnerRegistrationToken: "!!!PASTE TOKEN HERE!!!"
+runners:
+  cache:
+    secretName: shared-s3-credentials-literal
+  config: |
+    [[runners]]
+      name = "Kubernetes Runner"
+      output_limit = 40960
+      [runners.kubernetes]
+        namespace = "toil"
+        image = "quay.io/vgteam/vg_ci_prebake"
+        poll_timeout = 86400
+        privileged = true
+        service_account = "toil-svc"
+        cpu_limit = "4000m"
+        cpu_request = "4000m"
+        memory_limit = "15Gi"
+        memory_request = "15Gi"
+        ephemeral_storage_limit = "20Gi"
+        ephemeral_storage_request = "20Gi"
+        service_cpu_limit = "4000m"
+        service_cpu_request = "4000m"
+        service_memory_limit = "8Gi"
+        service_memory_request = "8Gi"
+        service_ephemeral_storage_limit = "20Gi"
+        service_ephemeral_storage_request = "20Gi"
+        helper_cpu_limit = "500m"
+        helper_cpu_request = "500m"
+        helper_memory_limit = "256M"
+        helper_memory_request = "256M"
+        helper_ephemeral_storage_limit = "20Gi"
+        helper_ephemeral_storage_request = "20Gi"
+```
+
+Or in the old format:
+
+```
 cat >values.yml <<EOF
 imagePullPolicy: Always
 gitlabUrl: "https://ucsc-ci.com/"
