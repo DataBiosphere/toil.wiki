@@ -25,6 +25,18 @@ The following items should be added to the changelog for the next Toil release, 
 - Enabled Dependabot to check and test updates of our dependencies. (#3826)
 - Dependabot-suggested dependency updates and wider dependency version ranges #3851
 - Update docker module version (#3860)
+ * Caching tests are less hard
+ * Singularity wrapper will retry pulls
+ * Service and function job names are now stored in the real name field
+ * `ruamel.yaml` package constrained to a working, container-compatible version
+ * CWL tests on Kubernetes now produce JUnit per-test logs
+ * CWL tests on Kubernetes use a `cwltest` that can get logs from timed-out tests
+ * CWL tests run fewer tests in parallel
+ * Services that stop themselves successfully no longer return to the leader before jobs that officially depend on them
+ * Deadlock detector is now mollified by job update activity
+ * Random job graph tests can pack more jobs into smaller machines
+ * Boto retry logic uses universal status-check function
+ * `testServiceParallelRecursive` has a timeout
 
 # Version 5.5.0 Draft 
 
