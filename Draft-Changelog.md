@@ -20,11 +20,11 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 
-- Fixed two typos found by Debian's lintian checks #3814
-- CI: Enable codeql-analysis for Python code #3825
-- Enabled Dependabot to check and test updates of our dependencies. (#3826)
-- Dependabot-suggested dependency updates and wider dependency version ranges #3851
-- Update docker module version (#3860)
+ * Fixed two typos found by Debian's lintian checks #3814
+ * CI: Enable codeql-analysis for Python code #3825
+ * Enabled Dependabot to check and test updates of our dependencies. (#3826)
+ * Dependabot-suggested dependency updates and wider dependency version ranges #3851
+ * Update docker module version (#3860)
  * Caching tests are less hard
  * Singularity wrapper will retry pulls
  * Service and function job names are now stored in the real name field
