@@ -16,6 +16,12 @@ The following items should be added to the changelog for the next Toil release, 
 - Bump cwltest from 2.1.20210626101542 to 2.2.20210901154959 and greater (#3848)
 - Use latest cwltest 2.2.20211116163652 with @adamnovak 's changes
 
+### Kubernetes
+- `--statusWait` option now exists to control frequency of the running/issued jobs message.
+- Non-caching Kubernetes CWL conformance tests now place their JUnit test report file in the right place.
+- Kubernetes batch system has additional debug logging
+- Kubernetes `Job` objects created by Toil will now be automatically deleted by the cluster an hour after completion, instead of either never or whenever the Kubernetes cluster admins feel like it.
+
 ### Slurm
 - The SlurmBatchSystem.Worker now knows how to coalesce status calls. This significantly reduces the load on the Slurm accounting and control system. (#3822)
 
