@@ -17,6 +17,7 @@ The following items should be added to the changelog for the next Toil release, 
 - Use latest cwltest 2.2.20211116163652 with @adamnovak 's changes
 
 ### Kubernetes
+#3936:
 - `--statusWait` option now exists to control frequency of the running/issued jobs message.
 - Non-caching Kubernetes CWL conformance tests now place their JUnit test report file in the right place.
 - Kubernetes batch system has additional debug logging
