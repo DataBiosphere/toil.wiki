@@ -1,6 +1,6 @@
 The following items should be added to the changelog for the next Toil release, at which point the list should be cleared. Add new items at the bottom:
 
-# Version 5.6.0 Draft
+# Version 6.0.0 Draft
 
 ## Changelog
 
