@@ -4,47 +4,59 @@ The following items should be added to the changelog for the next Toil release, 
 
 ## Changelog
 
-### CWL
 
-- CWL helper jobs: better disk & memory requirements #3834
-- Upgrade to cwltool 3.1.20211004060744 #3833
-  -   Fix erroneous URL encoding of final output filenames
-  -    Remove temporary directories when cache dir is empty string.
-        This also fixes https://github.com/common-workflow-language/cwltool/issues/1542
-       (Intermediary outputs are not deleted after workflow completion)!
-- Fix exception checking for `exit_code`; otherwise an `AttributeError` is raised instead of the correct exception (#3830)
-- Bump cwltest from 2.1.20210626101542 to 2.2.20210901154959 and greater (#3848)
-- Use latest cwltest 2.2.20211116163652 with @adamnovak 's changes
+### Highlighted Features Added
+* Integrate ARM Docker builds to make multi-arch images. #3802
+* WES support and server mode. #3779
+* TES batch system prototype. #3821
+
+### Breaking Changes
+* Remove --disableCaching's true/false argument. #3869
+
+### CWL
+* CWL helper jobs: better disk & memory requirements. #3834
+* CWL: safer test path generation for post-install testing. #3818
 
 ### Kubernetes
-#3936:
-- `--statusWait` option now exists to control frequency of the running/issued jobs message.
-- Non-caching Kubernetes CWL conformance tests now place their JUnit test report file in the right place.
-- Kubernetes batch system has additional debug logging
-- Kubernetes `Job` objects created by Toil will now be automatically deleted by the cluster an hour after completion, instead of either never or whenever the Kubernetes cluster admins feel like it.
+* Assign Kubernetes jobs an explicit TTL. #3936
+* Wait for node creation. #3934
 
-### Slurm
-- The SlurmBatchSystem.Worker now knows how to coalesce status calls. This significantly reduces the load on the Slurm accounting and control system. (#3822)
+### Dependencies
+* Enable Dependabot updates. #3827
+* Multiple consolidated dependabot updates. #3851
+* Update addict requirement from <2.3,>=2.2.1 to >=2.2.1,<2.5. #3861
+* Bump cwltool to 3.1.20211107152837. (#3833 #3866 #3909)
+* Bump cwltest from 2.1.20210626101542 to 2.2.20210901154959. #3848
+* Bump flake8 from 3.8.4 to 4.0.1. #3847
+* Allow more docker-py versions. #3860
+* Remove pyyaml dependency. #3858
 
 ### Misc
+* Update cleanup script. #3937
+* Remove use of sys.maxsize. #3824
+* Spelling fixes. #3814
+* Add codeql-analysis for Python. #3825
+* Update jobstore function names. #3809
+* Move AMI functions to lib. #3810
+* Add "make pyupgrade" (py36-plus). #3805
+* Type hints.  #3930
+* Coalesce status calls in slurm. #3822
+* Python logging takes format values as *args. #3852
+* Change quick test to a 10 minute timeout. #3843
+* Add make uninstall to makefile. #3883
 
- * Fixed two typos found by Debian's lintian checks #3814
- * CI: Enable codeql-analysis for Python code #3825
- * Enabled Dependabot to check and test updates of our dependencies. (#3826)
- * Dependabot-suggested dependency updates and wider dependency version ranges #3851
- * Update docker module version (#3860)
- * Caching tests are less hard
- * Singularity wrapper will retry pulls
- * Service and function job names are now stored in the real name field
- * `ruamel.yaml` package constrained to a working, container-compatible version
- * CWL tests on Kubernetes now produce JUnit per-test logs
- * CWL tests on Kubernetes use a `cwltest` that can get logs from timed-out tests
- * CWL tests run fewer tests in parallel
- * Services that stop themselves successfully no longer return to the leader before jobs that officially depend on them
- * Deadlock detector is now mollified by job update activity
- * Random job graph tests can pack more jobs into smaller machines
- * Boto retry logic uses universal status-check function
- * `testServiceParallelRecursive` has a timeout
+_Bug Fixes_
+* Stop checkpoints from being reissued multiple times. #3931
+* Don't consult LSF config when explicitly defining memory units. #3820
+* Robustly remove state dirs. #3836
+* Fix exception checking for exit_code. #3830
+* Use exitStatus instead of exitReason for batch exit type comparison. #3839
+* Update cwltest to improve K8 runs. #3935
+* Consolidated CI Fixes. #3887
+* Fix CWL conformance tests. #3891
+
+Thank you to our contributors: @mr-c, @adamnovak, @w-gao, @jonathanxu18, @Hexotical, @tmooney, @nikhil, and @gmloose!
+
 
 # Version 5.5.0 Draft 
 
