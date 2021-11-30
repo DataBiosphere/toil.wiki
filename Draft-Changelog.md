@@ -9,6 +9,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Integrate ARM Docker builds to make multi-arch images. #3802
 * WES support and server mode. #3779
 * TES batch system prototype. #3821
+* Support for new resource syntax in PBSPro. #3048
 
 ### Breaking Changes
 * Remove --disableCaching's true/false argument. #3869
