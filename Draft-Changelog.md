@@ -16,6 +16,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### CWL
 * CWL helper jobs: better disk & memory requirements. #3834
 * CWL: safer test path generation for post-install testing. #3818
+* More detailed names, which show up in job names sent to BatchSystem schedulers. #3941 (was #3893)
 
 ### Kubernetes
 * Assign Kubernetes jobs an explicit TTL. #3936
@@ -44,6 +45,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Python logging takes format values as *args. #3852
 * Change quick test to a 10 minute timeout. #3843
 * Add make uninstall to makefile. #3883
+* Fix toil kill to find shared pid.log file (with unit test). #3941 (was #3932)
 
 _Bug Fixes_
 * Stop checkpoints from being reissued multiple times. #3931
