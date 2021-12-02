@@ -48,6 +48,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Change quick test to a 10 minute timeout. #3843
 * Add make uninstall to makefile. #3883
 * Fix toil kill to find shared pid.log file (with unit test). #3941 (was #3932)
+* Update documentation. #3947
 
 _Bug Fixes_
 * Stop checkpoints from being reissued multiple times. #3931
