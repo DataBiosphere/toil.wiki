@@ -10,6 +10,7 @@ The following items should be added to the changelog for the next Toil release, 
 * WES support and server mode. #3779
 * TES batch system prototype. #3821
 * Support for new resource syntax in PBSPro. #3048
+* Toil now looks for lost jobs every minute instead of every hour #3948
 
 ### Breaking Changes
 * Remove --disableCaching's true/false argument. #3869
