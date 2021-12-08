@@ -62,4 +62,6 @@ Install the new runner with the old config:
 helm install --namespace toil gitlab-toil-kubernetes-runner -f values.yml gitlab/gitlab-runner
 ```
 
-That's it.
+That's it, though you can sanity check here to see the new runner (and what should be the updated version):
+
+https://ucsc-ci.com/admin/runners
