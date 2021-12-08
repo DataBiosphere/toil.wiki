@@ -1,4 +1,4 @@
-To update Toil's Gitlab runner, you'll first need a kube config to access the cluster (email Erich Weiler)
+To update Toil's Gitlab runner, you'll first need a kube config to access the cluster (email Erich Weiler).
 
 Next, run this to get the current runner config:
 
