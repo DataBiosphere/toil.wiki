@@ -59,5 +59,6 @@ _Bug Fixes_
 * Update cwltest to improve K8 runs. #3935
 * Consolidated CI Fixes. #3887
 * Fix CWL conformance tests. #3891
+* Toil-managed cluster scaling should work again with `--metrics`. #3943
 
 Thank you to our contributors: @mr-c, @adamnovak, @w-gao, @jonathanxu18, @Hexotical, @tmooney, @nikhil, and @gmloose!
