@@ -13,9 +13,9 @@ checkInterval: 30
 concurrent: 20
 gitlabUrl: https://ucsc-ci.com/
 imagePullPolicy: Always
-  rbac:
+rbac:
   create: false
-serviceAccountName: toil-svc
+  serviceAccountName: toil-svc
 runnerRegistrationToken: averyverysecrettoken
 runners:
   config: |
@@ -50,16 +50,18 @@ runners:
 
 Write this into a file called “values.yml”.
 
-Remove the old runner:
+Update the repo so that helm knows what the latest version is:
 
 ```
-helm uninstall --namespace toil gitlab-toil-kubernetes-runner
+helm repo update
 ```
 
-Install the new runner with the old config:
+You can optionally just copy down the old `values.yml` into a local version.
+
+Finally, update the runner:
 
 ```
-helm install --namespace toil gitlab-toil-kubernetes-runner -f values.yml gitlab/gitlab-runner
+helm upgrade --namespace toil gitlab-toil-kubernetes-runner -f values.yml gitlab/gitlab-runner
 ```
 
 That's it, though you can sanity check here to see the new runner (and what should be the updated version):
