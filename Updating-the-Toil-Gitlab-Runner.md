@@ -50,13 +50,11 @@ runners:
 
 Write this into a file called “values.yml”.
 
-Update the repo so that helm knows what the latest version is:
+Update so that helm knows what the latest version is:
 
 ```
 helm repo update
 ```
-
-You can optionally just copy down the old `values.yml` into a local version.
 
 Finally, update the runner:
 
