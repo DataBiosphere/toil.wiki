@@ -20,6 +20,7 @@ The following items should be added to the changelog for the next Toil release, 
 * CWL: safer test path generation for post-install testing. (#3818)
 * More detailed names, which show up in job names sent to BatchSystem schedulers. #3941 (was #3893)
 * If you use scatter and collect files,  duplicates are correctly dealt with and renamed. (#3968)
+* CWL: at the end of a job, ask cwltool to cleanup (#3965)
 
 ### Kubernetes
 * Assign Kubernetes jobs an explicit TTL. (#3936)
