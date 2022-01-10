@@ -12,7 +12,7 @@
 
         git clone https://github.com/Databiosphere/toil.git
         git checkout releases/1.2.x
-        virtualenv --system-site-packages -p python3.6 --never-download venv
+        virtualenv --system-site-packages -p python3.9 --never-download venv
         . venv/bin/activate
         make prepare
         make develop extras=[all]  # (must be the same as the extras in Dockerfile.py)
