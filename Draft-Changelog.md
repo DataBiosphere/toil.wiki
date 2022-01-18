@@ -51,7 +51,8 @@ The following items should be added to the changelog for the next Toil release, 
 * Add make uninstall to makefile. (#3883)
 * Fix toil kill to find shared pid.log file (with unit test). #3941 (was #3932)
 * Update documentation. (#3947)
-+ Remove remains of Travis. (#3976)
+* Remove remains of Travis. (#3976)
+* Singularity is now installed from https://snapshot.debian.org/ so it can't change. (#4006)
 
 _Bug Fixes_
 * Stop checkpoints from being reissued multiple times. (#3931)
