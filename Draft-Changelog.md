@@ -18,9 +18,12 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Dependencies
 
+*   Toil server now requires Werkzeug 2. (#4011)
+
 
 ### Misc
 * Singularity is now installed from https://snapshot.debian.org/ so it can't change. (#4006)
+*  Toil server now typechecks when installed with Werkzeug 2. (#4011)
 
 _Bug Fixes_
 
