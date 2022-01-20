@@ -13,6 +13,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### CWL
 
+* Scatter job names: use period separator instead of square brackets. (#4008)
+
 ### Kubernetes
 
 
