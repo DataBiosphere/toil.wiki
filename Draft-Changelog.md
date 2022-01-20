@@ -7,6 +7,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
+*  Add launch cluster support for ARM (#3971)
+
 
 ### Breaking Changes
 
