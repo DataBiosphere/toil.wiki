@@ -7,7 +7,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
-*  Add launch cluster support for ARM (#3971)
+* Add launch cluster support for ARM (#3971)
+* Add a new `aws_batch` batch system to run jobs on AWS Batch. (#3942)
 
 
 ### Breaking Changes
