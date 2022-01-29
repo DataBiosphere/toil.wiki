@@ -28,6 +28,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 
 ### Misc
+* Enhanced Python type hints to verify fix in #3953 (#3975)
 * Singularity is now installed from https://snapshot.debian.org/ so it can't change. (#4006)
 * Toil server now typechecks when installed with Werkzeug 2. (#4011)
 * Toil WES server now responds to `/engine/v1/status` to ease AGC integration (#3992)
