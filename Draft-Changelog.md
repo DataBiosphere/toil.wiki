@@ -33,6 +33,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil server now typechecks when installed with Werkzeug 2. (#4011)
 * Toil WES server now responds to `/engine/v1/status` to ease AGC integration (#3992)
 * Use an `init` process that reaps zombies on toil clusters (#3965)
+* Fixed many typos in comments (#4023)
 
 _Bug Fixes_
 
