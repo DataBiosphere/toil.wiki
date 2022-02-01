@@ -35,6 +35,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil WES server now responds to `/engine/v1/status` to ease AGC integration (#3992)
 * Use an `init` process that reaps zombies on toil clusters (#3965)
 * Fixed many typos in comments (#4023)
+* small type change as boto3-stubs fixed a bug; drop unneeded futures dependency (#4025)
 
 _Bug Fixes_
 
