@@ -19,6 +19,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Scatter job names: use period separator instead of square brackets. (#4008)
 * Bump cwltool from 3.1.20220117131913 to 3.1.20220119140128 (#4018)
 * Bump cwltool from 3.1.20220119140128 to 3.1.20220124184855 (#4020)
+* Add the ability to stream logs to a directory on the host path rather than in the container. (#4005)
 
 ### Kubernetes
 
