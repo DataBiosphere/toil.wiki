@@ -22,7 +22,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Add the ability to stream logs to a directory on the host path rather than in the container. (#4005)
 
 ### Kubernetes
-* Toil Kubernetes jobs now understand `cloud.google.com/gke-preemptible=true` node labels and taints
+* Toil Kubernetes jobs now understand `cloud.google.com/gke-preemptible=true` node labels and taints (#3946)
 
 
 ### Dependencies
