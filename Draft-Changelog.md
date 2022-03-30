@@ -43,6 +43,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 _Bug Fixes_
 
+* Toil now has a "coordination" directory, under /var/run if possible, for keeping lock files away from NFS. (#3880)
+
 
 Thank you to our contributors: @mr-c, @adamnovak, @w-gao, @jonathanxu18, @Hexotical, @tmooney, @nikhil, and @gmloose!
 
