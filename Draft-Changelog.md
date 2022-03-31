@@ -40,6 +40,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Fixed many typos in comments (#4023)
 * small type change as boto3-stubs fixed a bug; drop unneeded futures dependency (#4025)
 * Update WES set up docs to include minimum viable Internet `docker-compose` config (#3875)
+* Bring back kill loop in the single_machine batch system but with a timeout (#4070)
 
 _Bug Fixes_
 
