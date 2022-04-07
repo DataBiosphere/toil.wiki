@@ -45,6 +45,9 @@ The following items should be added to the changelog for the next Toil release, 
 _Bug Fixes_
 
 * Toil now has a "coordination" directory, under /var/run if possible, for keeping lock files away from NFS. (#3880)
+* Toil will no longer crash if the current user isn't in /etc/passwd. (#4056)
+* Toil Docker images now use Ubuntu 20.04 and Mesos 1.11. (#4078)
+
 
 
 Thank you to our contributors: @mr-c, @adamnovak, @w-gao, @jonathanxu18, @Hexotical, @tmooney, @nikhil, and @gmloose!
