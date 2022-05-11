@@ -11,7 +11,6 @@ The following items should be added to the changelog for the next Toil release, 
 * Add a new `aws_batch` batch system to run jobs on AWS Batch. (#3956)
 * Toil is now (nearly) usable as an AGC engine, pending the fix for https://github.com/aws/amazon-genomics-cli/issues/314 (#3904)
 
-
 ### Breaking Changes
 
 
@@ -42,6 +41,8 @@ The following items should be added to the changelog for the next Toil release, 
 * small type change as boto3-stubs fixed a bug; drop unneeded futures dependency (#4025)
 * Update WES set up docs to include minimum viable Internet `docker-compose` config (#3875)
 * Bring back kill loop in the single_machine batch system but with a timeout (#4070)
+* WES server now keeps workflow state information separate from workflow scratch directory (#4048)
+* WES server can keep workflow state information in S3 (#4048)
 
 _Bug Fixes_
 
