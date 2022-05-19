@@ -43,6 +43,8 @@ The following items should be added to the changelog for the next Toil release, 
 * Bring back kill loop in the single_machine batch system but with a timeout (#4070)
 * WES server now keeps workflow state information separate from workflow scratch directory (#4048)
 * WES server can keep workflow state information in S3 (#4048)
+* Register pytest markers to suppress warnings (#4079)
+
 
 _Bug Fixes_
 
