@@ -21,6 +21,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Bump cwltool from 3.1.20220119140128 to 3.1.20220124184855 (#4020)
 * Add the ability to stream logs to a directory on the host path rather than in the container. (#4005)
 * CWL conformance tests are now under CI on ARM architecture (#3890)
+* CWL `Directory` objects can now come from Amazon S3 (#4094)
 
 ### Kubernetes
 * Toil Kubernetes jobs now understand `cloud.google.com/gke-preemptible=true` node labels and taints (#3946)
@@ -44,7 +45,11 @@ The following items should be added to the changelog for the next Toil release, 
 * WES server now keeps workflow state information separate from workflow scratch directory (#4048)
 * WES server can keep workflow state information in S3 (#4048)
 * Register pytest markers to suppress warnings (#4079)
-
+* Cactus integration tests should work again (#4106)
+* Added more tests for Toil's server mode and its integration with AGC components. (#4110)
+* Reduced the time to time out CANCELING WES workflows to CANCELED. (#4110)
+* Actually handle the case where the Toil workflow takes longer than our timeout to clean up after the Celery task is canceled. (#4111).
+* Toil `JobStore` implementations now support listing files, and polling files to see if they are directories, for URLs they implement. (#4010)
 
 _Bug Fixes_
 
@@ -52,6 +57,9 @@ _Bug Fixes_
 * Toil will no longer crash if the current user isn't in /etc/passwd. (#4056)
 * Toil Docker images now use Ubuntu 20.04 and Mesos 1.11. (#4078)
 * Change `toil kill` to use the job store shared file API to find `pid.log` (#3917)
+* Toil no longer stores state in S3 at keys with an extra leading `/`. (#4109)
+* S3 access can better work around not being allowed to `GetBucketLocation` (#4095)
+* S3 file import works even if Toil is running in a Virtual Private Cloud with a special local-network S3 Endpoint set up, and the source bucket is in a different region from Toil and the job store bucket. (#4010)
 
 
 Thank you to our contributors: @mr-c, @adamnovak, @w-gao, @jonathanxu18, @Hexotical, @tmooney, @nikhil, and @gmloose!
