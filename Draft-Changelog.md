@@ -9,7 +9,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 * Add launch cluster support for ARM (#3971)
 * Add a new `aws_batch` batch system to run jobs on AWS Batch. (#3956)
-* Toil is now (nearly) usable as an AGC engine, pending the fix for https://github.com/aws/amazon-genomics-cli/issues/314 (#3904)
+* Toil is now usable as an AGC engine (#3904)
 
 ### Breaking Changes
 
