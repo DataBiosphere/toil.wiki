@@ -46,8 +46,8 @@ The following items should be added to the changelog for the next Toil release, 
 * WES server can keep workflow state information in S3 (#4048)
 * Register pytest markers to suppress warnings (#4079)
 * Cactus integration tests should work again (#4106)
-* Added more tests for Toil's server mode and its integration with AGC components. (#4110)
-* Reduced the time to time out CANCELING WES workflows to CANCELED. (#4110)
+* Added more tests for Toil's server mode and its integration with AGC components. (#4113)
+* Reduced the time to time out CANCELING WES workflows to CANCELED. (#4113)
 * Actually handle the case where the Toil workflow takes longer than our timeout to clean up after the Celery task is canceled. (#4111).
 * Toil `JobStore` implementations now support listing files, and polling files to see if they are directories, for URLs they implement. (#4010)
 
