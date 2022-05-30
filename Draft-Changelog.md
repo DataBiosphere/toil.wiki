@@ -29,7 +29,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Dependencies
 
-*   Toil server now requires Werkzeug 2. (#4011)
+* Toil server now requires Werkzeug 2. (#4011)
+* Toil now accepts the newest 1.x `google-cloud-storage` module (#3889)
 
 
 ### Misc
