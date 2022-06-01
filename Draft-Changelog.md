@@ -51,6 +51,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Reduced the time to time out CANCELING WES workflows to CANCELED. (#4113)
 * Actually handle the case where the Toil workflow takes longer than our timeout to clean up after the Celery task is canceled. (#4111).
 * Toil `JobStore` implementations now support listing files, and polling files to see if they are directories, for URLs they implement. (#4010)
+* There are some potentially useful git hook scripts in contrib/hooks (#4105)
 
 _Bug Fixes_
 
