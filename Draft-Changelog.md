@@ -25,6 +25,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Kubernetes
 * Toil Kubernetes jobs now understand `cloud.google.com/gke-preemptible=true` node labels and taints (#3946)
+* Adds script to contrib folder for pod murder bot which runs on Sunday to cleanup hanging jobs over 2 days old in the Toil Kubernetes from CI runs. (#3749)
 
 
 ### Dependencies
