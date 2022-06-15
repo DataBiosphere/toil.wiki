@@ -22,6 +22,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Add the ability to stream logs to a directory on the host path rather than in the container. (#4005)
 * CWL conformance tests are now under CI on ARM architecture (#3890)
 * CWL `Directory` objects can now come from Amazon S3 (#4094)
+* Fix wrong filename in output due to name conflict (#4139)
 
 ### Kubernetes
 * Toil Kubernetes jobs now understand `cloud.google.com/gke-preemptible=true` node labels and taints (#3946)
