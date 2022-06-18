@@ -11,6 +11,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Add a new `aws_batch` batch system to run jobs on AWS Batch. (#3956)
 * Toil is now usable as an AGC engine (#3904)
 
+
 ### Breaking Changes
 
 
@@ -64,6 +65,7 @@ _Bug Fixes_
 * Toil no longer stores state in S3 at keys with an extra leading `/`. (#4109)
 * S3 access can better work around not being allowed to `GetBucketLocation` (#4095)
 * S3 file import works even if Toil is running in a Virtual Private Cloud with a special local-network S3 Endpoint set up, and the source bucket is in a different region from Toil and the job store bucket. (#4010)
+* Toil now handles job deletes coming in late with FileJobStore, and warns instead of crashing (#4092).
 
 
 Thank you to our contributors: @mr-c, @adamnovak, @w-gao, @jonathanxu18, @Hexotical, @tmooney, @nikhil, and @gmloose!
