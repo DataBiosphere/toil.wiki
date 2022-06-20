@@ -68,7 +68,7 @@ _Bug Fixes_
 * S3 access can better work around not being allowed to `GetBucketLocation` (#4095)
 * S3 file import works even if Toil is running in a Virtual Private Cloud with a special local-network S3 Endpoint set up, and the source bucket is in a different region from Toil and the job store bucket. (#4010)
 * Toil now handles job deletes coming in late with FileJobStore, and warns instead of crashing (#4092).
-
+* Toil's `qsub` commands will now pre-split the commands we want `qsub` to run (#4150)
 
 Thank you to our contributors: @mr-c, @adamnovak, @w-gao, @jonathanxu18, @Hexotical, @tmooney, @nikhil, and @gmloose!
 
