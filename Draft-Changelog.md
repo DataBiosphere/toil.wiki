@@ -28,6 +28,8 @@ The following items should be added to the changelog for the next Toil release, 
 ### Kubernetes
 * Toil Kubernetes jobs now understand `cloud.google.com/gke-preemptible=true` node labels and taints (#3946)
 * Adds script to contrib folder for pod murder bot which runs on Sunday to cleanup hanging jobs over 2 days old in the Toil Kubernetes from CI runs. (#3749)
+* Toil will no longer wait indefinitely on pods that are stuck in `ContainerCreating` (#4145)
+* Toil will tell Kubernetes to create `TOIL_KUBERNETES_HOST_PATH` for its pods if it does not exist already (#4145) 
 
 
 ### Dependencies
