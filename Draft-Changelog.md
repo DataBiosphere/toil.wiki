@@ -24,6 +24,7 @@ The following items should be added to the changelog for the next Toil release, 
 * CWL conformance tests are now under CI on ARM architecture (#3890)
 * CWL `Directory` objects can now come from Amazon S3 (#4094)
 * Fix wrong filename in output due to name conflict (#4139)
+* Run CWL conformance tests via WES (#3876)
 
 ### Kubernetes
 * Toil Kubernetes jobs now understand `cloud.google.com/gke-preemptible=true` node labels and taints (#3946)
