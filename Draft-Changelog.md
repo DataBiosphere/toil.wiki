@@ -71,6 +71,7 @@ _Bug Fixes_
 * Toil now handles job deletes coming in late with FileJobStore, and warns instead of crashing (#4092).
 * Toil's `qsub` commands will now pre-split the commands we want `qsub` to run (#4150)
 * Grafana dashboard now works on ARM clusters (#3733).
+* Make file job store only make case insensitive directories. (#2501)
 
 Thank you to our contributors: @mr-c, @adamnovak, @w-gao, @jonathanxu18, @Hexotical, @tmooney, @nikhil, and @gmloose!
 
