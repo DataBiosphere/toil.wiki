@@ -172,6 +172,10 @@ Note that every time you do this (or the pod restarts) it registers a new runner
 
 Also, to make this work, I had to get Erich to set a sensible default disk request and limit of 10 GB on the namespace. The Helm chart only allows you to set the CPU and memory requests and limits, and was using a disk limit of `500 Mi`, which was much too small. Unfortunately, this setting has to be configured at the namespace level, so it affects anything else in the namespace that doesn't specify its own disk request/limit. This setting is now configured on the `toil` and `vg` namespaces.
 
+## Updating
+
+If you need to update the runner (for example, to change a registration token), you can get the existing configuration with `helm list` to find the release and then `helm get values RELEASE` to get the `values.yml` content for the release.
+
 # Old AWS-Based Setup
 
 I have set up an autoscaling Gitlab runner on AWS to run multiple tests in parallel.
