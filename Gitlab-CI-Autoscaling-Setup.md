@@ -174,7 +174,7 @@ Also, to make this work, I had to get Erich to set a sensible default disk reque
 
 ## Updating
 
-If you need to update the runner (for example, to change a registration token), you can get the existing configuration with `helm list` to find the release and then `helm get values RELEASE` to get the `values.yml` content for the release.
+If you need to update the runner (for example, to change a registration token), you can get the existing configuration with `helm list` to find the release and then `helm get values -o yaml RELEASE >values.yml` to get the current `values.yml` content for the release.
 
 # Old AWS-Based Setup
 
