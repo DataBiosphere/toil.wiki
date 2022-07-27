@@ -9,6 +9,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Breaking Changes
 
 ### CWL
+* `schema-salad` is restricted to version 8.2 or below which can validate CWL version strings properly and not as files (#4168)
 
 ### Kubernetes
 
