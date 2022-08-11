@@ -6,17 +6,24 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
+* Toil server now exposes workflow tasks via WES (#4046).
+* Toil server now has a `--wes_dialect agc` option that will hide any tasks that don't have Amazon Batch job IDs, and put the IDs in the task names for those that do (#4047).
+
 ### Breaking Changes
 
 ### CWL
-* `schema-salad` is restricted to version 8.2 or below which can validate CWL version strings properly and not as files (#4168)
+ * `schema-salad` is restricted to version 8.2 or below which can validate CWL version strings properly and not as files (#4168)
+ * CWL job unit and display names have been changed to make more sense as task names, and management of them has been unified into a `CWLNamedJob`. (#4046/#4047)
 
 ### Kubernetes
 
 ### Dependencies
 
 ### Misc
-* Toil WES server now accepts requests that leave out workflow_params. (#4037)
+ * Toil WES server now accepts requests that leave out workflow_params. (#4037)
+ * The `MessageBus` has been expanded to use `pypubsub`, and now has `MessageInbox` and `MessageOutbox` objects to represent connections to it. (#4046/#4047)
+ * `ToilMetrics` now rides on the `MessageBus` rails. (#4046/#4047)
+ * Toil workflows now have a `--writeMessages` option, which takes a file to which a line-oriented stream of `MessageBus` messages will be written. Reading this file will allow you to recover the current state of the workflow. (#4046/#4047)
 
 _Bug Fixes_
 
