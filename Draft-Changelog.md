@@ -24,6 +24,7 @@ The following items should be added to the changelog for the next Toil release, 
  * The `MessageBus` has been expanded to use `pypubsub`, and now has `MessageInbox` and `MessageOutbox` objects to represent connections to it. (#4046/#4047)
  * `ToilMetrics` now rides on the `MessageBus` rails. (#4046/#4047)
  * Toil workflows now have a `--writeMessages` option, which takes a file to which a line-oriented stream of `MessageBus` messages will be written. Reading this file will allow you to recover the current state of the workflow. (#4046/#4047)
+ * Add code for warning check to be used when launching cluster with AWS. (#3514)
 
 _Bug Fixes_
 
