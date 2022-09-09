@@ -174,7 +174,12 @@ Also, to make this work, I had to get Erich to set a sensible default disk reque
 
 ## Updating
 
-If you need to update the runner (for example, to change a registration token), you can get the existing configuration with `helm list` to find the release and then `helm get values -o yaml RELEASE >values.yml` to get the current `values.yml` content for the release.
+If you need to update the runner (for example, to change a registration token, or to upgrade to a new Gitlab), you can:
+
+1. Do `helm -n toil list` to find the release to update. We will use `` in our example.
+2. Get the existing configuration with `helm -n toil get values -o yaml RELEASE >values.yml`.
+3. Do `helm repo update` to make sure your `gitlab` repo is up to date. If you are on a different machine than the one you originally deployed from, you might need to add the `gitlab` repo as explained in the [Gitlab documentation](https://docs.gitlab.com/runner/install/kubernetes.html#installing-gitlab-runner-using-the-helm-chart).
+4. Upgrade to the newest version of the chart: `helm -n toil upgrade --recreate-pods gitlab-toil-kubernetes-runner -f values.yml gitlab/gitlab-runner`
 
 # Old AWS-Based Setup
 
