@@ -27,8 +27,9 @@ The following items should be added to the changelog for the next Toil release, 
  * Add code for warning check to be used when launching cluster with AWS. (#3514)
  * Use a CI prebake image for gitlab testing. (#4185)
  * Toil clusters now have `/var/tmp` as the default temporary directory, since they often make large temporary files (#4148)
- * Only use `/var/run/user` if XDG tells us we have it in our session. Otherwise we will try other places, including `/run/lock/toil`. (#4170)
+
 _Bug Fixes_
+ * Only use `/var/run/user` if XDG tells us we have it in our session. Otherwise we will try other places, including `/run/lock/toil`. (#4170)
 
 
 Thank you to our contributors: 
