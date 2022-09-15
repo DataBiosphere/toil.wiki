@@ -26,7 +26,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil workflows now have a `--writeMessages` option, which takes a file to which a line-oriented stream of `MessageBus` messages will be written. Reading this file will allow you to recover the current state of the workflow. (#4046/#4047)
  * Add code for warning check to be used when launching cluster with AWS. (#3514)
  * Use a CI prebake image for gitlab testing. (#4185)
-
+ * Toil clusters now have `/var/tmp` as the default temporary directory, since they often make large temporary files (#4148)
+ * Only use `/var/run/user` if XDG tells us we have it in our session. Otherwise we will try other places, including `/run/lock/toil`. (#4170)
 _Bug Fixes_
 
 
