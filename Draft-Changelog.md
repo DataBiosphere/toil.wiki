@@ -8,14 +8,19 @@ The following items should be added to the changelog for the next Toil release, 
 
 * Toil server now exposes workflow tasks via WES (#4046).
 * Toil server now has a `--wes_dialect agc` option that will hide any tasks that don't have Amazon Batch job IDs, and put the IDs in the task names for those that do (#4047).
+* Toil jobs now accept an `accelerators` requirement, like `accelerators=1` or `accelerators={'kind': 'gpu', 'brand': 'nvidia', 'count': 2}` (#4163)
+ 
 
 ### Breaking Changes
 
 ### CWL
  * `schema-salad` is restricted to version 8.2 or below which can validate CWL version strings properly and not as files (#4168)
  * CWL job unit and display names have been changed to make more sense as task names, and management of them has been unified into a `CWLNamedJob`. (#4046/#4047)
+ * CWL `CUDARequirement` is parsed by `cwltool` and turned into a requirement for the minimum requested number of nvidia GPU accelerators (#3982)
 
 ### Kubernetes
+ * `KubernetesBatchSystem` can add `nvidia.com/gpu` and `amd.com/gpu` resource requests for jobs that request those accelerators (#4163)
+ * `KubernetesBatchSystem` can request GPUs by `model` key, if nodes are labeled appropriately (#4163)
 
 ### Dependencies
 
@@ -29,6 +34,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil clusters now have `/var/tmp` as the default temporary directory, since they often make large temporary files (#4148)
  * Adds basic testing for slurm using a slurm docker cluster by running sample workflows. (#3856)
  * Add message bus documentation (#4239)
+ * `SingleMachineBatchSystem` can schedule nvidia GPU accelerators, limiting the concurrent jobs to no more than there are accelerators to support, and setting `CUDA_VISIBLE_DEVICES` in the tasks' environments to tell them which nvidia GPU(s) to use. (#4163)
+ * `AWSBatchBatchSystem` can use AWS Batch's GPU resource to provide nvidia GPU accelerators (#4163)
 
 _Bug Fixes_
  * Only use `/var/run/user` if XDG tells us we have it in our session. Otherwise we will try other places, including `/run/lock/toil`. (#4170)
