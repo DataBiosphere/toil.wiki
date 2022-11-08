@@ -13,6 +13,7 @@ The following items should be added to the changelog for the next Toil release, 
  
 
 ### Breaking Changes
+ * Toil's built-in autoscaler now guesses that some memory and disk space on nodes will not actually be available for jobs; pass `--assumeZeroOverhead` to revert to the old behavior (#2103) 
 
 ### CWL
  * `schema-salad` is restricted to version 8.2 or below which can validate CWL version strings properly and not as files (#4168)
