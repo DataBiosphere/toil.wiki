@@ -38,6 +38,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Add message bus documentation (#4239)
  * `SingleMachineBatchSystem` can schedule nvidia GPU accelerators, limiting the concurrent jobs to no more than there are accelerators to support, and setting `CUDA_VISIBLE_DEVICES` in the tasks' environments to tell them which nvidia GPU(s) to use. (#4163)
  * `AWSBatchBatchSystem` can use AWS Batch's GPU resource to provide nvidia GPU accelerators (#4163)
+ * Toil jobs no longer need to re-run after their child/followOn/service jobs in order to delete themselves. (#3188)
 
 _Bug Fixes_
  * Only use `/var/run/user` if XDG tells us we have it in our session. Otherwise we will try other places, including `/run/lock/toil`. (#4170)
