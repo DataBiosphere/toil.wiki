@@ -40,6 +40,10 @@ The following items should be added to the changelog for the next Toil release, 
  * `AWSBatchBatchSystem` can use AWS Batch's GPU resource to provide nvidia GPU accelerators (#4163)
  * Toil jobs no longer need to re-run after their child/followOn/service jobs in order to delete themselves. (#3188)
  * Message bus is now thread safe (#4276)
+ * Docker build has been updated with new Aventer Mesos deb URL (fixes #4290)
+ * `docker` binary in the container has been updated to that included in the Ubuntu repos (fixes #4282)
+ * Singularity in the appliance has been updated to 3.10 which is >=3.9, for cgroups v2 support.
+ * Base Ubuntu container image for the appliance has been updated to 22.04, which has a new enough libc for Debian's Singularity 3.10 debs.
 
 _Bug Fixes_
  * Only use `/var/run/user` if XDG tells us we have it in our session. Otherwise we will try other places, including `/run/lock/toil`. (#4170)
