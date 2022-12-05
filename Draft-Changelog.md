@@ -51,6 +51,7 @@ The following items should be added to the changelog for the next Toil release, 
 _Bug Fixes_
  * Only use `/var/run/user` if XDG tells us we have it in our session. Otherwise we will try other places, including `/run/lock/toil`. (#4170)
  * `toil destroy-cluster`: terminate stopped instances when destroying the cluster (#4271)
+ * fileJobStore: handle arbitrary `os.link` errors to work on some filesystems (#2232)
 
 Thank you to our contributors: 
 
