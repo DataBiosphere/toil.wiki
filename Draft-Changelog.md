@@ -10,7 +10,8 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil server now has a `--wes_dialect agc` option that will hide any tasks that don't have Amazon Batch job IDs, and put the IDs in the task names for those that do (#4047).
 * Toil jobs now accept an `accelerators` requirement, like `accelerators=1` or `accelerators={'kind': 'gpu', 'brand': 'nvidia', 'count': 2}` (#4163)
 * Include total requested cores for each job type in `toil stats` (#4173)
-* Toil jobs now expose `job.accelerators` to workflow
+* Toil jobs now expose `job.accelerators` to workflow 
+* Add prefix suffix params to `AbstractFileStore.getLocalTempFile` and `AbstractFileStore.getLocalTempFileName` (#4273)
  
 
 ### Breaking Changes
