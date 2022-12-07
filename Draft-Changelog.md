@@ -12,6 +12,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Include total requested cores for each job type in `toil stats` (#4173)
 * Toil jobs now expose `job.accelerators` to workflow 
 * Add prefix suffix params to `AbstractFileStore.getLocalTempFile` and `AbstractFileStore.getLocalTempFileName` (#4273)
+* CWL: `--no-compute-checksum`, `--strict-cpu-limit`, `--disable-validate`, and `--fast-parser` are now available
  
 
 ### Breaking Changes
