@@ -48,6 +48,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Singularity in the appliance has been updated to 3.10 which is >=3.9, for cgroups v2 support.
  * Base Ubuntu container image for the appliance has been updated to 22.04, which has a new enough libc for Debian's Singularity 3.10 debs.
  * Safer type usage checking for systems without boto3 installed
+ * Tests are now more runnable post-installation. Temporary paths are not selected based upon the location of the tests themselves. (#4287)
 
 _Bug Fixes_
  * Only use `/var/run/user` if XDG tells us we have it in our session. Otherwise we will try other places, including `/run/lock/toil`. (#4170)
