@@ -19,9 +19,10 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil's built-in autoscaler now guesses that some memory and disk space on nodes will not actually be available for jobs; pass `--assumeZeroOverhead` to revert to the old behavior (#2103) 
 
 ### CWL
- * `schema-salad` is restricted to version 8.2 or below which can validate CWL version strings properly and not as files (#4168)
  * CWL job unit and display names have been changed to make more sense as task names, and management of them has been unified into a `CWLNamedJob`. (#4046/#4047)
  * CWL `CUDARequirement` is parsed by `cwltool` and turned into a requirement for the minimum requested number of nvidia GPU accelerators (#3982)
+* fix false warning when outputSource contains only one None value (#4300)
+
 
 ### Kubernetes
  * `KubernetesBatchSystem` can add `nvidia.com/gpu` and `amd.com/gpu` resource requests for jobs that request those accelerators (#4163)
