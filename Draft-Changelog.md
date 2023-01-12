@@ -5,7 +5,7 @@ The following items should be added to the changelog for the next Toil release, 
 ## Changelog
 
 ### Highlighted Features Added
-
+* Add a `--caching` option which explicitly states whether to use caching with a workflow. Uses a default value depending on whether or not we are using the file job store if not specified. (#4218)
 
 
 ### Breaking Changes
