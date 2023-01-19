@@ -19,6 +19,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 
+* Code updated to be more idiomatic for Python3.7 (#4295)
+
 _Bug Fixes_
 
 Thank you to our contributors: 
