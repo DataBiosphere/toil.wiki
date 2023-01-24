@@ -17,11 +17,13 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Dependencies
 
-* Require htcondor 10 exactly (#4315)
+ * Require htcondor 10 exactly (#4315)
 
 ### Misc
 
-* Code updated to be more idiomatic for Python3.7 (#4295)
+ * Code updated to be more idiomatic for Python3.7 (#4295)
+ * Support for a `--network` for `toil launch-cluster` for Google cloud (#4196)
+ * Support for a `--use_private_ip` for `toil launch-cluster` to dial nodes by private IP instead of public IP (#4196)
 
 _Bug Fixes_
 
