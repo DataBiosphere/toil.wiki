@@ -10,6 +10,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Breaking Changes
 
+* Replace "preemptable" with "preemptible", add example of using --defaultPreemptible flag to Preemptibility documentation (#1951)
+
 ### CWL
 
 ### Kubernetes
