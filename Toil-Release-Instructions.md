@@ -33,7 +33,8 @@
         rm -rf dist
         pip install pip --upgrade
         pip install setuptools wheel build twine --upgrade
-        python -m build
+        python setup.py egg_info sdist bdist_egg upload
+        python setup.py bdist_wheel
         twine upload dist/*
 
 1. In a direct edit to the `releases/1.2.x` branch on GitHub, bump project version from `1.2.0` to `1.2.1a1` in `version_template.py`.
