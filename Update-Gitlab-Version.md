@@ -32,8 +32,9 @@ To see gitlab-ee versions:
 
     sudo apt-cache policy gitlab-ee
 
-Install each version in the order described by the upgrade path and then update the server. **Double-check the versions. Do not try to downgrade Gitlab.**
-For example:
+**Double-check the versions. Do not try to downgrade Gitlab.**
+
+Install each version in the order described by the upgrade path and then update the server.  For example:
 
     sudo apt-get install gitlab-ee=13.0.14-ee.0
     sudo gitlab-ctl reconfigure && sudo gitlab-ctl restart
