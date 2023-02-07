@@ -38,10 +38,13 @@ Install each version in the order described by the upgrade path and then update 
 
     sudo apt-get install gitlab-ee=13.0.14-ee.0
     sudo gitlab-ctl reconfigure && sudo gitlab-ctl restart
+    sudo gitlab-ctl restart redis
     sudo apt-get install gitlab-ee=13.1.11-ee.0
     sudo gitlab-ctl reconfigure && sudo gitlab-ctl restart
+    sudo gitlab-ctl restart redis
     sudo apt-get install gitlab-ee=13.8.4-ee.0
     sudo gitlab-ctl reconfigure && sudo gitlab-ctl restart
+    sudo gitlab-ctl restart redis
 
 ## When Things Go Wrong
 
