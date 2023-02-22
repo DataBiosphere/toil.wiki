@@ -31,6 +31,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Code updated to be more idiomatic for Python3.7 (#4295)
  * Support for a `--network` for `toil launch-cluster` for Google cloud (#4196)
  * Support for a `--use_private_ip` for `toil launch-cluster` to dial nodes by private IP instead of public IP (#4196)
+ * GPU scheduling should now be supported on Slurm (#4308)
 
 _Bug Fixes_
  * Stop crashing when predefined batch job exit reasons are used and need to go into the message bus log file (#4321)
