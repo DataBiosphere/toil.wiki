@@ -20,6 +20,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Kubernetes batch system: Delete jobs individually when batch delete fails (#3403)
  * Documentation for running a Toil leader for a Kubernetes workflow outside Kubernetes now covers examples and common problems for running CWL workflows (document toil-cwl-runner + "Running the Leader Outside Kubernetes" #3422)
  * Kubernetes batch system: support `--maxCores`, `--maxDisk`, and `--maxMemory` (#2864)
+ * Add tutorial for Kubernetes launch cluster (#3743)
 
 
 ### Dependencies
