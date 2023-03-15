@@ -35,6 +35,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Support for a `--use_private_ip` for `toil launch-cluster` to dial nodes by private IP instead of public IP (#4196)
  * GPU scheduling should now be supported on Slurm (#4308)
  * Toil now supports a `--batchLogsDir` option and `TOIL_BATCH_LOGS_DIR` environment variable, to provide a directory other than the work dir where Toil will instruct HPC batch systems to save their captured job logs.
+ * `htcondor` batch system should now work again, and will retry connections
 
 _Bug Fixes_
  * Stop crashing when predefined batch job exit reasons are used and need to go into the message bus log file (#4321)
