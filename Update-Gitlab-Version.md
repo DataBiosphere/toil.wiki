@@ -26,7 +26,7 @@ Gitlab may require multiple installs to upgrade.
 
 Follow the upgrade paths here:
 
-    https://docs.gitlab.com/ee/update/index.html#upgrade-paths
+https://docs.gitlab.com/ee/update/index.html#upgrade-paths
 
 To see gitlab-ee versions:
 
