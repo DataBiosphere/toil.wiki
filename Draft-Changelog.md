@@ -8,6 +8,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Add a `--caching` option which explicitly states whether to use caching with a workflow. Uses a default value depending on whether or not we are using the file job store if not specified. (#4218)
 * New prototype WDL runner `python -m toil.wdl.wdltoil` using MiniWDL (#3468)
 * MiniWDL-based WDL implementation can now run the vg Giraffe WDL workflow ( #4353)
+* Toil now tests against our own tiny set of WDL conformance tests (#4351)
 
 
 ### Breaking Changes
