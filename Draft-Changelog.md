@@ -9,7 +9,7 @@ The following items should be added to the changelog for the next Toil release, 
 * New prototype WDL runner `python -m toil.wdl.wdltoil` using MiniWDL (#3468)
 * MiniWDL-based WDL implementation can now run the vg Giraffe WDL workflow ( #4353)
 * Toil now tests against our own tiny set of WDL conformance tests (#4351)
-
+ 
 
 ### Breaking Changes
 
@@ -40,6 +40,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 _Bug Fixes_
  * Stop crashing when predefined batch job exit reasons are used and need to go into the message bus log file (#4321)
+ * Added `import subprocess` to restore the behavior of #588. (#4429)
+
 
 Thank you to our contributors: 
 
