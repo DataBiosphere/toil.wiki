@@ -37,6 +37,7 @@ The following items should be added to the changelog for the next Toil release, 
  * GPU scheduling should now be supported on Slurm (#4308)
  * Toil now supports a `--batchLogsDir` option and `TOIL_BATCH_LOGS_DIR` environment variable, to provide a directory other than the work dir where Toil will instruct HPC batch systems to save their captured job logs.
  * `htcondor` batch system should now work again, and will retry connections
+ *  Updated the --coalesceStatusCalls help documentation to reflect the current state of https://github.com/DataBiosphere/toil/issues/4431 (#4437)
 
 _Bug Fixes_
  * Stop crashing when predefined batch job exit reasons are used and need to go into the message bus log file (#4321)
