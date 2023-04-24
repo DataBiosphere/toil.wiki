@@ -9,7 +9,7 @@ The following items should be added to the changelog for the next Toil release, 
 * New prototype WDL runner `python -m toil.wdl.wdltoil` using MiniWDL (#3468)
 * MiniWDL-based WDL implementation can now run the vg Giraffe WDL workflow ( #4353)
 * Toil now tests against our own tiny set of WDL conformance tests (#4351)
- 
+* Toil can run the HPRC assembly WDL workflows (#4435)
 
 ### Breaking Changes
 
@@ -38,6 +38,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil now supports a `--batchLogsDir` option and `TOIL_BATCH_LOGS_DIR` environment variable, to provide a directory other than the work dir where Toil will instruct HPC batch systems to save their captured job logs.
  * `htcondor` batch system should now work again, and will retry connections
  *  Updated the --coalesceStatusCalls help documentation to reflect the current state of https://github.com/DataBiosphere/toil/issues/4431 (#4437)
+ * Toil no longer trusts XDG_RUNTIME_DIR under Slurm (fixes some of the issues behind #4395 when Slurm is configured not to follow the XDG spec) (#4435)
+ * Toil now puts it lock files for Singularity cache directories for WDL in those directories (#4435)
 
 _Bug Fixes_
  * Stop crashing when predefined batch job exit reasons are used and need to go into the message bus log file (#4321)
