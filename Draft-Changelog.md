@@ -44,6 +44,7 @@ The following items should be added to the changelog for the next Toil release, 
 _Bug Fixes_
  * Stop crashing when predefined batch job exit reasons are used and need to go into the message bus log file (#4321)
  * Added `import subprocess` to restore the behavior of #588. (#4429)
+ * Toil will no longer use the stored message bus path from an old execution of a workflow when deciding where to save the message bus log when restarting a workflow (#4438)
 
 
 Thank you to our contributors: 
