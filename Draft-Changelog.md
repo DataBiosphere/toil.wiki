@@ -40,6 +40,8 @@ The following items should be added to the changelog for the next Toil release, 
  *  Updated the --coalesceStatusCalls help documentation to reflect the current state of https://github.com/DataBiosphere/toil/issues/4431 (#4437)
  * Toil no longer trusts XDG_RUNTIME_DIR under Slurm (fixes some of the issues behind #4395 when Slurm is configured not to follow the XDG spec) (#4435)
  * Toil now puts it lock files for Singularity cache directories for WDL in those directories (#4435)
+ * Toil's WDL interpreter can now use local-to-the-leader jobs for evaluating WDL code that doesn't need appreciable resources (#4388)
+ * Toil jobs now have a `local` parameter which determines if they should run on the leader.
 
 _Bug Fixes_
  * Stop crashing when predefined batch job exit reasons are used and need to go into the message bus log file (#4321)
