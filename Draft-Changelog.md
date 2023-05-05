@@ -10,6 +10,7 @@ The following items should be added to the changelog for the next Toil release, 
 * MiniWDL-based WDL implementation can now run the vg Giraffe WDL workflow ( #4353)
 * Toil now tests against our own tiny set of WDL conformance tests (#4351)
 * Toil can run the HPRC assembly WDL workflows (#4435)
+* Toil can now use Mesos roles (#4455)
 
 ### Breaking Changes
 
@@ -42,12 +43,14 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil no longer trusts XDG_RUNTIME_DIR under Slurm (fixes some of the issues behind #4395 when Slurm is configured not to follow the XDG spec) (#4435)
  * Toil now puts it lock files for Singularity cache directories for WDL in those directories (#4435)
  * Toil's WDL interpreter can now use local-to-the-leader jobs for evaluating WDL code that doesn't need appreciable resources (#4388)
+ * Toil now tolerates more possible exceptions related to the panasas network file system (#4440)
 
 
 _Bug Fixes_
  * Stop crashing when predefined batch job exit reasons are used and need to go into the message bus log file (#4321)
  * Added `import subprocess` to restore the behavior of #588. (#4429)
  * Toil will no longer use the stored message bus path from an old execution of a workflow when deciding where to save the message bus log when restarting a workflow (#4438)
+ * Fix --custom-net mutual exclusivity bug. (#4458)
 
 
 Thank you to our contributors: 
