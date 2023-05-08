@@ -17,6 +17,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Replace "preemptable" with "preemptible", add example of using --defaultPreemptible flag to Preemptibility documentation (#1951)
 
 ### CWL
+* CWL: run all ExpressionTools on the Leader node, instead of submitting separate jobs (#4157)
 
 ### Kubernetes
  * Kubernetes batch system: Delete jobs individually when batch delete fails (#3403)
