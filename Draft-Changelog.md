@@ -45,6 +45,10 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil now puts it lock files for Singularity cache directories for WDL in those directories (#4435)
  * Toil's WDL interpreter can now use local-to-the-leader jobs for evaluating WDL code that doesn't need appreciable resources (#4388)
  * Toil now tolerates more possible exceptions related to the panasas network file system (#4440)
+ * Type hinting to functions in resource.py (#938)
+ * Added return type to inVirtualEnv() in `__init__.py` (#938)
+ * Added None checks to some function bodies (#938)
+
 
 
 _Bug Fixes_
