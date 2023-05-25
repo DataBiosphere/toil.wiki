@@ -10,12 +10,16 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### CWL
 
+### WDL
+ * Toil will now stop if it encounters an error polling a possible import URL for a WDL workflow input file. (#4479)
+
 ### Kubernetes
 
 ### Dependencies
 
 ### Misc
  * Toil batch system ID numbers for issued jobs now start at 1. (#4482)
+ * Attempts to import files from URLs when the implementing job store is missing an extra are now better reported. (#4479)
 
 _Bug Fixes_
  * Toil should no longer crash when a delete wins a race against a load in `FileJobStore` (#4484)
