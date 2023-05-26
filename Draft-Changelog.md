@@ -12,6 +12,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### WDL
  * Toil will now stop if it encounters an error polling a possible import URL for a WDL workflow input file. (#4479)
+ * WDL workflows will be protected against imported files with no basenames. (#4477)
 
 ### Kubernetes
 
@@ -25,6 +26,7 @@ _Bug Fixes_
  * Toil should no longer crash when a delete wins a race against a load in `FileJobStore` (#4484)
  * Prevent local root jobs (such as WDLRootJob) from being run twice. (#4482)
  * Slurm and other grid batch system jobs will now have more informative names (#4472)
+ * WDL workflows can no longer import `""` as a File. (#4477)
 
 
 
