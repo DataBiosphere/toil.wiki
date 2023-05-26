@@ -24,6 +24,7 @@ The following items should be added to the changelog for the next Toil release, 
 _Bug Fixes_
  * Toil should no longer crash when a delete wins a race against a load in `FileJobStore` (#4484)
  * Prevent local root jobs (such as WDLRootJob) from being run twice. (#4482)
+ * Slurm and other grid batch system jobs will now have more informative names (#4472)
 
 
 
