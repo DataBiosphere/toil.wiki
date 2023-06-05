@@ -7,6 +7,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Highlighted Features Added
 
 ### Breaking Changes
+ * Imported files will be symlinked by default, unless the user sets `--noLinkImports` or the workflow imports with `symlink=False`. (#3949)
 
 ### CWL
 
