@@ -1,5 +1,8 @@
 - [ ] Talk to Benedict about how many interns we can have.
 - [ ] Talk to Kim to get the intern Google Forms application promoted.
+- [ ] Talk to Rose Miyatsu to get the job opening promoted on the GI web site.
+- [ ] Email "bioinformatics (computational biology) at UCSC" <compbio@soe.ucsc.edu> and "Bioengineering, Biomolecular Engineering, and Bioinformatics undergrads" <bmeb-ugrads@soe.ucsc.edu> lists to promote the position. If you can't use them directly, go through Kevin Karplus.
+- [ ] Wait for applications to arrive.
 - [ ] Collect applications from the big spreadsheet
 - [ ] Make sure the programming test is up to date.
 - [ ] Talk to Kim to get her to administer the programming test to them. Make sure they have enough time to complete it.
