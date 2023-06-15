@@ -28,7 +28,7 @@
         git tag -a 'releases/1.2.0' -m 'release 1.2.0'
         git push origin releases/1.2.0
 
-1. On GitHub create a release pointing to this tag. Include release notes giving an overview of bug fixes and new features in this release. Use the number of commits to `master` since the last release to see the changes. Note contributors.
+1. On GitHub create a release pointing to this tag. Include release notes giving an overview of bug fixes and new features in this release. Use the [Draft Changelog], or the diff linked from the number of commits to `master` since the last release, to see the changes. Note contributors.
 
 1. CI/CD will create and upload the appliance images to quay.io.  This used to be done manually with `make push_docker`.
 
