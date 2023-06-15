@@ -1,6 +1,7 @@
 1. Create a fresh clone and create branch `releases/1.2.x`:
 
         git clone https://github.com/Databiosphere/toil.git
+        cd toil
         git checkout -b releases/1.2.x
         git push origin releases/1.2.x
 
