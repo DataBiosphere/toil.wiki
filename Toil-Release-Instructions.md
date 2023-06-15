@@ -32,7 +32,7 @@
 
 1. CI/CD will create and upload the appliance images to quay.io.  This used to be done manually with `make push_docker`.
 
-1. Once the images are created (CI/CD appliance tests conclude), tag the images with `latest` and `1.2.0`: https://quay.io/repository/ucsc_cgl/toil?tab=tags.
+1. Once the images are created (CI/CD appliance tests conclude), tag the images with `latest` and `1.2.0`: https://quay.io/repository/ucsc_cgl/toil?tab=tags. Assign the tags to the build for the latest Python release.
 
 1. **PyPI** - **WARNING**: This step cannot be redone!  First make sure that the proper credentials are in `~/.pypirc`, then:
 
