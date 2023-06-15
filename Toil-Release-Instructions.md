@@ -5,13 +5,14 @@
         git checkout -b releases/1.2.x
         git push origin releases/1.2.x
 
-1. In a direct commit/push to `master`, bump project version from `1.2.0a1` to `1.3.0a1` in `version_template.py`.
+1. In a direct commit/push to `master`, [bump project version from `1.2.0a1` to `1.3.0a1` in `version_template.py`](https://github.com/DataBiosphere/toil/edit/master/version_template.py).
 
-1. In a direct commit/push to `releases/1.2.x`, bump project version from `1.2.0a1` to `1.2.0` in `version_template.py`.
+1. In a direct commit to `releases/1.2.x` in your clone, bump project version from `1.2.0a1` to `1.2.0` in `version_template.py`.
 
-1. Build the updated branch from a fresh clone:
+1. In your fresh clone from step 1 (or a new one), build the updated branch from a fresh clone:
 
         git clone https://github.com/Databiosphere/toil.git
+        cd toil
         git checkout releases/1.2.x
         virtualenv --system-site-packages -p python3.9 --never-download venv
         . venv/bin/activate
