@@ -12,7 +12,7 @@
         git commit
         git push origin releases/1.2.x
 
-1. In your fresh clone from step 1 (or a new one), build the updated branch from a fresh clone:
+1. In your fresh clone from step 1 (or a new one), build the updated branch. *Don't* use a development repository where a `src/toil/version.py` already exists!
 
         git clone https://github.com/Databiosphere/toil.git
         cd toil
