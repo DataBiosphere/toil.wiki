@@ -42,7 +42,7 @@
         python setup.py egg_info sdist bdist_egg upload # Note that the upload step now fails!
         python setup.py bdist_wheel
         twine upload dist/*
-  **TODO**: We should come up with a command set that doesn't invoke setup.py, because setup.py upload now always fails, because PyPI wants us to switch to a different, standalone uploader. https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html has a table with new recipes.
+    **TODO**: We should come up with a command set that doesn't invoke setup.py, because setup.py upload now always fails, because PyPI wants us to switch to a different, standalone uploader. https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html has a table with new recipes.
 
 1. In a direct edit to the `releases/1.2.x` branch on GitHub, bump project version from `1.2.0` to `1.2.1a1` in `version_template.py`.
 
