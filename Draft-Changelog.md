@@ -9,6 +9,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Breaking Changes
 
 ### CWL
+* Upgraded cwltool to verstion 3.1.20230601100705 https://github.com/DataBiosphere/toil/pull/4500
 
 ### WDL
 
