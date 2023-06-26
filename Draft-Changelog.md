@@ -20,6 +20,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Misc
 
 _Bug Fixes_
+* Single machine batch system now works with GPUs again (#4503)
 
 
 Thank you to our contributors: 
