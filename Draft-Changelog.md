@@ -19,6 +19,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 
+* Grab AWS group policies associated with a user and add a unit test for collecting AWS permissions (#4485)
+
 _Bug Fixes_
 * Single machine batch system now works with GPUs again (#4503)
 
