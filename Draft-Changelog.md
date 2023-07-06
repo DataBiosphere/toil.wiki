@@ -20,6 +20,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Misc
 
 * Grab AWS group policies associated with a user and add a unit test for collecting AWS permissions (#4485)
+* Toil can now send the right accelerators to containers launched with `apiDockerCall()`. (#4486)
 
 _Bug Fixes_
 * Single machine batch system now works with GPUs again (#4503)
