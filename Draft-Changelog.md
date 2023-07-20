@@ -12,6 +12,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Upgraded cwltool to verstion 3.1.20230601100705 (#4500)
 
 ### WDL
+* Giraffe WDL CI test can now run in the memory we actually have
 
 ### Kubernetes
 
