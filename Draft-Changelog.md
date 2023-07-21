@@ -13,6 +13,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### WDL
 * Giraffe WDL CI test can now run in the memory we actually have (#4540)
+* Added WDL conformance tests for toil-wdl-runner to CI (#4508)
 
 ### Kubernetes
 
