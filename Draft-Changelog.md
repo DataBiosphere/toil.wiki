@@ -14,6 +14,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### WDL
 * Giraffe WDL CI test can now run in the memory we actually have (#4540)
 * Added WDL conformance tests for toil-wdl-runner to CI (#4508)
+* WDL commands now see in-container paths for files but devirtualize to out-of-container paths (#4514, #4515)
 
 ### Kubernetes
 
