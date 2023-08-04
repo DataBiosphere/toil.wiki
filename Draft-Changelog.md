@@ -6,6 +6,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
+*`toil-cwl-runner` now supports the `http://arvados.org/cwl#UsePreemptible` AKA `arv:UsePreemptible` hint for per-task preemptibility
+
 ### Breaking Changes
 
 ### CWL
