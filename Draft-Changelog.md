@@ -31,6 +31,7 @@ The following items should be added to the changelog for the next Toil release, 
 _Bug Fixes_
 * Single machine batch system now works with GPUs again (#4503)
 * Chained-to jobs which fail should no longer be deleted as orphans upon workflow restart (#4504)
+* Toil should no longer see old versions of jobs return from the dead (#4562)
 
 
 
