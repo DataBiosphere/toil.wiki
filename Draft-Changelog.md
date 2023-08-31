@@ -6,7 +6,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
-*`toil-cwl-runner` now supports the `http://arvados.org/cwl#UsePreemptible` AKA `arv:UsePreemptible` hint for per-task preemptibility
+* `toil-cwl-runner` now supports the `http://arvados.org/cwl#UsePreemptible` AKA `arv:UsePreemptible` hint for per-task preemptibility
 
 ### Breaking Changes
 
@@ -32,6 +32,8 @@ _Bug Fixes_
 * Single machine batch system now works with GPUs again (#4503)
 * Chained-to jobs which fail should no longer be deleted as orphans upon workflow restart (#4504)
 * Toil should no longer see old versions of jobs return from the dead (#4562)
+* CI now runs on local Gitlab runners, instead of runners in Kubernetes in AWS (#4571)
+* Fix mypy from new boto types (#4576)
 
 
 
