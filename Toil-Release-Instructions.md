@@ -1,8 +1,8 @@
 1. Update the AWS instance typed by running:
-```
-src/toil/utils/toilUpdateEC2Instances.py
-```
-Commit the result and PR it. Wait for CI to run and for a reviewer to approve and merge it. This will take about a day.
+   ```
+   src/toil/utils/toilUpdateEC2Instances.py
+   ```
+   Commit the result and PR it. Wait for CI to run and for a reviewer to approve and merge it. This will take about a day.
 
 1. Create a fresh clone and create branch `releases/1.2.x`:
 
