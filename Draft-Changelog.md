@@ -10,6 +10,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Breaking Changes
 
+* Toil-managed Mesos clusters are now deprecated; users should migrate to Toil-managed Kubernetes clusters, possibly with Kubernetes-based autoscaling, instead. (#4354)
+
 ### CWL
 * Upgraded cwltool to verstion 3.1.20230601100705 (#4500)
 
