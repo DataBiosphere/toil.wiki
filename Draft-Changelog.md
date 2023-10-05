@@ -7,10 +7,18 @@ The following items should be added to the changelog for the next Toil release, 
 ### Highlighted Features Added
 
 * `toil-cwl-runner` now supports the `http://arvados.org/cwl#UsePreemptible` AKA `arv:UsePreemptible` hint for per-task preemptibility
+* Added config file support (#4538)
+    * Toil will now use configargparse in the place of argparse
+    * Centralized CLI argument's defaults and environmental variables
+    * Arguments that take a value have a camel case name
+* Changes to tests, cwltoil, and wdltoil to use configpargparse (#4538)
+* Added a `toil config` tool to generate a default config file (#4538)
+    * Added a test to CI to test `toil config`'s functionality
 
 ### Breaking Changes
 
 * Toil-managed Mesos clusters are now deprecated; users should migrate to Toil-managed Kubernetes clusters, possibly with Kubernetes-based autoscaling, instead. The default cluster type will change in a future version, but you can use `toil launch-cluster -T kubernetes` now to silence warnings. (#4354)
+* Existing Toil workflows using argparse will no longer properly support environment variables. This can be fixed by using configargparse's `ArgumentParser()` or `Job.Runner.getDefaultArgumentParser()` (#4538)
 
 ### CWL
 * Upgraded cwltool to verstion 3.1.20230601100705 (#4500)
