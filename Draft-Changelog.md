@@ -27,6 +27,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Giraffe WDL CI test can now run in the memory we actually have (#4540)
 * Added WDL conformance tests for toil-wdl-runner to CI (#4508)
 * WDL commands now see in-container paths for files but devirtualize to out-of-container paths (#4514, #4515)
+* toil-wdl-runner will collect all task outputs when there is no output section in the workflow (#4596)
 
 ### Kubernetes
 
@@ -38,7 +39,6 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil can now send the right accelerators to containers launched with `apiDockerCall()`. (#4486)
 * Prevent certain tests from being run twice in CI (#4521)
 * Tests: only request a single core
-
 
 _Bug Fixes_
 * Single machine batch system now works with GPUs again (#4503)
