@@ -46,6 +46,7 @@ _Bug Fixes_
 * Toil should no longer see old versions of jobs return from the dead (#4562)
 * CI now runs on local Gitlab runners, instead of runners in Kubernetes in AWS (#4571)
 * Fix mypy from new boto types (#4576)
+* More robust `nvidia-smi` check (#4611)
 
 
 
