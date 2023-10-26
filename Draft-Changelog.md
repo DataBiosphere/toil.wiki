@@ -14,9 +14,15 @@ The following items should be added to the changelog for the next Toil release, 
 * Changes to tests, cwltoil, and wdltoil to use configpargparse (#4538)
 * Added a `toil config` tool to generate a default config file (#4538)
     * Added a test to CI to test `toil config`'s functionality
+* Toil now supports Python 3.11 (#4318)
+   * Mesos batchsystem is not supported with Python3.11 and up
+     * Separated mesos tests to run on 3.10
+   * Updated some dependencies
+* Use importlib instead of imp (#4318)
 
 ### Breaking Changes
 
+* Toil no longer supports Python 3.7 (#4642)
 * Toil-managed Mesos clusters are now deprecated; users should migrate to Toil-managed Kubernetes clusters, possibly with Kubernetes-based autoscaling, instead. The default cluster type will change in a future version, but you can use `toil launch-cluster -T kubernetes` now to silence warnings. (#4354)
 * Existing Toil workflows using argparse will no longer properly support environment variables. This can be fixed by using configargparse's `ArgumentParser()` or `Job.Runner.getDefaultArgumentParser()` (#4538)
 
