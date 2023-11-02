@@ -54,6 +54,7 @@ _Bug Fixes_
 * Fix mypy from new boto types (#4576)
 * More robust `nvidia-smi` check (#4611)
 * Nonexistent `--batchLogsDir` will be created and should no longer break Slurm (#4633)
+* Batch system tests now run again (#4648)
 
 
 
