@@ -38,6 +38,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Kubernetes
 
 ### Dependencies
+* Toil now accepts all compatible released versions of `networkx` (#4450)
 
 ### Misc
 
