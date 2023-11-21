@@ -18,6 +18,7 @@ The following items should be added to the changelog for the next Toil release, 
    * Mesos batchsystem is not supported with Python3.11 and up
      * Separated mesos tests to run on 3.10
    * Updated some dependencies
+* Toil no longer refuses to run CWL tasks whose outputs are too big for temp storage, if the file store is bypassed
 * Use importlib instead of imp (#4318)
 
 ### Breaking Changes
