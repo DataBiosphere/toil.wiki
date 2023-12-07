@@ -8,6 +8,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 * `toil-cwl-runner` now supports the `http://arvados.org/cwl#UsePreemptible` AKA `arv:UsePreemptible` hint for per-task preemptibility
 * `toil-cwl-runner` now passes the additional conformance tests in CWL 1.2.1 (by encoding/decoding URLs in internal Toil functions) (#4682)
+* CWL workflows now have a `--reference-inputs` and WDL workflows a `--referenceInputs=True` option. (#4690)
+
 
 * Added config file support (#4538)
     * Toil will now use configargparse in the place of argparse
