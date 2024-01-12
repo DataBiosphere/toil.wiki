@@ -25,6 +25,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil no longer refuses to run CWL tasks whose outputs are too big for temp storage, if the file store is bypassed
 * Use importlib instead of imp (#4318)
 * Fix options folder not being a module (#4722)
+* Update EC2 instances and EC2 update script (#4714)
 
 ### Breaking Changes
 
