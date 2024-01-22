@@ -10,7 +10,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### CWL
 
-CWL: don't clear out user-provided values for the --default-container option
+Don't clear out user-provided values for the --default-container option https://github.com/DataBiosphere/toil/pull/4730
 
 ### WDL
 
