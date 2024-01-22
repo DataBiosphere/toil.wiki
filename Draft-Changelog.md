@@ -10,13 +10,15 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### CWL
 
-Don't clear out user-provided values for the --default-container option https://github.com/DataBiosphere/toil/pull/4730
+* Don't clear out user-provided values for the --default-container option (#4730)
 
 ### WDL
 
 ### Kubernetes
 
 ### Dependencies
+
+* Deps: removed the ruaml.yaml.string plugin dependency for a simpler solution (#4760)
 
 ### Misc
 
