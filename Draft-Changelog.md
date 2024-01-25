@@ -6,13 +6,19 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
+ * WDL and CWL task standard output and standard error logs that are not captured by the workflow will now be logged at INFO level and stored in the `--writeLogs`/`--writeLogsGzip` directory. (#4657)
+
 ### Breaking Changes
+
+ * Stats and logging system again uses job display name (#4755)
 
 ### CWL
 
-* Don't clear out user-provided values for the --default-container option (#4730)
+ * Don't clear out user-provided values for the --default-container option (#4730)
 
 ### WDL
+
+ * WDL job names now include numbers for scatters (#4755)
 
 ### Kubernetes
 
@@ -21,6 +27,10 @@ The following items should be added to the changelog for the next Toil release, 
 * Deps: removed the ruaml.yaml.string plugin dependency for a simpler solution (#4760)
 
 ### Misc
+
+
+
+
 
 Thank you to our contributors: 
 
