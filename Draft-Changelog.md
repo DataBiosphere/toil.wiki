@@ -29,6 +29,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Misc
 
 * Toil will no longer warn about a missing XDG_RUNTIME_DIR (#4769)
+* Read the Docs and CI docs builds should have Graphviz installed (pending CI image rebuild) (#4734)
 
 
 
