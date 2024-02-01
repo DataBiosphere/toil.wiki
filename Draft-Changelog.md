@@ -28,8 +28,9 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 
-* Toil will no longer warn about a missing XDG_RUNTIME_DIR (#4769)
-* Read the Docs and CI docs builds should have Graphviz installed (pending CI image rebuild) (#4734)
+ * Toil will no longer warn about a missing XDG_RUNTIME_DIR (#4769)
+ * Read the Docs and CI docs builds should have Graphviz installed (pending CI image rebuild) (#4734)
+ * Add more Python3.12 compatibility by replacing the one function from distutils that we use, `strtobool()`. (#4765)
 
 
 
