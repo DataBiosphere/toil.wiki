@@ -33,6 +33,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil will no longer warn about a missing XDG_RUNTIME_DIR (#4769)
  * Read the Docs and CI docs builds should have Graphviz installed (pending CI image rebuild) (#4734)
  * Add more Python3.12 compatibility by replacing the one function from distutils that we use, `strtobool()`. (#4765)
+ * Set default cache folders to be accessible between toil-wdl-runner workflows (Same as MiniWDL/Singularity defaults) (#4761)
+ * Set toil-wdl-runner cache folders on Toil managed clusters to be at `/var/lib/toil` (#4761)
 
 
 
