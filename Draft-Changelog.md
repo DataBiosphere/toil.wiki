@@ -11,6 +11,8 @@ The following items should be added to the changelog for the next Toil release, 
 ### Breaking Changes
 
  * Stats and logging system again uses job display name (#4755)
+ * `--disableProgress` is once again a flag that doesn't take an argument (#4758)
+
 
 ### CWL
 
