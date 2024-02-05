@@ -35,6 +35,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Add more Python3.12 compatibility by replacing the one function from distutils that we use, `strtobool()`. (#4765)
  * Set default cache folders to be accessible between toil-wdl-runner workflows (Same as MiniWDL/Singularity defaults) (#4761)
  * Set toil-wdl-runner cache folders on Toil managed clusters to be at `/var/lib/toil` (#4761)
+ * Fall back to assuming machine has 1 core when CPU count is unavailable. (#4545)
 
 
 
