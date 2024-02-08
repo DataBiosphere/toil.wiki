@@ -21,6 +21,8 @@ The following items should be added to the changelog for the next Toil release, 
 ### WDL
 
  * WDL job names now include numbers for scatters (#4755)
+ * Multi-line WDL placeholder substitutions no longer interfere with de-indenting WDL command blocks (https://github.com/chanzuckerberg/miniwdl/issues/665)
+ * Standard error for failed tasks is now always logged to the worker log somewhere (#4781)
 
 ### Kubernetes
 
@@ -37,8 +39,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Set toil-wdl-runner cache folders on Toil managed clusters to be at `/var/lib/toil` (#4761)
  * Fall back to assuming machine has 1 core when CPU count is unavailable. (#4545)
  * `FileJobStore` now supports filenames that get modified when percent-encoded (#4779)
- * Multi-line WDL placeholder substitutions no longer interfere with de-indenting WDL command blocks (https://github.com/chanzuckerberg/miniwdl/issues/665)
- * Standard error for failed tasks is now always logged to the worker log somewhere (#4781)
+
 
 
 
