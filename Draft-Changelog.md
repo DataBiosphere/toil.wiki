@@ -7,6 +7,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Highlighted Features Added
 
  * WDL and CWL task standard output and standard error logs that are not captured by the workflow will now be logged at INFO level and stored in the `--writeLogs`/`--writeLogsGzip` directory. (#4657)
+* Use a default log limit of 100MiB (#4788)
 
 ### Breaking Changes
 
