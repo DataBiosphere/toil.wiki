@@ -40,6 +40,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Set toil-wdl-runner cache folders on Toil managed clusters to be at `/var/lib/toil` (#4761)
  * Fall back to assuming machine has 1 core when CPU count is unavailable. (#4545)
  * `FileJobStore` now supports filenames that get modified when percent-encoded (#4779)
+ * Makefile: use isolated builds, add dist target (sdist+wheel) and deprecate the sdist target. (#4820) (#4826)
 
 
 
