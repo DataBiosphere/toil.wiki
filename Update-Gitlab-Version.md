@@ -1,3 +1,14 @@
+# Gitlab Background
+
+Toil does CI through a Gitlab instance at ucsc-ci.com.
+
+See also:
+* [[Gitlab CI Autoscaling Setup]], where the runners are discussed
+* [[Gitlab Object Storage]], for how Gitlab stores its artifacts and caches
+* [[Renew Gitlab License]], for how and when to renew the Gitlab license
+
+
+# Doing Updates
 Updating gitlab for ucsc-ci.com:
 
  - EC2 Instance is "allspark"
