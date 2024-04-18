@@ -1,3 +1,9 @@
+# New Openstack Instructions
+
+To update the runner, you probably should now just destroy the old instance and make a new instance, following the instructions at [[Gitlab CI Autoscaling Setup]].
+
+# Old Kubernetes Instructions
+
 To update Toil's Gitlab runner, you'll first need a kube config to access the cluster (email Erich Weiler).
 
 Next, run this to get the current runner config:
