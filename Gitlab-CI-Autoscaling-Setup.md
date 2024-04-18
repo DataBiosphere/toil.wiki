@@ -1,4 +1,112 @@
-# Kubernetes-based setup
+# Fixed-size Openstack Setup
+
+Since we got rid of our Kubernetes cluster (which was also on AWS and so still expensive), we now use a fixed-size collection of Gitlab runners living on our Openstack cluster, which we bought already.
+
+These are set up using [methods developed for the vg project](https://github.com/vgteam/vg/wiki/Openstack-Gitlab-Runner-Setup).
+
+## Old (still active?) Toil runners
+
+Server creation at one point used:
+```
+SSH_KEY_NAME=anovak-swords
+SERVER_NAME=anovak-gitlab-runner-toil-2
+openstack --os-cloud openstack server create --image ubuntu-22.04-LTS-x86_64 --flavor m1.huge --key-name ${SSH_KEY_NAME} --wait ${SERVER_NAME}
+while true ; do
+    IP_ID=$(openstack --os-cloud openstack floating ip list --long --status DOWN --network ext-net --format value --column ID | head -n1)
+    while [[ "${IP_ID}" == "" ]] ; do
+        openstack --os-cloud openstack floating ip create ext-net
+        IP_ID=$(openstack --os-cloud openstack floating ip list --long --status DOWN --network ext-net --format value --column ID | head -n1)
+    done
+    openstack --os-cloud openstack server add floating ip ${SERVER_NAME} ${IP_ID} || continue
+    break
+done
+INSTANCE_IP="$(openstack --os-cloud openstack floating ip show ${IP_ID} --column floating_ip_address --format value)"
+sleep 60
+ssh ubuntu@${INSTANCE_IP}
+```
+
+```
+TASK_MEMORY=15G
+TASKS_PER_NODE=7
+bash -c "export DEBIAN_FRONTEND=noninteractive; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
+DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
+DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
+gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-image docker:dind
+sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
+gitlab-runner restart
+```
+
+This is **not recommended anymore** (use the simpler code on the vg wiki that can't accidentally steal IP addresses due to a race condition). But note the flavor and the *lack* of a CPU limit for each task.
+
+## New shared runners
+
+We have shared Gitlab runners that run one task at a time on 8 cores, set up like this:
+
+```
+SSH_KEY_NAME=anovak-swords
+SERVER_NAME=anovak-gitlab-runner-shared-6
+FLAVOR=m1.medium
+
+openstack --os-cloud openstack server create --image ubuntu-22.04-LTS-x86_64 --flavor ${FLAVOR} --key-name ${SSH_KEY_NAME} --wait ${SERVER_NAME}
+# There is no way to find a free floating IP that already exists without fighting over it.
+# Assignment steals the IP if it was already assigned elsewhere.
+# See <https://stackoverflow.com/q/36497218>
+IP_ID=$(openstack --os-cloud openstack floating ip create ext-net --format value --column id | head -n1)
+openstack --os-cloud openstack server add floating ip ${SERVER_NAME} ${IP_ID}
+sleep 60
+INSTANCE_IP="$(openstack --os-cloud openstack floating ip show ${IP_ID} --column floating_ip_address --format value)"
+ssh-keygen -R ${INSTANCE_IP}
+ssh ubuntu@${INSTANCE_IP}
+```
+
+```
+RUNNER_TOKEN=
+
+systemctl stop docker.socket || true
+systemctl stop docker.service || true
+systemctl stop ephemeral-setup.service || true
+rm -Rf /var/lib/docker
+
+cat >/etc/systemd/system/ephemeral-setup.service <<'EOF'
+[Unit]
+Description=bind mounts ephemeral directories
+Before=docker.service
+Requires=mnt.mount
+After=mnt.mount
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=mkdir -p /mnt/ephemeral/var/lib/docker
+ExecStart=mkdir -p /var/lib/docker
+ExecStart=mount --bind /mnt/ephemeral/var/lib/docker /var/lib/docker
+ExecStop=umount /var/lib/docker
+
+[Install]
+RequiredBy=docker.service
+EOF
+
+systemctl daemon-reload
+
+systemctl enable ephemeral-setup.service
+systemctl start docker.socket || true
+systemctl start docker.service || true
+
+TASK_MEMORY=25G
+TASKS_PER_NODE=1
+CPUS_PER_TASK=8
+bash -c "export DEBIAN_FRONTEND=noninteractive; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
+DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
+DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
+gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-cpus "${CPUS_PER_TASK}" --docker-image docker:dind
+sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
+echo "  output_limit = 40960" >>/etc/gitlab-runner/config.toml
+gitlab-runner restart
+```
+
+New runners should probably be set up as shared runners to prevent resources from being reserved but idle.
+
+# Old Kubernetes-based setup
 
 Since we were spending too much money with our [AWS-based CI setup](#Old-AWS-Based-Setup), I deployed a new set of autoscaling Gitlab runners on our Kubernetes cluster, the compute for which we buy in bulk at a lower cost.
 
@@ -181,7 +289,7 @@ If you need to update the runner (for example, to change a registration token, o
 3. Do `helm repo update` to make sure your `gitlab` repo is up to date. If you are on a different machine than the one you originally deployed from, you might need to add the `gitlab` repo as explained in the [Gitlab documentation](https://docs.gitlab.com/runner/install/kubernetes.html#installing-gitlab-runner-using-the-helm-chart).
 4. Upgrade to the newest version of the chart: `helm -n toil upgrade --recreate-pods gitlab-toil-kubernetes-runner -f values.yml gitlab/gitlab-runner`
 
-# Old AWS-Based Setup
+# Old Old AWS-Based Setup
 
 I have set up an autoscaling Gitlab runner on AWS to run multiple tests in parallel.
 
