@@ -2,7 +2,7 @@
 
 Toil does CI through a Gitlab instance at ucsc-ci.com.
 
-The instance lives in AWS EC2, in the `us-west-2` region of the `ucsc-platform-dev` account. It is connected to a domain in AWS Route 53, by having the instance be assigned a stable public hostname and aliasing the domain to it. The instance was (manually???) configured to terminate SSL itself.
+The instance lives in AWS EC2, in the `us-west-2` region of the `ucsc-platform-dev` account. It is connected to a domain in AWS Route 53, by having the instance be assigned a static Elastic IP and hardcoding the domain to point to it. The instance was (manually???) configured to terminate SSL itself.
 
 The setup was originally built out using a Terraform template for the "allspark" system, which set it up with a load balancer, but the load balancer has since been ripped out manually.
 
