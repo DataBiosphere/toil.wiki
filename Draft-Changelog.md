@@ -7,7 +7,9 @@ The following items should be added to the changelog for the next Toil release, 
 ### Highlighted Features Added
 
  * WDL and CWL task standard output and standard error logs that are not captured by the workflow will now be logged at INFO level and stored in the `--writeLogs`/`--writeLogsGzip` directory. (#4657)
-* Use a default log limit of 100MiB (#4788)
+ * Use a default log limit of 100MiB (#4788)
+ * `toil debug-job` now has `--retrieveTaskDirectory <dir>` which will set up a job's downloaded files under `<dir>` and try to stop the job after doing the downloads. Jobs can call `self.files_downloaded_hook()` to provide a stopping point for this mode.
+ * `toil debug-job` can now reconstruct the inside-the-container environment for CWL and WDL tasks.
 
 ### Breaking Changes
 
