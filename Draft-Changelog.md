@@ -43,6 +43,9 @@ The following items should be added to the changelog for the next Toil release, 
  * Fall back to assuming machine has 1 core when CPU count is unavailable. (#4545)
  * `FileJobStore` now supports filenames that get modified when percent-encoded (#4779)
  * Makefile: use isolated builds, add dist target (sdist+wheel) and deprecate the sdist target. (#4820) (#4826)
+ * Toil will now wait `--jobStoreTimeout` seconds (default: 30) to see an update to/removal of a job that was run, and will not let the job succeed unless it is seen to make progress. (#3814)
+ * Toil job descriptions no longer have a `command` field, and we track the link to the job body and the command to invoke the Toil worker separately. (#4811)
+
 
 
 
