@@ -10,6 +10,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Use a default log limit of 100MiB (#4788)
  * `toil debug-job` now has `--retrieveTaskDirectory <dir>` which will set up a job's downloaded files under `<dir>` and try to stop the job after doing the downloads. Jobs can call `self.files_downloaded_hook()` to provide a stopping point for this mode. (#4815)
  * `toil debug-job` can now reconstruct the inside-the-container environment for CWL and WDL tasks. (#4815)
+ * Added support for caching on Slurm and other HPC schedulers (#4775)
+
 
 ### Breaking Changes
 
@@ -45,7 +47,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Makefile: use isolated builds, add dist target (sdist+wheel) and deprecate the sdist target. (#4820) (#4826)
  * Toil will now wait `--jobStoreTimeout` seconds (default: 30) to see an update to/removal of a job that was run, and will not let the job succeed unless it is seen to make progress. (#3814)
  * Toil job descriptions no longer have a `command` field, and we track the link to the job body and the command to invoke the Toil worker separately. (#4811)
-
+ 
 
 
 
