@@ -28,6 +28,7 @@ The following items should be added to the changelog for the next Toil release, 
  * WDL job names now include numbers for scatters (#4755)
  * Multi-line WDL placeholder substitutions no longer interfere with de-indenting WDL command blocks (https://github.com/chanzuckerberg/miniwdl/issues/665)
  * Standard error for failed tasks is now always logged to the worker log somewhere (#4781)
+ * Update WDL conformance tests on CI (#4875)
 
 ### Kubernetes
 
