@@ -11,6 +11,7 @@ The following items should be added to the changelog for the next Toil release, 
  * `toil debug-job` now has `--retrieveTaskDirectory <dir>` which will set up a job's downloaded files under `<dir>` and try to stop the job after doing the downloads. Jobs can call `self.files_downloaded_hook()` to provide a stopping point for this mode. (#4815)
  * `toil debug-job` can now reconstruct the inside-the-container environment for CWL and WDL tasks. (#4815)
  * Added support for caching on Slurm and other HPC schedulers (#4775)
+ * Replace all instances of boto2 with boto3 for all Toil AWS code (#4718)
 
 
 ### Breaking Changes
