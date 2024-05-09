@@ -10,6 +10,7 @@ The following items should be added to the changelog for the next Toil release, 
  * `toil debug-job` can now reconstruct the inside-the-container environment for CWL and WDL tasks. (#4815)
  * Added support for caching on Slurm and other HPC schedulers (#4775)
  * Replace all instances of boto2 with boto3 for all Toil AWS code (#4718)
+ * Add support for Python 3.12 (#4718)
 
 ### Breaking Changes
 
