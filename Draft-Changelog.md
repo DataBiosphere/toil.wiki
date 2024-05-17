@@ -30,6 +30,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil will now wait `--jobStoreTimeout` seconds (default: 30) to see an update to/removal of a job that was run, and will not let the job succeed unless it is seen to make progress. (#3814)
  * Toil job descriptions no longer have a `command` field, and we track the link to the job body and the command to invoke the Toil worker separately. (#4811)
  * Several typos in the docs were fixed (#4889)
+ * Add a test to ensure batchsystem plugins are installable (#4879)
 
 
 
