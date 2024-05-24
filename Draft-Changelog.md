@@ -11,6 +11,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Added support for caching on Slurm and other HPC schedulers (#4775)
  * Replace all instances of boto2 with boto3 for all Toil AWS code (#4718)
  * Add support for Python 3.12 (#4718)
+ * Ceph input/output errors from file locking functions are now tolerated. (#4874)
+ * Toil now uses `flock` to enable directory locks to work properly (#4924)
 
 ### Breaking Changes
 
