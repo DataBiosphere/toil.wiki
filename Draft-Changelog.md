@@ -33,6 +33,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil job descriptions no longer have a `command` field, and we track the link to the job body and the command to invoke the Toil worker separately. (#4811)
  * Several typos in the docs were fixed (#4889)
  * Add a test to ensure batchsystem plugins are installable (#4879)
+ * Fix Toil utils to work without the AWS extra (#4953)
+ * Print commit hash with `toil --version` when installed from source. Before: `7.1.0a1`. After: `7.1.0a1-ccf57e6071e32675daabdcbacb91988e871745a9` (#4954)
 
 
 
