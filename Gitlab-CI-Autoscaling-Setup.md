@@ -4,40 +4,6 @@ Since we got rid of our Kubernetes cluster (which was also on AWS and so still e
 
 These are set up using [methods developed for the vg project](https://github.com/vgteam/vg/wiki/Openstack-Gitlab-Runner-Setup).
 
-## Old (still active?) Toil runners
-
-Server creation at one point used:
-```
-SSH_KEY_NAME=anovak-swords
-SERVER_NAME=anovak-gitlab-runner-toil-2
-openstack --os-cloud openstack server create --image ubuntu-22.04-LTS-x86_64 --flavor m1.huge --key-name ${SSH_KEY_NAME} --wait ${SERVER_NAME}
-while true ; do
-    IP_ID=$(openstack --os-cloud openstack floating ip list --long --status DOWN --network ext-net --format value --column ID | head -n1)
-    while [[ "${IP_ID}" == "" ]] ; do
-        openstack --os-cloud openstack floating ip create ext-net
-        IP_ID=$(openstack --os-cloud openstack floating ip list --long --status DOWN --network ext-net --format value --column ID | head -n1)
-    done
-    openstack --os-cloud openstack server add floating ip ${SERVER_NAME} ${IP_ID} || continue
-    break
-done
-INSTANCE_IP="$(openstack --os-cloud openstack floating ip show ${IP_ID} --column floating_ip_address --format value)"
-sleep 60
-ssh ubuntu@${INSTANCE_IP}
-```
-
-```
-TASK_MEMORY=15G
-TASKS_PER_NODE=7
-bash -c "export DEBIAN_FRONTEND=noninteractive; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
-DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
-DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
-gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-image docker:dind
-sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
-gitlab-runner restart
-```
-
-This is **not recommended anymore** (use the simpler code on the vg wiki that can't accidentally steal IP addresses due to a race condition). But note the flavor and the *lack* of a CPU limit for each task.
-
 ## New shared runners
 
 We have shared Gitlab runners that run one task at a time on 8 cores, set up like this:
@@ -105,6 +71,42 @@ gitlab-runner restart
 ```
 
 New runners should probably be set up as shared runners to prevent resources from being reserved but idle.
+
+## Old Dedicated Toil runners
+
+These have been destroyed and no longer are used.
+
+Server creation at one point used:
+```
+SSH_KEY_NAME=anovak-swords
+SERVER_NAME=anovak-gitlab-runner-toil-2
+openstack --os-cloud openstack server create --image ubuntu-22.04-LTS-x86_64 --flavor m1.huge --key-name ${SSH_KEY_NAME} --wait ${SERVER_NAME}
+while true ; do
+    IP_ID=$(openstack --os-cloud openstack floating ip list --long --status DOWN --network ext-net --format value --column ID | head -n1)
+    while [[ "${IP_ID}" == "" ]] ; do
+        openstack --os-cloud openstack floating ip create ext-net
+        IP_ID=$(openstack --os-cloud openstack floating ip list --long --status DOWN --network ext-net --format value --column ID | head -n1)
+    done
+    openstack --os-cloud openstack server add floating ip ${SERVER_NAME} ${IP_ID} || continue
+    break
+done
+INSTANCE_IP="$(openstack --os-cloud openstack floating ip show ${IP_ID} --column floating_ip_address --format value)"
+sleep 60
+ssh ubuntu@${INSTANCE_IP}
+```
+
+```
+TASK_MEMORY=15G
+TASKS_PER_NODE=7
+bash -c "export DEBIAN_FRONTEND=noninteractive; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
+DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
+DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
+gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-image docker:dind
+sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
+gitlab-runner restart
+```
+
+This is **not recommended anymore** (use the simpler code on the vg wiki that can't accidentally steal IP addresses due to a race condition). But note the flavor and the *lack* of a CPU limit for each task.
 
 # Old Kubernetes-based setup
 
