@@ -72,7 +72,7 @@ gitlab-runner restart
 
 New runners should probably be set up as shared runners to prevent resources from being reserved but idle.
 
-## Old Dedicated Toil runners
+## Old dedicated Toil runners
 
 These have been destroyed and no longer are used.
 
