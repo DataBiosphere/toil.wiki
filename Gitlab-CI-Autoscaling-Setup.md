@@ -26,6 +26,8 @@ ssh ubuntu@${INSTANCE_IP}
 ```
 
 ```
+sudo su -
+
 RUNNER_TOKEN=
 
 systemctl stop docker.socket || true
