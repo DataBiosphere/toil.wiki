@@ -21,11 +21,15 @@ Updating gitlab for ucsc-ci.com:
 
  - Region: us-west-2
 
- - SSH Key is an AWS secret (TODO: which?)
+ - SSH Key is an AWS secret (TODO: which?) or your SSH key might be authorized
 
 To connect (note that the server IP has probably changes; check the AWS EC2 console!):
 
     ssh -i "allspark.pem" ubuntu@ec2-34-220-182-252.us-west-2.compute.amazonaws.com
+
+Or:
+
+    ssh ubuntu@ucsc-ci.com
 
 Then run:
 
@@ -45,7 +49,7 @@ https://docs.gitlab.com/ee/update/index.html#upgrade-paths
 
 To see gitlab-ee versions:
 
-    sudo apt-cache policy gitlab-ee
+    sudo apt-cache policy gitlab-ee | less
 
 **Double-check the versions. Do not try to downgrade Gitlab.**
 
