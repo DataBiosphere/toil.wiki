@@ -21,7 +21,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### WDL
 
  * Update WDL conformance tests on CI (#4875)
- * Added support for toil-wdl-runner to run task only WDL files (#4960)
+ * Added support to run task only WDL files (#4960)
 
 ### Kubernetes
 
