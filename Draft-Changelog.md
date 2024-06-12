@@ -13,7 +13,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Add support for Python 3.12 (#4718)
  * Ceph input/output errors from file locking functions are now tolerated. (#4874)
  * Toil now uses `flock` to enable directory locks to work properly (#4924)
- * Added support to get Slurm partitions and automatically send jobs to GPUs on Slurm (#4833)
+ * Added support to get Slurm partitions and automatically send jobs to GPUs on Slurm (#4833) (supports both CWL and WDL)
 
 ### Breaking Changes
 
