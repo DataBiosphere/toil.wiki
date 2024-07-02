@@ -24,6 +24,10 @@ The following items should be added to the changelog for the next Toil release, 
  * Update WDL conformance tests on CI (#4875)
  * Added support to run task only WDL files (#4960)
  * Added support for the gpu field in WDL (#4949)
+ * Support passing inputs into `toil-wdl-runner` for task only WDLs (#4977)
+ * `toil-wdl-runner` will now carry through task exit codes (#4978)
+ * `toil-wdl-runner` will respect explicit null values for optional inputs (#4981)
+
 
 ### Kubernetes
 
