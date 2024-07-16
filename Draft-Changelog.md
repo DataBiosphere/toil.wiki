@@ -19,6 +19,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### CWL
 
+ * Prevent simultaneous Singularity container pulls in `toil-cwl-runner` (#4990)
+
 ### WDL
 
  * Update WDL conformance tests on CI (#4875)
