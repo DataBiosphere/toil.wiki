@@ -45,7 +45,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Fix Toil utils to work without the AWS extra (#4953)
  * Print commit hash with `toil --version` when installed from source. Before: `7.1.0a1`. After: `7.1.0a1-ccf57e6071e32675daabdcbacb91988e871745a9` (#4954)
  * Fixed a broken URL and an omitted variable in CI tests (#4974)
- * Generate default config correctly, fix https://github.com/DataBiosphere/toil/issues/5014 (#5014)
+ * Generate default config correctly (#5014)
 
 
 
