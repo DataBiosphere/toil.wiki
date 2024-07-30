@@ -50,6 +50,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Fixed a broken URL and an omitted variable in CI tests (#4974)
  * Generate default config correctly (#5014)
  * Use the latest setuptools when running cactus. (#5017)
+ * Toil will refuse to proceed if it detects that its coordination directory or a Singularity cache directory it needs to lock is on Ceph, to prevent hanging the Ceph MDS (#4972)
 
 
 
