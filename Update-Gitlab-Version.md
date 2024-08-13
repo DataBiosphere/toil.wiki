@@ -6,7 +6,7 @@ The instance lives in AWS EC2, in the `us-west-2` region of the `ucsc-platform-d
 
 The setup was originally built out using a Terraform template for the "allspark" system, which set it up with a load balancer, but the load balancer has since been ripped out manually.
 
-We've also applied a custom Netplan configuration to work around the AWS DHCP servers not having 100% uptime; if `systemd-networkd` goes to renew the DHCP lease and the server doesn't answer right away, it lets the lease expire. We have [bith a static and a dynamic IP set](https://askubuntu.com/a/1031449) to try and keep the instance online without breaking the ability to reach it at a new IP assigned by AWS.
+We've also applied a custom Netplan configuration to work around the AWS DHCP servers not having 100% uptime; if `systemd-networkd` goes to renew the DHCP lease and the server doesn't answer right away, it lets the lease expire. We have [both a static and a dynamic IP set](https://askubuntu.com/a/1031449) to try and keep the instance online without breaking the ability to reach it at a new IP assigned by AWS.
 
 ```
 cat >./99-static-ip-and-dhcp.yaml <<'EOF'
