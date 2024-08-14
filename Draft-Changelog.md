@@ -31,6 +31,7 @@ The following items should be added to the changelog for the next Toil release, 
  * `toil-wdl-runner` will respect explicit null values for optional inputs (#4981)
  * toil-wdl-runner will not immediately error on nonexistent coerced files until outputted (#4994)
    * File? type for string to file coercion is now supported (will be nullified)
+ * WDL output files will now live in directories named after their tasks instead of UUID directories (#5008)
 
 
 
