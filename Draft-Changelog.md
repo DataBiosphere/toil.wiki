@@ -14,6 +14,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Ceph input/output errors from file locking functions are now tolerated. (#4874)
  * Toil now uses `flock` to enable directory locks to work properly (#4924)
  * Added support to get Slurm partitions and automatically send jobs to GPUs on Slurm (#4833) (supports both CWL and WDL)
+ * New `--symlinkJobStoreReads=False` option lets you force local-node copies (possibly in the cache) even when reading directly from a FileJobStore is possible, potentially reducing shared filesystem IO. (#4673)
 
 ### Breaking Changes
 
