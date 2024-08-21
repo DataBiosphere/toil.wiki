@@ -55,6 +55,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil will refuse to proceed if it detects that its coordination directory or a Singularity cache directory it needs to lock is on Ceph, to prevent hanging the Ceph MDS (#4972)
  * Fix a NotImplementedError in the Grid Engine batchsystem (#5061)
    * Added basic Grid Engine CI tests
+ * Update Cactus on CI to 2.9.0 (#5062)
 
 
 
