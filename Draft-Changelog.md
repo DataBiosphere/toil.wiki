@@ -53,6 +53,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Generate default config correctly (#5014)
  * Use the latest setuptools when running cactus. (#5017)
  * Toil will refuse to proceed if it detects that its coordination directory or a Singularity cache directory it needs to lock is on Ceph, to prevent hanging the Ceph MDS (#4972)
+ * Fix a NotImplementedError in the Grid Engine batchsystem (#5061)
+   * Added basic Grid Engine CI tests
 
 
 
