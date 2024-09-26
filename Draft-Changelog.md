@@ -21,6 +21,9 @@ The following items should be added to the changelog for the next Toil release, 
 ### CWL
 
  * Prevent simultaneous Singularity container pulls in `toil-cwl-runner` (#4990)
+ * Added support to import files on workers for toil-cwl-runner (#5025)
+   * `--runImportsOnWorkers` to enable importing files on workers
+   * `--importWorkersDisk` to control how much disk space the import worker will use
 
 ### WDL
 
