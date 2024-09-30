@@ -37,6 +37,10 @@ The following items should be added to the changelog for the next Toil release, 
    * File? type for string to file coercion is now supported (will be nullified)
  * WDL output files will now live in directories named after their tasks instead of UUID directories (#5008)
  * Fixed a bug with conditional statements inside a WDL scatter (#5055)
+ * `toil-wdl-runner` now correctly finds and returns outputs from tasks in scatters and conditionals when a WDL workflow lacks an `output` section. (#5094)
+ * `toil-wdl-runner` has a new `--allCallOutputs` option to allow including all calls' outputs in a workflow's output. (#5093)
+ * `toil-wdl-runner` can now detect and try not to delete the outputs of a workflow that is meant to use the [Cromwell Output Organizer (`croo`)](https://github.com/ENCODE-DCC/croo). Note that `croo` still can't actually work on the output of `toil-wdl-runner`. (#5093)
+ * --allCallOutputs no longer discards WDL workflow outputs section outputs. (#5106)
 
 
 
