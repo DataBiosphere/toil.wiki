@@ -41,6 +41,9 @@ The following items should be added to the changelog for the next Toil release, 
  * `toil-wdl-runner` has a new `--allCallOutputs` option to allow including all calls' outputs in a workflow's output. (#5093)
  * `toil-wdl-runner` can now detect and try not to delete the outputs of a workflow that is meant to use the [Cromwell Output Organizer (`croo`)](https://github.com/ENCODE-DCC/croo). Note that `croo` still can't actually work on the output of `toil-wdl-runner`. (#5093)
  * --allCallOutputs no longer discards WDL workflow outputs section outputs. (#5106)
+ * File virtualization in toil-wdl-runner now only happens at task boundaries (#5028)
+    * File to String coercion should be supported
+
 
 
 
