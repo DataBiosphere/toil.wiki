@@ -44,6 +44,7 @@ The following items should be added to the changelog for the next Toil release, 
  * File virtualization in toil-wdl-runner now only happens at task boundaries (#5028)
     * File to String coercion should be supported
  * Added support to import files on workers for toil-wdl-runner (#5103)
+ * Support WDL 1.1 disk specification as per spec (#5001)
 
 
 
