@@ -43,6 +43,7 @@ The following items should be added to the changelog for the next Toil release, 
  * --allCallOutputs no longer discards WDL workflow outputs section outputs. (#5106)
  * File virtualization in toil-wdl-runner now only happens at task boundaries (#5028)
     * File to String coercion should be supported
+ * Added support to import files on workers for toil-wdl-runner (#5103)
 
 
 
