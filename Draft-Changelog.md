@@ -68,6 +68,7 @@ The following items should be added to the changelog for the next Toil release, 
    * Added basic Grid Engine CI tests
  * Update Cactus on CI to 2.9.0 (#5062)
  * Separate out create/delete iam role functions into lib.
+ * Remove deprecated pipes module (#5122)
 
 
 
