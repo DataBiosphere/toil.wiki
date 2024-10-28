@@ -15,6 +15,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil now uses `flock` to enable directory locks to work properly (#4924)
  * Added support to get Slurm partitions and automatically send jobs to GPUs on Slurm (#4833) (supports both CWL and WDL)
  * New `--symlinkJobStoreReads=False` option lets you force local-node copies (possibly in the cache) even when reading directly from a FileJobStore is possible, potentially reducing shared filesystem IO. (#4673)
+ * Toil now supports reading and writing MiniWDL's call cache. (#4797)
 
 ### Breaking Changes
 
