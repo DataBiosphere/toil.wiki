@@ -26,6 +26,7 @@ The following items should be added to the changelog for the next Toil release, 
    * `--runImportsOnWorkers` to enable importing files on workers
    * `--importWorkersDisk` to control how much disk space the import worker will use
  * Don't error when passing through input as the output (#5138)
+ * CWL jobs with dynamic requirements now have input type checking properly protected by their conditionals. (#4930)
 
 ### WDL
 
