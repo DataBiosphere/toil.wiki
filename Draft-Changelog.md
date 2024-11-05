@@ -82,6 +82,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil now has a `--slurmDefaultAllMem` option to run jobs lacking their own memory requirements with Slurm's `--mem=0`, so they get a whole node's memory. (#4971)
  * `toil-cwl-runner` now has `--no-cwl-default-ram` (and `--cwl-default-ram`) to control whether the CWL spec's default `ramMin` is applied, or Toil's own default memory logic is used. (#4971)
  * The `--dont_allocate_mem` and `--allocate_mem` options have been deprecated and replaced with `--slurmAllocateMem`, which can be `True` or `False`. (#4971)
+ * Added WDL unit tests to CI (#5110)
 
 
 
