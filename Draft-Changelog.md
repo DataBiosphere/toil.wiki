@@ -17,6 +17,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Added support to get Slurm partitions and automatically send jobs to GPUs on Slurm (#4833) (supports both CWL and WDL)
  * New `--symlinkJobStoreReads=False` option lets you force local-node copies (possibly in the cache) even when reading directly from a FileJobStore is possible, potentially reducing shared filesystem IO. (#4673)
  * Toil now supports reading and writing MiniWDL's call cache. (#4797)
+ * Toil now supports running CWL and WDL workflows from [Dockstore](https://dockstore.org/), by using either a Dockstore page URL or TRS ID as the URL/filename of the workflow to run. Since these often contain `?` or `#`, remember to quote them on the command line! (#5049)
 
 ### Breaking Changes
 
@@ -85,6 +86,8 @@ The following items should be added to the changelog for the next Toil release, 
  * `toil-cwl-runner` now has `--no-cwl-default-ram` (and `--cwl-default-ram`) to control whether the CWL spec's default `ramMin` is applied, or Toil's own default memory logic is used. (#4971)
  * The `--dont_allocate_mem` and `--allocate_mem` options have been deprecated and replaced with `--slurmAllocateMem`, which can be `True` or `False`. (#4971)
  * Added WDL unit tests to CI (#5110)
+ * Mesos build updated. (#5049)
+ * CWL and WDL argument parsing revised for Python 3.12. (#5049)
 
 
 
