@@ -30,6 +30,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Don't error when passing through input as the output (#5138)
  * CWL jobs with dynamic requirements now have input type checking properly protected by their conditionals. (#4930)
  * Fixed a LoadListing bug with CWL workflows (#5149)
+ * Fix CWL Workflow Slurm memory test (#5151)
 
 ### WDL
 
