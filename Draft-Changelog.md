@@ -89,6 +89,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Added WDL unit tests to CI (#5110)
  * Mesos build updated. (#5049)
  * CWL and WDL argument parsing revised for Python 3.12. (#5049)
+ * Organize stats and logging files into `stats/inbox` and `stats/archive` and avoid a circular rename. (#1727)
 
 
 
