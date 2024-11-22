@@ -90,6 +90,9 @@ The following items should be added to the changelog for the next Toil release, 
  * Mesos build updated. (#5049)
  * CWL and WDL argument parsing revised for Python 3.12. (#5049)
  * Organize stats and logging files into `stats/inbox` and `stats/archive` and avoid a circular rename. (#1727)
+ * Added proper FTP support for jobstores (#5134)
+ * URL existence and size gets/checks are now done with HEAD requests (#5134)
+
 
 
 
