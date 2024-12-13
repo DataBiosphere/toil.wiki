@@ -18,6 +18,9 @@ The following items should be added to the changelog for the next Toil release, 
  * New `--symlinkJobStoreReads=False` option lets you force local-node copies (possibly in the cache) even when reading directly from a FileJobStore is possible, potentially reducing shared filesystem IO. (#4673)
  * Toil now supports reading and writing MiniWDL's call cache. (#4797)
  * Toil now supports running CWL and WDL workflows from [Dockstore](https://dockstore.org/), by using either a Dockstore page URL or TRS ID as the URL/filename of the workflow to run. Since these often contain `?` or `#`, remember to quote them on the command line! (#5049)
+ * Add support for parallel file imports (#5114)
+   * New argument `--importWorkersThreshold`. This specifies the threshold where files will begin to be imported on individual jobs. Small files will be batched into the same import job up to this threshold.
+   * `--importWorkersDisk` defaults to 1 MiB. Should be increased when download streaming is not possible on a worker.
 
 ### Breaking Changes
 
