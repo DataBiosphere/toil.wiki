@@ -65,6 +65,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Dependencies
 
+ * Toil can now use connexion 4 (#5196)
+
 ### Misc
 
  * Makefile: use isolated builds, add dist target (sdist+wheel) and deprecate the sdist target. (#4820) (#4826)
