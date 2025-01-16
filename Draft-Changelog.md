@@ -101,6 +101,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Dependabot configuration should now pass schema validation and is itself under CI (#5175)
  * Toil now tests a version of Cactus that ought to run on Python 3.13. (#5184)
  * WDL conformance tests on Kubernetes may now run for 30 minutes. (#5185)
+ * When importing files on workers, fall back to importing on the leader when file sizes are not obtainable (#5135)
 
 
 
