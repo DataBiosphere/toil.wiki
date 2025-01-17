@@ -68,6 +68,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Dependencies
 
  * Toil can now use connexion 4 (#5196)
+ * Toil now uses htcondor 23.6 or 24, which are still on PyPI
 
 ### Misc
 
