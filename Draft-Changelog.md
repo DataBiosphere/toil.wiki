@@ -35,6 +35,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Fixed a LoadListing bug with CWL workflows (#5149)
  * Fix CWL Workflow Slurm memory test (#5151)
  * workDir and jobStore defaults to tmp-outdir-prefix (#5154)
+ * CWL container prepull: no reason to if extensions are enabled, they are now supported by cwl-utils 0.36+ (#5188)
+ * CWL container prepull: skip if --no-containers is specified (#5188)
 
 ### WDL
 
