@@ -10,6 +10,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### CWL
 
+* Add caching to `toil-cwl-runner`. Use `--cachedir [dir]` to enable, and avoid rerunning previously cached jobs. (#4298)
+
 ### WDL
 
 ### Kubernetes
