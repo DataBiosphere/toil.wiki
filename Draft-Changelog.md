@@ -20,6 +20,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 
+* Toil will no longer select GPU or high-priority Slurm partitions when it does not need to. (#5223)
+
 
 
 Thank you to our contributors: 
