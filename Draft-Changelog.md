@@ -24,6 +24,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 * Toil will no longer select GPU or high-priority Slurm partitions when it does not need to. (#5223)
 * Allow handling unlimited number of jobs on Slurm (#5064)
+* Add hack to automatically un-stick jobs that can be un-stuck by `lsof`. (#5214)
 
 
 
