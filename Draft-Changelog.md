@@ -12,6 +12,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 * Add caching to `toil-cwl-runner`. Use `--cachedir [dir]` to enable, and avoid rerunning previously cached jobs. (#4298)
 * Add CWL badges to documentation (#5183)
+* Improve error message when a file is not found in CWL (#5174)
 
 ### WDL
 
