@@ -1,5 +1,9 @@
-**Gitlab should auto-renew now (every quarter) with recent changes:** https://about.gitlab.com/blog/2021/07/20/improved-billing-and-subscription-management
+2025 Updated Renewal Process:
 
-**Subscriptions are still visible/viewable here:** https://customers.gitlab.com/subscriptions
+ - Submit application form for Educational License Renewal: https://about.gitlab.com/solutions/education/join/
+ - Sign-in with UCSC email.
+ - Subscription will appear here when renewed: https://customers.gitlab.com/subscriptions
+ - Click the Activation Key to Copy it.
+ - Paste into the instance subscription: https://ucsc-ci.com/admin/subscription
 
 **NOTE: The old link we used to have to use for renewal has been removed:** https://gitlab.com/profile/billings
