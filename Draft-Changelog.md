@@ -26,6 +26,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Dockstore publication tkinter dialog now opens over other windows on Mac. (#5239)
  * Publishing metrics for the current workflow will no longer send an empty list of tasks also. (#5239)
  * needs_aws_s3: also skip tests if there is a proxy error (#5250)
+ * Speed up CWL badge generation on CI (#5246)
 
 Thank you to our contributors: 
 
