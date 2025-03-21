@@ -12,7 +12,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### WDL
 
-* Toil now deletes files that go out of scope at the ends of workflows and tasks.
+* Toil now deletes files that go out of scope at the ends of workflows and tasks. (#5222)
 
 ### Kubernetes
 
@@ -20,6 +20,10 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 
+ * Toil metrics published to Dockstore now are marked as coming from `TOIL` and not `OTHER`. (#5237)
+ * Toil metrics published to Dockstore are now "authenticated" with a public, non-secret token. (#5239)
+ * Dockstore publication tkinter dialog now opens over other windows on Mac. (#5239)
+ * Publishing metrics for the current workflow will no longer send an empty list of tasks also. (#5239)
 
 Thank you to our contributors: 
 
