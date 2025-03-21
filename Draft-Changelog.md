@@ -13,6 +13,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### WDL
 
 * Toil now deletes files that go out of scope at the ends of workflows and tasks. (#5222)
+* `toil-wdl-runner` can again successfully finish a workflow and emit outputs when using `--restart` (#5247)
 
 ### Kubernetes
 
