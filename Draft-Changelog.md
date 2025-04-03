@@ -9,6 +9,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Breaking Changes
 
 ### CWL
+* Fix a bug in Toil server mode CWL YAML parsing (#5252)
 
 ### WDL
 
