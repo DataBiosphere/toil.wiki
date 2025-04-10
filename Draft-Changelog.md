@@ -19,6 +19,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Kubernetes
 
+ * Added command line options `--kubernetesPodSecurityContext` and `--kubernetesSecurityContext` to change the security context of pods and containers (#5179)
+
 ### Dependencies
 
 ### Misc
