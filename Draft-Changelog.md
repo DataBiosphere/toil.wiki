@@ -15,6 +15,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 * Toil now deletes files that go out of scope at the ends of workflows and tasks. (#5222)
 * `toil-wdl-runner` can again successfully finish a workflow and emit outputs when using `--restart` (#5247)
+* wdl tests: use pytest fixtures to support parallel execution (#5235)
 
 ### Kubernetes
 
@@ -28,6 +29,9 @@ The following items should be added to the changelog for the next Toil release, 
  * Publishing metrics for the current workflow will no longer send an empty list of tasks also. (#5239)
  * needs_aws_s3: also skip tests if there is a proxy error (#5250)
  * Speed up CWL badge generation on CI (#5246)
+ * gitlab-ci: add collapsable sections (with recorded durations) (#5235)
+ * gitlab-ci: increase test threads to 4; standalone tests only need one test thread; use worksteal more often; upgrade cwltest, run conformance tests in parallel; enable caching of pip & mypy (#5235)
+
 
 Thank you to our contributors: 
 
