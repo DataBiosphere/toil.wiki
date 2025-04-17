@@ -36,6 +36,7 @@ The following items should be added to the changelog for the next Toil release, 
  * gitlab-ci: add collapsable sections (with recorded durations) (#5235)
  * gitlab-ci: increase test threads to 4; standalone tests only need one test thread; use worksteal more often; upgrade cwltest, run conformance tests in parallel; enable caching of pip & mypy (#5235)
  * Toil can now build correctly for pip installs from Git again.
+ * Toil now tests linting on the oldest supported Python for every PR (#5276)
 
 Thank you to our contributors: 
 
