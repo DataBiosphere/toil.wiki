@@ -179,6 +179,22 @@ If you want to watch the server logs as they happen, you can run:
 sudo gitlab-ctl tail
 ```
 
+### Miscelaneous Gitlab Problems
+
+#### Stuck Pull Mirroring
+
+If the pull mirroring for a project is stuck in an updating state, the Sidekiq job that was doing the import may have done away, perhaps due to running out of memory. There is a `StuckProjectImportJobsWorker` that runs every 24 hours to find and fix this problem, but you can run it right away:
+
+1. Go into the Gitlab Rails console:
+    ```
+    sudo gitlab-rails console
+    ```
+2. Ask Gitlab to run the task soon:
+    ```
+    Gitlab::Import::StuckProjectImportJobsWorker.perform_at(Time.now + 5 * 60)
+    ```
+
+This will create a job on the `Scheduled` tab of https://ucsc-ci.com/admin/background_jobs and after it runs, the mirroring should no longer be stuck running. (You still might not be able to manually start it right away, though.)
 
 
 
