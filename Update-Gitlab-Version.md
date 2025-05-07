@@ -183,7 +183,7 @@ sudo gitlab-ctl tail
 
 #### Stuck Pull Mirroring
 
-If the pull mirroring for a project is stuck in an updating state, the Sidekiq job that was doing the import may have done away, perhaps due to running out of memory. There is a `StuckProjectImportJobsWorker` that runs every 24 hours to find and fix this problem, but you can run it right away:
+If the pull mirroring for a project is stuck in an updating state, the Sidekiq job that was doing the import may have gone away, perhaps due to running out of memory. There is a `StuckProjectImportJobsWorker` that runs every 24 hours to find and fix this problem, but you can run it right away:
 
 1. Go into the Gitlab Rails console:
     ```
