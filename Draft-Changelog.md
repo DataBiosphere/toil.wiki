@@ -41,6 +41,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Added a way to turn Toil history database on and off with `TOIL_HISTORY`. (#5254)
  * Added `TOIL_JOB_HISTORY` to force-enable job history tracking even though it's not ready for production use. (#5258)
  * Toil tests no longer record history to the Toil history database. (#5254)
+ * Suppress spurious nvidia warnings (#5306)
+ * Use different Google Cloud example file since the Broad data is now requester-pays (#5307)
 
 Thank you to our contributors: 
 
