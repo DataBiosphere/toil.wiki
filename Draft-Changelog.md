@@ -19,6 +19,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Added lint checking to toil-wdl-runner (#4630)
   * Use `--strict=True` to error on lint warnings
 * Toil can now handle coercing input `File`s to `String`s and back in WDL workflows. (#5265)
+* Allow relaxing quantifier checks with `--quantCheck` (#5297)
 
 ### Kubernetes
 
