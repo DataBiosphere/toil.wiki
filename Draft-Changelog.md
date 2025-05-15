@@ -45,6 +45,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil tests no longer record history to the Toil history database. (#5254)
  * Suppress spurious nvidia warnings (#5306)
  * Use different Google Cloud example file since the Broad data is now requester-pays (#5307)
+ * Improve Google cloud download speed by polling for metadata once (#5311)
 
 Thank you to our contributors: 
 
