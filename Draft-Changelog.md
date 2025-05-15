@@ -10,6 +10,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### CWL
 * Fix a bug in Toil server mode CWL YAML parsing (#5252)
+* Fix missing CWL badges (#5309)
 
 ### WDL
 
