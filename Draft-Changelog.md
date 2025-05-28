@@ -14,6 +14,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Fix missing CWL badges (#5304)
 * CWL worker import works again (#5256)
 * CWL worker import test (and other non-conformance CWL tests) now run on CI again (#5256)
+* Fixed a regression with `tmpdir_prefix` and nonexistent diectories (#5310)
 
 
 ### WDL
