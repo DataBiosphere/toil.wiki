@@ -12,6 +12,9 @@ The following items should be added to the changelog for the next Toil release, 
 ### CWL
 * Fix a bug in Toil server mode CWL YAML parsing (#5252)
 * Fix missing CWL badges (#5304)
+* CWL worker import works again (#5256)
+* CWL worker import test (and other non-conformance CWL tests) now run on CI again (#5256)
+
 
 ### WDL
 
