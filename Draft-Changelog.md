@@ -7,6 +7,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Highlighted Features Added
 
 ### Breaking Changes
+* Refactor URL access functions to use new `URLAccess` class instead of `AbstractJobStore` (#5301)
 
 ### CWL
 * Fix a bug in Toil server mode CWL YAML parsing (#5252)
