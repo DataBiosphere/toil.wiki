@@ -8,6 +8,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Breaking Changes
 * Refactor URL access functions to use new `URLAccess` class instead of `AbstractJobStore` (#5301)
+* Toil Docker container no longer ships s3am by default (#5321)
 
 ### CWL
 * Fix a bug in Toil server mode CWL YAML parsing (#5252)
@@ -51,6 +52,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Suppress spurious nvidia warnings (#5306)
  * Use different Google Cloud example file since the Broad data is now requester-pays (#5307)
  * Improve Google cloud download speed by polling for metadata once (#5311)
+ * Toil Docker build is now willing to hide system Python packages (#5320)
 
 Thank you to our contributors: 
 
