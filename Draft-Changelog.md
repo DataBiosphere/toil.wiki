@@ -6,9 +6,14 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
+* Added new unified plugin system (#5302)
+* Toil now supports URL plugins. To provide a plugin, add `toil_url_access_` at beginning of python package name. To register a new URL scheme use `register_plugin("url_access", scheme, implementation_type_factory)`. (#5302)
+
 ### Breaking Changes
+
 * Refactor URL access functions to use new `URLAccess` class instead of `AbstractJobStore` (#5301)
 * Toil Docker container no longer ships s3am by default (#5321)
+* Deleted deprecated `addBatchSystemFactory`, `BATCH_SYSTEM_FACTORY_REGISTRY`, and `BATCH_SYSTEMS`. Use `add_batch_system_factory` instead. (#5323)
 
 ### CWL
 * Fix a bug in Toil server mode CWL YAML parsing (#5252)
@@ -17,6 +22,7 @@ The following items should be added to the changelog for the next Toil release, 
 * CWL worker import test (and other non-conformance CWL tests) now run on CI again (#5256)
 * Fixed a regression with `tmpdir_prefix` and nonexistent diectories (#5310)
 * Mesos CI tests no longer reference CWL conformance test class by old name (#5329)
+* Remove redundant listings when loading inputs to a job (#5099)
 
 
 ### WDL
@@ -34,6 +40,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Added command line options `--kubernetesPodSecurityContext` and `--kubernetesSecurityContext` to change the security context of pods and containers (#5179)
 
 ### Dependencies
+
+ * Update to connexion 3 (#4927)
 
 ### Misc
 
