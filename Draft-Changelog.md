@@ -8,12 +8,14 @@ The following items should be added to the changelog for the next Toil release, 
 
 * Added new unified plugin system (#5302)
 * Toil now supports URL plugins. To provide a plugin, add `toil_url_access_` at beginning of python package name. To register a new URL scheme use `register_plugin("url_access", scheme, implementation_type_factory)`. (#5302)
+* Updated real world example in quick start (#3534)
 
 ### Breaking Changes
 
 * Refactor URL access functions to use new `URLAccess` class instead of `AbstractJobStore` (#5301)
 * Toil Docker container no longer ships s3am by default (#5321)
 * Deleted deprecated `addBatchSystemFactory`, `BATCH_SYSTEM_FACTORY_REGISTRY`, and `BATCH_SYSTEMS`. Use `add_batch_system_factory` instead. (#5323)
+* `--importWorkersThreshold` has been renamed to `--importWorkersBatchsize` (#5325)
 
 ### CWL
 * Fix a bug in Toil server mode CWL YAML parsing (#5252)
@@ -34,6 +36,7 @@ The following items should be added to the changelog for the next Toil release, 
   * Use `--strict=True` to error on lint warnings
 * Toil can now handle coercing input `File`s to `String`s and back in WDL workflows. (#5265)
 * Allow relaxing quantifier checks with `--quantCheck` (#5297)
+* toil-wdl-runner will bump container memory if below 4MiB (#5325)
 
 ### Kubernetes
 
