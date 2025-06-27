@@ -25,6 +25,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Fixed a regression with `tmpdir_prefix` and nonexistent diectories (#5310)
 * Mesos CI tests no longer reference CWL conformance test class by old name (#5329)
 * Remove redundant listings when loading inputs to a job (#5099)
+* Added `--cwl-min-ram` to CWL. This specifies a minimum memory allocation for all jobs. This is different than `--defaultMemory`, which only applies to jobs without explicitly set memory requirements. (#2862)
 
 
 ### WDL
