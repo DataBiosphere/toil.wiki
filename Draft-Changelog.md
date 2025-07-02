@@ -69,6 +69,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Remove separate plugin test job since quick_test_offline runs them (#5334)
  * Toil server mode CI tests now run on PRs. Toil server mode integration tests now run on PRs that touch the server code. Toil server mode CI tests are now updated for Connexion 3. (#5332)
  * Toil web URL tests now run against local servers instead of httpstat.us (#5347)
+ * Prepare for https://github.com/adamchainz/ec2-metadata/pull/562 and in the meantime hide SSH key name in instance tags. (#5349)
 
 
 Thank you to our contributors: 
