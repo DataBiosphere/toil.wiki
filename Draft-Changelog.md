@@ -9,6 +9,8 @@ The following items should be added to the changelog for the next Toil release, 
 * Added new unified plugin system (#5302)
 * Toil now supports URL plugins. To provide a plugin, add `toil_url_access_` at beginning of python package name. To register a new URL scheme use `register_plugin("url_access", scheme, implementation_type_factory)`. (#5302)
 * Updated real world example in quick start (#3534)
+* Toil Docker image now supports Mesos on Pythons newer than 3.10 (#5344)
+
 
 ### Breaking Changes
 
