@@ -6,8 +6,6 @@
 
 1. Create branch `releases/1.2.x`:
 
-        git clone git@github.com:DataBiosphere/toil.git
-        cd toil
         git checkout -b releases/1.2.x
 
 1. In a direct commit/push to `master`, [bump project version from `1.2.0a1` to `1.3.0a1` in `version_template.py`](https://github.com/DataBiosphere/toil/edit/master/version_template.py).
