@@ -73,6 +73,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil web URL tests now run against local servers instead of httpstat.us (#5347)
  * Prepare for https://github.com/adamchainz/ec2-metadata/pull/562 and in the meantime hide SSH key name in instance tags. (#5349)
  * Deprecated the Toil built-in autoscaler for Mesos (#4623)
+ * Toil now supports not having `lsof` installed (#5236)
 
 
 Thank you to our contributors: 
