@@ -4,7 +4,7 @@
    ```
    Commit the result and PR it. Wait for CI to run and for a reviewer to approve and merge it. This will take about a day.
 
-1. Create a fresh clone and create branch `releases/1.2.x`:
+1. Create branch `releases/1.2.x`:
 
         git clone git@github.com:DataBiosphere/toil.git
         cd toil
@@ -12,20 +12,19 @@
 
 1. In a direct commit/push to `master`, [bump project version from `1.2.0a1` to `1.3.0a1` in `version_template.py`](https://github.com/DataBiosphere/toil/edit/master/version_template.py).
 
-1. In a direct commit to `releases/1.2.x` in your clone, bump project version from `1.2.0a1` to `1.2.0` in `version_template.py`, and push.
+1. In a direct commit to `releases/1.2.x`, bump project version from `1.2.0a1` to `1.2.0` in `version_template.py`, and push.
 
         git add version_template.py
         git commit
         git push origin releases/1.2.x
 
-1. In your fresh clone from step 1 (or a new one), build the updated branch. *Don't* use a development repository where a `src/toil/version.py` already exists!
+1. Build the updated branch *with a clean build*, to make sure `src/toil/version.py` is correct.
 
-        git clone git@github.com:DataBiosphere/toil.git
-        cd toil
         git checkout releases/1.2.x
         virtualenv --system-site-packages -p python3.9 --never-download venv
         # Or: python3.9 -m venv venv
         . venv/bin/activate
+        make clean
         make prepare
         make develop extras='[all]'  # (must be the same as the extras in Dockerfile.py)
     **TODO**: Should there be a test step here???
@@ -51,6 +50,9 @@ regctl image copy quay.io/ucsc_cgl/toil:8.1.0b1-4bb05349c027096ab4785259e39b2648
         pip install pip --upgrade
         pip install setuptools wheel build twine --upgrade
         python -m build -n
+        # Double-check to make sure you aren't uploading files to the
+        # release that shouldn't go there, like one-off development files
+        # left lying around. If in doubt, use a fresh clone!
         twine upload dist/*
 
 1. In a direct edit to the `releases/1.2.x` branch on GitHub, bump project version from `1.2.0` to `1.2.1a1` in `version_template.py`.
