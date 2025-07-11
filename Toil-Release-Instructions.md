@@ -42,15 +42,18 @@ regctl image copy quay.io/ucsc_cgl/toil:8.1.0b1-4bb05349c027096ab4785259e39b2648
 regctl image copy quay.io/ucsc_cgl/toil:8.1.0b1-4bb05349c027096ab4785259e39b2648118b5dd7-py3.13 quay.io/ucsc_cgl/toil:latest
 ```
 
-1. **PyPI** - **WARNING**: This step cannot be redone!  First make sure that the proper credentials are in `~/.pypirc`, then:
+1. Build the packages for PyPI.
 
         rm -rf dist
-        pip install pip --upgrade
-        pip install setuptools wheel build twine --upgrade
-        python -m build -n
-        # Double-check to make sure you aren't uploading files to the
-        # release that shouldn't go there, like one-off development files
-        # left lying around. If in doubt, use a fresh clone!
+        pip install --upgrade pip
+        pip install --upgrade setuptools wheel build
+        python -m build
+
+1. Double-check to make sure you aren't including files to the release that shouldn't go there, like one-off development files left lying around. If in doubt, use a fresh clone to do the build (for `version.py`) and package build!
+
+1. **PyPI** - **WARNING**: This step cannot be redone!  First make sure that the proper credentials are in `~/.pypirc`, then:
+
+        pip install --upgrade twine
         twine upload dist/*
 
 1. In a direct edit to the `releases/1.2.x` branch on GitHub, bump project version from `1.2.0` to `1.2.1a1` in `version_template.py`.
