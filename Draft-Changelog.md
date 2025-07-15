@@ -18,6 +18,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 
+* Toil now has limited patience when registering with Mesos and will fail the workflow if Mesos never responds. (#5345)
+
 
 Thank you to our contributors: 
 
