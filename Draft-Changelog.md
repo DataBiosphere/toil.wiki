@@ -21,6 +21,8 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil now has limited patience when registering with Mesos and will fail the workflow if Mesos never responds. (#5345)
 * CI tests that sniff logs will no longer crash when a Toil job log containing `%` is logged (#5353)
 * File staging tutorial script now runs from any location (#5305)
+* Node launch times in the provisioner are now always timezone-aware (#5365)
+* Toil doctests are now actually run in CI and via `make test` or `make doctest` (#5367)
 
 
 Thank you to our contributors: 
