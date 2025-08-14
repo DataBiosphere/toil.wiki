@@ -6,6 +6,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
+* Toil's autoscaler should again be able to add AWS spot market nodes. (#5368)
+
 ### Breaking Changes
 
 ### CWL
