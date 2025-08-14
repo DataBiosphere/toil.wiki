@@ -6,6 +6,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
+* Toil's AWS job store now depends only on the S3 API; Amazon SimpleDB is no longer required. (#5123)
 * Toil's autoscaler should again be able to add AWS spot market nodes. (#5368)
 
 ### Breaking Changes
