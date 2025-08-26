@@ -26,6 +26,7 @@ The following items should be added to the changelog for the next Toil release, 
 * File staging tutorial script now runs from any location (#5305)
 * Node launch times in the provisioner are now always timezone-aware (#5365)
 * Toil doctests are now actually run in CI and via `make test` or `make doctest` (#5367)
+* Toil AWS spot provisioning and integrated autoscaler are now under periodic integration testing (#5370)
 
 
 Thank you to our contributors: 
