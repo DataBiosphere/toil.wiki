@@ -27,6 +27,9 @@ The following items should be added to the changelog for the next Toil release, 
 * Node launch times in the provisioner are now always timezone-aware (#5365)
 * Toil doctests are now actually run in CI and via `make test` or `make doctest` (#5367)
 * Toil AWS spot provisioning and integrated autoscaler are now under periodic integration testing (#5370)
+* Toil now logs Slurm job numbers for debugging workflows (#5359)
+* `toil debug-file` should be able to fetch files again (#5382)
+* Toil now checks `scontrol` first for Slurm jobs, and then pages through constrained time ranges of data from `sacct`, instead of first asking `sacct` about all of history. (#5381)
 
 
 Thank you to our contributors: 
