@@ -30,6 +30,8 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil now logs Slurm job numbers for debugging workflows (#5359)
 * `toil debug-file` should be able to fetch files again (#5382)
 * Toil now checks `scontrol` first for Slurm jobs, and then pages through constrained time ranges of data from `sacct`, instead of first asking `sacct` about all of history. (#5381)
+* Toil will now detect and warn about jobs that use more CPU than they requested. (#5366)
+* `toil stats` will no longer report negative `CPU Wait` values when jobs use more CPU than they requested. (#5366)
 
 
 Thank you to our contributors: 
