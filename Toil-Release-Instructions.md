@@ -27,7 +27,7 @@
         make develop extras='[all]'  # (must be the same as the extras in Dockerfile.py)
     **TODO**: Should there be a test step here???
 
-1.  Once the tests in step 2 finish, tag the HEAD commit on the `releases/1.2.x` branch as `releases/1.2.0` and push that tag:
+1.  Once the tests from step 4 finish, tag the HEAD commit on the `releases/1.2.x` branch as `releases/1.2.0` and push that tag:
 
         git tag -a 'releases/1.2.0' -m 'release 1.2.0'
         git push origin releases/1.2.0
