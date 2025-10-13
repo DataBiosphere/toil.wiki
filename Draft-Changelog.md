@@ -18,8 +18,6 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 
-* Toil workflows will no longer touch and then delete (or race each other to use) succeeded.log or failed.log in the current directory on completion. (#5086)
-
 
 Thank you to our contributors: 
 
