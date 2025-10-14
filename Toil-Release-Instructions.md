@@ -44,7 +44,7 @@ regctl image copy quay.io/ucsc_cgl/toil:8.1.0b1-4bb05349c027096ab4785259e39b2648
 
 1. Build the packages for PyPI.
 
-        rm -rf dist
+        make clean
         pip install --upgrade pip
         pip install --upgrade setuptools wheel build
         python -m build
