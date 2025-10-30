@@ -18,6 +18,9 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 
+* Fixed some typos found while updating the Debian package for Toil (#5403)
+
+
 
 Thank you to our contributors: 
 
