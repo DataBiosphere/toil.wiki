@@ -10,6 +10,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### CWL
 
+* Bump cwltool from 3.1.20250925164626 to 3.1.20251031082601 (#5407)
+
 ### WDL
 
 * Toil now runs (some of) the WDL 1.2 spec tests (#5379, #5375)
