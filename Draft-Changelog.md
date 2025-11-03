@@ -12,6 +12,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### WDL
 
+* Toil now runs (some of) the WDL 1.2 spec tests (#5379, #5375)
+
 ### Kubernetes
 
 ### Dependencies
