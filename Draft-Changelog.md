@@ -11,10 +11,13 @@ The following items should be added to the changelog for the next Toil release, 
 ### CWL
 
 * Bump cwltool from 3.1.20250925164626 to 3.1.20251031082601 (#5407)
+* CWL file import now handles `file:/path/to/file` URIs, and other cases where the input filename is not the same as the normalized candidate URI, when doing import on workers. (#5392)
+* CWL file import on workers will no longer symlink tool-associated files. (#5410)
 
 ### WDL
 
 * Toil now runs (some of) the WDL 1.2 spec tests (#5379, #5375)
+* WDL import on workers now works (again?) (#5410)
 
 ### Kubernetes
 
