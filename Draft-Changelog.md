@@ -28,6 +28,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Fixed some typos found while updating the Debian package for Toil (#5403)
 * Bump github/codeql-action from 2 to 4 (#5399)
 * Update pytest-subtests requirement from <0.15,>=0.14.2 to >=0.14.2,<0.16 (#5404)
+* Toil no longer crashes trying to search AWS when the Flatcar release feed is unavailable (#5411)
 
 
 
