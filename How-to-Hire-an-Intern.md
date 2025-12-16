@@ -1,3 +1,4 @@
+- [ ] Consult the [UCSC Student Employee Supervisor handbook](https://docs.google.com/document/d/1Oj6wt5MVlvuhAfOrwtve6z_7lF_k5BXdBEX5OSnwaE8/edit?tab=t.0)
 - [ ] Talk to Benedict about how many interns we can have.
 - [ ] Talk to Kim to get the intern Google Forms application promoted.
 - [ ] Talk to Rose Miyatsu to get the job opening promoted on the GI web site.
