@@ -6,7 +6,11 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
+* Toil now supports Python 3.14 (#5412)
+
 ### Breaking Changes
+
+* Toil no longer works on Python 3.9 (#5412)
 
 ### CWL
 
@@ -30,6 +34,10 @@ The following items should be added to the changelog for the next Toil release, 
 
 * Fixed some typos found while updating the Debian package for Toil (#5403)
 * Toil no longer crashes trying to search AWS when the Flatcar release feed is unavailable (#5411)
+* Quay.io login now has automatically-generated exponential backoff code (#5440)
+* Toil Slurm cluster Docker tests are now using Python 3.12 and a new Slurm container image (#5440)
+* Toil Cactus integration test now uses a newer version of Cactus that can shepherd sonLib through the wheel build process (#5440)
+
 
 
 
