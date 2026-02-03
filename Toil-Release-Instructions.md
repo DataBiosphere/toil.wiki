@@ -19,7 +19,7 @@
 1. Build the updated branch *with a clean build*, to make sure `src/toil/version.py` is correct.
 
         git checkout releases/1.2.x
-        virtualenv --system-site-packages -p python3.9 --never-download venv
+        virtualenv --system-site-packages -p python3.10 --never-download venv
         # Or: python3.9 -m venv venv
         . venv/bin/activate
         make clean
