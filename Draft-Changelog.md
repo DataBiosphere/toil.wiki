@@ -29,6 +29,9 @@ The following items should be added to the changelog for the next Toil release, 
 
 * Bump github/codeql-action from 2 to 4 (#5399)
 * Update pytest-subtests requirement from <0.15,>=0.14.2 to >=0.14.2,<0.16 (#5404)
+* Update astroid requirement from <4,>=3 to >=3,<5 (#5424)
+* Update gunicorn requirement from <24,>=23.0.0 to >=23.0.0,<26 (#5443)
+
 
 ### Misc
 
@@ -38,6 +41,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil Slurm cluster Docker tests are now using Python 3.12 and a new Slurm container image (#5440)
 * Toil Cactus integration test now uses a newer version of Cactus that can shepherd sonLib through the wheel build process (#5440)
 * Update AWS inventories for Toil release (#5444)
+* Use subtests from pytest 9.x (#5430)
 
 
 
