@@ -37,6 +37,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Quay.io login now has automatically-generated exponential backoff code (#5440)
 * Toil Slurm cluster Docker tests are now using Python 3.12 and a new Slurm container image (#5440)
 * Toil Cactus integration test now uses a newer version of Cactus that can shepherd sonLib through the wheel build process (#5440)
+* Update AWS inventories for Toil release (#5444)
 
 
 
