@@ -22,8 +22,9 @@
         virtualenv --system-site-packages -p python3.10 --never-download venv
         # Or: python3.10 -m venv venv
         . venv/bin/activate
-        make clean
+        # make clean wants sphinx-build first
         make prepare
+        make clean
         make develop extras='[all]'  # (must be the same as the extras in Dockerfile.py)
     **TODO**: Should there be a test step here???
 
