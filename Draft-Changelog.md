@@ -42,6 +42,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil Cactus integration test now uses a newer version of Cactus that can shepherd sonLib through the wheel build process (#5440)
 * Update AWS inventories for Toil release (#5444)
 * Use subtests from pytest 9.x (#5430)
+* Randomized deadlock detection tests replaced with static example cases that should definitively pass or fail. (#5354)
 
 
 
