@@ -20,7 +20,7 @@
 
         git checkout releases/1.2.x
         virtualenv --system-site-packages -p python3.10 --never-download venv
-        # Or: python3.9 -m venv venv
+        # Or: python3.10 -m venv venv
         . venv/bin/activate
         make clean
         make prepare
