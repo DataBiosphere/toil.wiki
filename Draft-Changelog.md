@@ -26,6 +26,7 @@ The following items should be added to the changelog for the next Toil release, 
 * threading: use psutil to calculate CPU affinitity size, which adds Windows & FreeBSD support (#5416)
 * `--slurmTime` now understands all time formats Slurm does, and doesn't silently mistake days for hours. (#5433)
 * Python workflows can now rename Toil's `--config` option by passing `config_option` to `getDefaultArgumentParser()` and friends. (#5420)
+* Toil no longer (repeatedly) duplicates PATH entries when applying environment variables for jobs (#5425)
 
 Thank you to our contributors: 
 
