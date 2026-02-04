@@ -6,6 +6,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
+* Toil now supports `singularity://` and `file://` protocols in `container` in WDL, to load SIF image files by path. (#5435)
+
 ### Breaking Changes
 
 ### CWL
@@ -16,7 +18,13 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Dependencies
 
+*  Update kubernetes requirement from <34,>=12.0.1 to >=12.0.1,<36 (#5437)
+* Update dill requirement from <0.4,>=0.3.2 to >=0.3.2,<0.5 (#5438)
+
 ### Misc
+
+* threading: use psutil to calculate CPU affinitity size, which adds Windows & FreeBSD support (#5416)
+* `--slurmTime` now understands all time formats Slurm does, and doesn't silently mistake days for hours. (#5433)
 
 Thank you to our contributors: 
 
