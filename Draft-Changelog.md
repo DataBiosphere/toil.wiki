@@ -27,6 +27,7 @@ The following items should be added to the changelog for the next Toil release, 
 * `--slurmTime` now understands all time formats Slurm does, and doesn't silently mistake days for hours. (#5433)
 * Python workflows can now rename Toil's `--config` option by passing `config_option` to `getDefaultArgumentParser()` and friends. (#5420)
 * Toil no longer (repeatedly) duplicates PATH entries when applying environment variables for jobs (#5425)
+* Toil server mode should no longer be able to read partially-written state data. Workflows will no longer be reported as `RUNNINGIZING`, as fun as that sounds for them. (#5447)
 
 Thank you to our contributors: 
 
