@@ -12,6 +12,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### CWL
 
+* CWL conformance badge in the README should no longer be a broken image link (#5417)
+
 ### WDL
 
 ### Kubernetes
