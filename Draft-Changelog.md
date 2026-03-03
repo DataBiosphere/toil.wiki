@@ -14,6 +14,8 @@ The following items should be added to the changelog for the next Toil release, 
 
 * CWL conformance badge in the README should no longer be a broken image link (#5417)
 * CWL conformance page now has working badges (#5417)
+* `toil-cwl-runner` now has the `--rm-tmpdir` and `--leave-tmpdir` options that feed through to `cwltool`. (Note that when not bypassing the file store, CWL temp files in per-job directories will still be subject to Toil-level cleanup.) (#5226)
+
 
 ### WDL
 
