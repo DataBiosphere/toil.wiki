@@ -35,6 +35,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil server mode should no longer be able to read partially-written state data. Workflows will no longer be reported as `RUNNINGIZING`, as fun as that sounds for them. (#5447)
 * Toil retry job logic now has an exponential backoff delay, controlled by `--retryBackoffSeconds` (default 2) and `--retryBackoffFactor` (default 3). (#5452)
 * Updating files in the job store by stream is now atomic: either the stream writer succeeds and the new content is visible, or something goes wrong and the old content is visible (#5456)
+* `job.py` now has (mostly synthetic) type hints (#5462)
 
 Thank you to our contributors: 
 
