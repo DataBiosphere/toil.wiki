@@ -17,7 +17,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### Dependencies
 
 ### Misc
-
+* Flatcar feed tests now handle more errors (#5467)
 
 Thank you to our contributors: 
 
