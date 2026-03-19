@@ -5,6 +5,7 @@ The following items should be added to the changelog for the next Toil release, 
 ## Changelog
 
 ### Highlighted Features Added
+* Toil now works on Slurm clusters that do not give users permission to view partition information (#5461)
 
 ### Breaking Changes
 
