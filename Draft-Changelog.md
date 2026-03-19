@@ -19,6 +19,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 * Flatcar feed tests now handle more errors (#5467)
+* Help for `--moveOutputs` is no longer backwards from what the option really does. (#5455)
 
 Thank you to our contributors: 
 
