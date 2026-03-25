@@ -20,6 +20,8 @@ The following items should be added to the changelog for the next Toil release, 
 ### Misc
 * Flatcar feed tests now handle more errors (#5467)
 * Help for `--moveOutputs` is no longer backwards from what the option really does. (#5455)
+* Toil now knows that it accepts Cromwell-style `Left`/`Right` pairs as WDL inputs. (#5286)
+* `src/toil/test/wdl/wdltoil_test.py::TestWDLConformance::test_single_unit_test` test can be used to run any WDL unit test by setting environment variables. (#5476)
 
 Thank you to our contributors: 
 
