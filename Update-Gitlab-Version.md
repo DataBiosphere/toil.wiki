@@ -224,9 +224,9 @@ Reconfigure Gitlab:
 sudo gitlab-ctl reconfigure
 ```
 
-Unfortunately, the bot only promises to read robots.txt every 24 hours, so you might want to block it with more nginx rules. Note that nginx `if` directives [can really only do a couple things, like `return`](https://github.com/nginxinc/nginx-wiki/blob/master/source/start/topics/depth/ifisevil.rst) inside a `location`. See https://stackoverflow.com/a/79716883 for an explanation of the way `location` rules match and https://nginx.org/en/docs/http/request_processing.html for information on the 444 close-the-connection magic code.
+Unfortunately, the bot only promises to read robots.txt every 24 hours, so you might want to block it with more nginx rules. Note that nginx `if` directives [can really only do a couple things, like `return`](https://github.com/nginxinc/nginx-wiki/blob/master/source/start/topics/depth/ifisevil.rst) inside a `location`. See https://stackoverflow.com/a/79716883 for an explanation of the way `location` rules match and https://nginx.org/en/docs/http/request_processing.html for information on the 444 close-the-connection magic code. Note that sets and ifs are processed in order and location rules are not, and that a location for `/` is already defined and can't be adjusted here. Note also that nginx does not support boolean operators in its conditionals.
 ```
-nginx['custom_gitlab_server_config'] = "\nlocation =/robots.txt { alias /etc/gitlab/custom/robots.txt; }\nlocation / {\nif ($http_user_agent ~* \"meta-externalagent\") { return 444; }\n}\n"
+nginx['custom_gitlab_server_config'] = "\nlocation =/robots.txt { alias /etc/gitlab/custom/robots.txt; }\nset $is_lost_robot 0;\nif ($http_user_agent ~* \"meta-externalagent\") { set $is_lost_robot 1; }\nif ($uri ~ \".*/robots.txt$\") { set $is_lost_robot 0 ; }\nif ($is_lost_robot = 1) { return 444; }\n"
 ```
 
 To debug your configuration:
