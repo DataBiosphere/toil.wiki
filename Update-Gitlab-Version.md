@@ -229,6 +229,16 @@ Unfortunately, the bot only promises to read robots.txt every 24 hours, so you m
 nginx['custom_gitlab_server_config'] = "\nlocation =/robots.txt { alias /etc/gitlab/custom/robots.txt; }\nlocation / {\nif ($http_user_agent ~* \"meta-externalagent\") { return 444; }\n}\n"
 ```
 
+To debug your configuration:
+
+```
+sudo less /var/opt/gitlab/nginx/conf/service_conf/gitlab-rails.conf
+```
+
+```
+sudo less /var/log/gitlab/nginx/current
+```
+
 
 
 
