@@ -219,9 +219,9 @@ Edit `/etc/gitlab/gitlab.rb`:
 nginx['custom_gitlab_server_config'] = "\nlocation =/robots.txt { alias /etc/gitlab/custom/robots.txt; }\n"
 ```
 
-Restart Gitlab:
+Reconfigure Gitlab:
 ```
-sudo gitlab-ctl restart
+sudo gitlab-ctl reconfigure
 ```
 
 
