@@ -224,6 +224,11 @@ Reconfigure Gitlab:
 sudo gitlab-ctl reconfigure
 ```
 
+Unfortunately, the bot only promises to read robots.txt every 24 hours, so you might want to block it with more nginx rules. Note thast nginx `if` directives [can really only do returns inside them](https://github.com/nginxinc/nginx-wiki/blob/master/source/start/topics/depth/ifisevil.rst) inside a `location`.
+```
+nginx['custom_gitlab_server_config'] = "\nlocation =/robots.txt { alias /etc/gitlab/custom/robots.txt; }\nlocation / {\nif ($http_user_agent ~* \"meta-externalagent\") { return 444; }\n}\n"
+```
+
 
 
 
