@@ -196,6 +196,33 @@ If the pull mirroring for a project is stuck in an updating state, the Sidekiq j
 
 This will create a job on the `Scheduled` tab of https://ucsc-ci.com/admin/background_jobs and after it runs, the mirroring should no longer be stuck running. (You still might not be able to manually start it right away, though.)
 
+# Facebook's Meta-ExternalAgent causes 100% CPU usage and breaks instance while refusing to back off
+
+The Gitlab `robots.txt` has wildcard rules against bots asking for things like blames, but Facebook's `meta-externalagent/1.1` operating from Facebook-owned IP space seems to ignore them. It also doesn't go away even if it finds itself closing connections before getting responses.
+
+You can prohibit it completely by [adding a custom `robots.txt`](https://docs.gitlab.com/omnibus/settings/nginx/#configure-robotstxt).
+
+```
+sudo mkdir /etc/gitlab/custom
+sudo cp /opt/gitlab/embedded/service/gitlab-rails/public/robots.txt /etc/gitlab/custom/robots.txt
+```
+
+Edit `/etc/gitlab/custom/robots.txt`:
+```
+# meta-externalagent is known to request blames despite the wildcard rule against this, so tell it to go away
+User-agent: meta-externalagent
+Disallow: /
+```
+
+Edit `/etc/gitlab/gitlab.rb`:
+```
+nginx['custom_gitlab_server_config'] = "\nlocation =/robots.txt { alias /etc/gitlab/custom/robots.txt; }\n"
+```
+
+Restart Gitlab:
+```
+sudo gitlab-ctl restart
+```
 
 
 
