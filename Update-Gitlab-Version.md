@@ -62,9 +62,7 @@ Then run:
 
     sudo apt-get update
 
-If the GPG Key is out of date, you may have to refresh it before running sudo apt-get update:
-
-    curl -s https://packages.gitlab.com/gpg.key | sudo apt-key add -
+If the GPG Key is out of date, you may have to [refresh it](https://docs.gitlab.com/omnibus/update/package_signatures/#fetch-the-latest-repository-signing-key) before running sudo apt-get update.
 
 Don't run sudo apt-get upgrade to update gitlab.
 
