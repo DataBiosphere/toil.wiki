@@ -62,7 +62,7 @@ Then run:
 
     sudo apt-get update
 
-If the GPG Key is out of date, you may have to [refresh it](https://docs.gitlab.com/omnibus/update/package_signatures/#fetch-the-latest-repository-signing-key) before running sudo apt-get update.
+If the GPG Key is out of date, you may have to [refresh it](https://docs.gitlab.com/omnibus/update/package_signatures/#fetch-the-latest-repository-signing-key) before running sudo apt-get update. If you need to adjust the `/etc/apt/sources/list.d` files, you may need to account for the transition from `.list` format to `.sources` format.
 
 Don't run sudo apt-get upgrade to update gitlab.
 
