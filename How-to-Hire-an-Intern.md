@@ -15,6 +15,6 @@
 - [ ] Evaluate the interview notes. Sum across raters and make a shortlist per project of who to hire.
 - [ ] Draft interns to projects until out of good candidates or money.
 - [ ] Talk to Nadine and Greta to get FOPAL codes from which to pay the interns, and to confirm funding actually is available for the number of interns you want.
-- [ ] Complete the form template at https://businessoffice.soe.ucsc.edu/student-employment-information and send it to Denise Goss. Steal liberally from the previous year's form. Also CC Katrina Learned.
+- [ ] Complete the form template at https://businessoffice.soe.ucsc.edu/student-employment-information and send it to Denise Goss. Steal liberally from the previous year's form. Also CC whoever is the new Katrina Learned.
 - [ ] ???
 - [ ] Interns Hired
