@@ -22,6 +22,9 @@ The following items should be added to the changelog for the next Toil release, 
 * Help for `--moveOutputs` is no longer backwards from what the option really does. (#5455)
 * Toil now knows that it accepts Cromwell-style `Left`/`Right` pairs as WDL inputs. (#5286)
 * `src/toil/test/wdl/wdltoil_test.py::TestWDLConformance::test_single_unit_test` test can be used to run any WDL unit test by setting environment variables. (#5476)
+* Toil is now tested against a more current Cactus (#5480)
+* Toil now enables server-side encryption with customer-provided keys (SSE-C) on job store AWS buckets, so it can use it (#5463)
+* Toil server can no longer have workflows get stuck `CANCELING` for several seconds when canceled before they fully start. (#5448)
 
 Thank you to our contributors: 
 
