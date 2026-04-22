@@ -25,6 +25,7 @@ The following items should be added to the changelog for the next Toil release, 
 * Toil is now tested against a more current Cactus (#5480)
 * Toil now enables server-side encryption with customer-provided keys (SSE-C) on job store AWS buckets, so it can use it (#5463)
 * Toil server can no longer have workflows get stuck `CANCELING` for several seconds when canceled before they fully start. (#5448)
+* Toil Docker container dependency mirrors are no longer hosted out of @adamnovak's `public_html` (#5495)
 
 Thank you to our contributors: 
 
