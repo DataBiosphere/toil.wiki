@@ -2,11 +2,13 @@
    ```
    src/toil/utils/toilUpdateEC2Instances.py
    ```
-   Commit the result and PR it. Wait for CI to run and for a reviewer to approve and merge it. This will take about a day.
+   Commit the result and PR it.
 
-1. Create branch `releases/1.2.x`:
+1. Create branch `releases/1.2.x` based on the updated instances commit:
 
         git checkout -b releases/1.2.x
+
+1. Notify people such as https://matrix.to/#/@mr-c:matrix.org about the impending release.
 
 1. In a direct commit/push to `master`, [bump project version from `1.2.0a1` to `1.3.0a1` in `version_template.py`](https://github.com/DataBiosphere/toil/edit/master/version_template.py).
 
@@ -28,7 +30,7 @@
         make develop extras='[all]'  # (must be the same as the extras in Dockerfile.py)
     **TODO**: Should there be a test step here???
 
-1.  Once the tests from step 4 finish, tag the HEAD commit on the `releases/1.2.x` branch as `releases/1.2.0` and push that tag:
+1.  Once the tests from step 5 finish, tag the HEAD commit on the `releases/1.2.x` branch as `releases/1.2.0` and push that tag:
 
         git tag -a 'releases/1.2.0' -m 'release 1.2.0'
         git push origin releases/1.2.0
