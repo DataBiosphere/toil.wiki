@@ -19,6 +19,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 * CI no longer tests early workflow cancellation on Python before 3.14 (#5515, #5501)
+* Retry on ENOLCK from NFS lockd in fcntl-based locks to handle flaky NFS mounts (#4846)
 
 Thank you to our contributors: 
 
