@@ -90,6 +90,8 @@ Install each version in the order described by the upgrade path and then update 
     sudo gitlab-ctl reconfigure && sudo gitlab-ctl restart
     sudo gitlab-ctl restart redis
 
+Check for extra `data.##` directories in `/var/opt/gitlab/postgresql`. Each time the Gitlab PostgreSQL database server version upgrades, a copy of the data directory for the old PostgreSQL version is left behind. You don't want to leave too many of these around, especially if the database is too big. Sufficiently old ones can be removed with `rm -Rf`.
+
 ## When Things Go Wrong
 
 ### Regaining Access to the Server
@@ -194,7 +196,42 @@ If the pull mirroring for a project is stuck in an updating state, the Sidekiq j
 
 This will create a job on the `Scheduled` tab of https://ucsc-ci.com/admin/background_jobs and after it runs, the mirroring should no longer be stuck running. (You still might not be able to manually start it right away, though.)
 
-# Facebook's Meta-ExternalAgent causes 100% CPU usage and breaks instance while refusing to back off
+#### Database Too Large
+
+Sometimes, `du -hs /var/opt/gitlab/postgresql` will tell you that the database is quite large.
+
+If you've already removed extra old data directories for old PostgresQL versions, you can try and vacuum tables.
+
+You can `sudo gitlab-psql` to connect to the database. An unknown AI has suggested that you can run these queries to look at disk space usage and dead tuples (i.e. garbage):
+
+```
+SELECT
+    relname AS "Table",
+    pg_size_pretty(pg_total_relation_size(relid)) AS "Total Size",
+    pg_size_pretty(pg_relation_size(relid)) AS "Table Size",
+    pg_size_pretty(pg_total_relation_size(relid) - pg_relation_size(relid)) AS "Index Size"
+FROM 
+pg_catalog.pg_statio_user_tables
+ORDER BY pg_total_relation_size(relid) DESC
+LIMIT 10;
+```
+
+```
+SELECT relname, n_dead_tup, last_autovacuum, last_analyze
+FROM pg_stat_user_tables
+WHERE n_dead_tup > 0
+ORDER BY n_dead_tup DESC;
+```
+
+Note that these only list the table name; you also probably need the database name:
+
+```
+SELECT * from pg_catalog.pg_statio_user_tables WHERE relname = 'pm_package_version_licenses';
+```
+
+Then you can `VACUUM public.pm_package_version_licenses;` to remove the dead tuples, and `VACUUM FULL public.pm_package_version_licenses;` to lock the table, copy all the live data to a new file, and unlock the table (which seems to be the only way to actually free disk space). These will be slow, so you will probably need to `SET statement_timeout = 0;` first.
+
+#### Facebook's Meta-ExternalAgent causes 100% CPU usage and breaks instance while refusing to back off
 
 The Gitlab `robots.txt` has wildcard rules against bots asking for things like blames, but Facebook's `meta-externalagent/1.1` operating from Facebook-owned IP space seems to ignore them. It also doesn't go away even if it finds itself closing connections before getting responses.
 
@@ -236,6 +273,7 @@ sudo less /var/opt/gitlab/nginx/conf/service_conf/gitlab-rails.conf
 ```
 sudo less /var/log/gitlab/nginx/current
 ```
+
 
 
 
