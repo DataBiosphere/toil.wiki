@@ -92,6 +92,8 @@ Install each version in the order described by the upgrade path and then update 
 
 Check for extra `data.##` directories in `/var/opt/gitlab/postgresql`. Each time the Gitlab PostgreSQL database server version upgrades, a copy of the data directory for the old PostgreSQL version is left behind. You don't want to leave too many of these around, especially if the database is too big. Sufficiently old ones can be removed with `rm -Rf`.
 
+Check for too many old backups in `/var/opt/gitlab/backups`.
+
 ## When Things Go Wrong
 
 ### Regaining Access to the Server
