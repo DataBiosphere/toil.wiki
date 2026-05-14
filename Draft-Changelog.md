@@ -7,6 +7,9 @@ The following items should be added to the changelog for the next Toil release, 
 ### Highlighted Features Added
 * Toil now organizes file store files using hints about e.g. workflow step names. (#5401)
 * Added support for separate Slurm QOS configuration for CPU and GPU jobs so workflow nodes can use the appropriate QOS based on their resource requirements (#5513)
+* When using the GCE provisioner, Toil will now emit deprecation warnings to notify users that the GCE provisioner will be removed in a future release. Users should migrate to Kubernetes-based autoscaling. (#5506)
+
+Resolves https://github.com/DataBiosphere/toil/issues/5506
 
 ### Breaking Changes
 
