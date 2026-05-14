@@ -14,6 +14,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### WDL
 
 ### Kubernetes
+* Toil test runs will no longer crash if Kubernetes is configured but the cluster credentials don't work (#5505)
 
 ### Dependencies
 
