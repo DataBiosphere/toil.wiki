@@ -19,6 +19,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 * Retry on ENOLCK from NFS lockd in fcntl-based locks to handle flaky NFS mounts (#4846)
+* Toil now records TRS IDs immediately and can publish metrics even when a workflow can't start. (#5319)
 
 Thank you to our contributors: 
 
