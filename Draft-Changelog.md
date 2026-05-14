@@ -25,6 +25,7 @@ Resolves https://github.com/DataBiosphere/toil/issues/5506
 ### Misc
 * Retry on ENOLCK from NFS lockd in fcntl-based locks to handle flaky NFS mounts (#4846)
 * Toil now records TRS IDs immediately and can publish metrics even when a workflow can't start. (#5319)
+* Toil no longer warns about jobs using more CPU than requested when the overage is unimportant (#5478)
 
 Thank you to our contributors: 
 
