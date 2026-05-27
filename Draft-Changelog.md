@@ -27,6 +27,7 @@ Resolves https://github.com/DataBiosphere/toil/issues/5506
 * Toil now records TRS IDs immediately and can publish metrics even when a workflow can't start. (#5319)
 * Toil no longer warns about jobs using more CPU than requested when the overage is unimportant (#5478)
 * Toil appliance builds no longer upgrade installed packages, to avoid a crash when upgrading libc under ARM emulation (#5522)
+* Fix inaccessible job store errors for grid batch systems (Slurm, LSF, etc.) (#5007)
 
 Thank you to our contributors: 
 
