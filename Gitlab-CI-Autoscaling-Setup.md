@@ -59,6 +59,22 @@ echo "  output_limit = 40960" >>/etc/gitlab-runner/config.toml
 gitlab-runner restart
 ```
 
+6. By default, stopping `gitlab-runner.service` does not wait for running builds to finish, and systemd doesn't know that `gitlab-runner.service` needs to stop before Docker can safely stop. Set up systemd to coordinate [graceful shutdowns](https://docs.gitlab.com/runner/commands/#gitlab-runner-stop-doesnt-shut-down-gracefully) that drain the node of jobs before stopping the services:
+```
+mkdir -p /etc/systemd/system/gitlab-runner.service.d/
+cat >/etc/systemd/system/gitlab-runner.service.d/kill.conf <<'EOF'
+[Service]
+KillSignal=SIGQUIT
+TimeoutStopSec=infinity
+EOF
+cat >/etc/systemd/system/gitlab-runner.service.d/depend-on-docker.conf <<'EOF'
+[Unit]
+After=docker.socket docker.service
+Requires=docker.socket docker.service
+EOF
+systemctl daemon-reload
+```
+
 # Old Fixed-size Openstack Setup
 
 Since we got rid of our Kubernetes cluster (which was also on AWS and so still expensive), we now use a fixed-size collection of Gitlab runners living on our Openstack cluster, which we bought already.
