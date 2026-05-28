@@ -75,6 +75,18 @@ EOF
 systemctl daemon-reload
 ```
 
+7. Configure `unattended-upgrades`. It is installed and enabled by default, but it will not reboot the system to load new kernels. Tell it to do so:
+```
+cat >>/etc/apt/apt.conf.d/50unattended-upgrades <<'EOF'
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-WithUsers "false";
+// Reboot time in UTC (since host is in UTC)
+Unattended-Upgrade::Automatic-Reboot-Time "10:00";
+EOF
+```
+These reboots *should* then wait for the Gitlab runner to drain the host of jobs.
+
 # Old Fixed-size Openstack Setup
 
 Since we got rid of our Kubernetes cluster (which was also on AWS and so still expensive), we now use a fixed-size collection of Gitlab runners living on our Openstack cluster, which we bought already.
