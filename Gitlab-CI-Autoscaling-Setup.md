@@ -1,10 +1,71 @@
-# Fixed-size Openstack Setup
+# New Fixed-Size Proxmox Setup
+
+Since we are getting rid of our Openstack cluster, Gitlab runners have been moved to a few larger VMs, `gitlab-runner-01.gi` through `gitlab-runner-03.gi`, hosted on our IT-managed Proxmox environment. These work with `dockerhub-mirror.gi`m which proxies Docker Hub pulls to keep the system from going over Docker Hub rate limits.
+
+These systems only have addresses on our internal network, and so must be reached through one of the "public" infrastructure GI compute servers, like Courtyard.
+
+
+## Setting up the Docker Hub registry mirror
+
+1. Connect to the machine through Courtyard.
+```
+ssh -J courtyard.gi.ucsc.edu anovak@dockerhub-mirror.gi
+```
+
+2. Become root.
+```
+sudo su -
+```
+
+3. Set up Docker and a persistent registry container. `registry` major version 3 is current as of this writing.
+```
+DEBIAN_FRONTEND=noninteractive apt update && DEBIAN_FRONTEND=noninteractive apt upgrade -y
+DEBIAN_FRONTEND=noninteractive apt install -y docker.io
+docker run -d -e REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io -p 5000:5000 -p 80:5000 --restart always --name registry registry:3
+```
+
+Once this is done, you need to make sure `https://dockerhib-mirror.gi` is the `DOCKER_REGISTRY_PROXY` in the Gitlab CI variables for all the projects.
+
+## Setting up the runners
+
+1. Connect to each machine through Courtyard.
+```
+ssh -J courtyard.gi.ucsc.edu anovak@gitlab-runner-01.gi
+```
+
+2. Become root.
+```
+sudo su -
+```
+
+3. Make a new instance runner in the Gitlab web UI. Name it after the machine, set it to run untagged jobs, and start it paused.
+
+4. Grab the registration token, and set it as a Bash variable.
+```
+RUNNER_TOKEN=
+```
+
+5. Install Gitlab and set up the runner. The VMs we are using are sized to run 3 jobs concurrently per runner. Also, our Ubuntu version is slightly too new for Gitlab to have officially released the runner for it as of now, so we force the packages to be the ones for the previous supported Ubuntu release.
+```
+TASK_MEMORY=25G
+TASKS_PER_NODE=3
+CPUS_PER_TASK=8
+bash -c "export DEBIAN_FRONTEND=noninteractive; export os=ubuntu; export dist=noble; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
+DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
+DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
+gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-cpus "${CPUS_PER_TASK}" --docker-image docker:dind
+sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
+echo "  output_limit = 40960" >>/etc/gitlab-runner/config.toml
+gitlab-runner restart
+```
+
+# Old Fixed-size Openstack Setup
 
 Since we got rid of our Kubernetes cluster (which was also on AWS and so still expensive), we now use a fixed-size collection of Gitlab runners living on our Openstack cluster, which we bought already.
 
 These are set up using [methods developed for the vg project](https://github.com/vgteam/vg/wiki/Openstack-Gitlab-Runner-Setup).
 
-## New shared runners
+## Old shared runners
 
 We have shared Gitlab runners that run one task at a time on 8 cores, set up like this:
 
