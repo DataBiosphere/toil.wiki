@@ -12,8 +12,6 @@
 
         git checkout -b releases/1.2.x
 
-1. Notify people such as https://matrix.to/#/@mr-c:matrix.org, and the [Toil Matrix channel](https://matrix.to/#/#bd2k-genomics-toil_Lobby:gitter.im) in general, about the impending release. Include the name of the release branch.
-
 1. In a direct commit/push to `master`, [bump project version from `1.2.0a1` to `1.3.0a1` in `version_template.py`](https://github.com/DataBiosphere/toil/edit/master/version_template.py).
 
         git checkout origin/master
@@ -32,6 +30,8 @@
         git add version_template.py
         git commit
         git push origin releases/1.2.x
+
+1. Notify people such as https://matrix.to/#/@mr-c:matrix.org, and the [Toil Matrix channel](https://matrix.to/#/#bd2k-genomics-toil_Lobby:gitter.im) in general, about the impending release. Include the name of the release branch.
 
 1. Build the updated branch *with a clean build*, to make sure `src/toil/version.py` is correct.
 
