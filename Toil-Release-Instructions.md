@@ -1,3 +1,5 @@
+1. Figure out what version number the release will be (here, `1.2.x`). Consult eh [[Draft Changelog]], and bump the major version for breaking changes.
+
 1. Update the AWS instance typed by running:
    ```
    src/toil/utils/toilUpdateEC2Instances.py
