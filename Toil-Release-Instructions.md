@@ -6,7 +6,7 @@
    
    Wait for CI to pass on the PR (as reported to Github), and then for the PR to be merged (possibly by you). **Note that this can take about a day.**
 
-1. Figure out what version number the release will be (here, `1.2.x`). Consult the [[Draft Changelog]], and bump the major version for breaking changes.
+1. Figure out what version number the release will be (here, `1.2.x`). Consult the [[Draft Changelog]], and bump the major version for breaking changes. (If you want to manipulate the wiki from the CLI, you can `git clone git@github.com:DataBiosphere/toil.wiki.git`.)
 
 1. Create branch `releases/1.2.x` based on the update-instances PR merge commit commit:
 
