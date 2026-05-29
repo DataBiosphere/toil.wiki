@@ -31,7 +31,7 @@
         git commit
         git push origin releases/1.2.x
 
-1. Notify people such as https://matrix.to/#/@mr-c:matrix.org, and the [Toil Matrix channel](https://matrix.to/#/#bd2k-genomics-toil_Lobby:gitter.im) in general, about the impending release. Include the name of the release branch.
+1. Notify people such as https://matrix.to/#/@mr-c:matrix.org, and the [Toil Matrix channel](https://matrix.to/#/#bd2k-genomics-toil_Lobby:gitter.im) in general, about the impending release. Include a link to the release branch.
 
 1. Build the updated branch *with a clean build*, to make sure `src/toil/version.py` is correct.
 
