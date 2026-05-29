@@ -23,6 +23,8 @@
         git push origin HEAD:master
     Note that if your `databiosphere/toil` GitHub repository remote is named something other than `origin`, like `upstream`, use that instead.
 
+1. Make a new section on the Toil wiki [[Draft Changelog]] page for the anticipated next release, `1.3.0`.
+
 1. In a direct commit to `releases/1.2.x`, bump project version from `1.2.0a1` to `1.2.0` in `version_template.py`, and push.
         
         git checkout releases/1.2.x
