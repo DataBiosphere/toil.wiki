@@ -1,10 +1,19 @@
+**Note:** If your Toil GitHub repository remote is named something other than `origin` (e.g., `upstream`), substitute that remote name in all the commands below.
+
 1. Figure out what version number the release will be (here, `1.2.x`). Consult the [[Draft Changelog]], and bump the major version for breaking changes.
 
 1. Update the AWS instance typed by running:
    ```
    src/toil/utils/toilUpdateEC2Instances.py
    ```
-   Commit the result and PR it.
+   Commit the result and create a pull request (PR) to master.
+   
+   Wait for:
+   - CI to pass (check GitLab CI status at https://gitlab.com/ucsc_cgl/toil/-/pipelines)
+   - Code review approval
+   - The PR to be merged to master
+   
+   This step is a prerequisite that must complete before creating the release branch.
 
 1. Create branch `releases/1.2.x` based on the updated instances commit:
 
@@ -46,6 +55,16 @@
 regctl image copy quay.io/ucsc_cgl/toil:8.1.0b1-4bb05349c027096ab4785259e39b2648118b5dd7-py3.13 quay.io/ucsc_cgl/toil:8.1.0b1
 regctl image copy quay.io/ucsc_cgl/toil:8.1.0b1-4bb05349c027096ab4785259e39b2648118b5dd7-py3.13 quay.io/ucsc_cgl/toil:latest
 ```
+
+1. Verify no untracked files will be included in the release.
+    
+    Before building the PyPI packages, check the source and documentation directories for untracked files:
+    
+    ```
+    git status src/ docs/
+    ```
+    
+    If untracked files are listed, either delete them (if they're development artifacts) or use a fresh clone to ensure nothing unexpected gets packaged.
 
 1. Build the packages for PyPI.
 
