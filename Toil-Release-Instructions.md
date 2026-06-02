@@ -33,19 +33,6 @@
 
 1. Notify people such as https://matrix.to/#/@mr-c:matrix.org, and the [Toil Matrix channel](https://matrix.to/#/#bd2k-genomics-toil_Lobby:gitter.im) in general, about the impending release. Include a link to the release branch.
 
-1. Build the updated branch *with a clean build*, to make sure `src/toil/version.py` is correct.
-
-       git checkout releases/1.2.x
-
-       # This needs to happen in a virtual environment, if you aren't already in one
-       . venv/bin/activate || (virtualenv --system-site-packages -p python3.10 --never-download venv || . venv/bin/activate) && . venv/bin/activate
-
-       # make clean wants sphinx-build first, so we need to prepare
-       make prepare
-       make clean
-       make develop extras='[all]'  # (must be the same as the extras in Dockerfile.py)
-    **TODO**: Should there be a test step here???
-
 1. Once the CI tests from pushing the release branch finish, according to Github, tag the HEAD commit on the `releases/1.2.x` branch as `releases/1.2.0` and push that tag:
 
        git checkout releases/1.2.x
@@ -61,6 +48,19 @@
     regctl image copy quay.io/ucsc_cgl/toil:8.1.0b1-4bb05349c027096ab4785259e39b2648118b5dd7-py3.13 quay.io/ucsc_cgl/toil:8.1.0b1
     regctl image copy quay.io/ucsc_cgl/toil:8.1.0b1-4bb05349c027096ab4785259e39b2648118b5dd7-py3.13 quay.io/ucsc_cgl/toil:latest
     ```
+
+1. Build the updated branch *with a clean build*, to make sure `src/toil/version.py` is correct.
+
+       git checkout releases/1.2.x
+
+       # This needs to happen in a virtual environment, if you aren't already in one
+       . venv/bin/activate || (virtualenv --system-site-packages -p python3.10 --never-download venv || . venv/bin/activate) && . venv/bin/activate
+
+       # make clean wants sphinx-build first, so we need to prepare
+       make prepare
+       make clean
+       make develop extras='[all]'  # (must be the same as the extras in Dockerfile.py)
+    **TODO**: Should there be a test step here???
 
 1. Verify no untracked files will be included in the release.
     
@@ -89,9 +89,16 @@
        pip install --upgrade twine 'packaging>=24.2'
        twine upload dist/*
 
+1. On http://readthedocs.org/projects/toil/, check to make sure that the latest docs built correctly.
+
 1. In a direct edit to the `releases/1.2.x` branch, bump project version from `1.2.0` to `1.2.1a1` in `version_template.py`.
 
-1. On http://readthedocs.org/projects/toil/, check to make sure that the latest docs built correctly.
+       git checkout releases/1.2.x
+       sed -i 's/1\.2\.0/1.2.1a1/g' version_template.py
+       git add version_template.py
+       git commit
+       git push origin releases/1.2.x
+
 
 # Hotfix Release, e.g. `1.2.1`
 
