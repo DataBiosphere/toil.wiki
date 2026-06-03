@@ -62,9 +62,9 @@
        make develop extras='[all]'  # (must be the same as the extras in Dockerfile.py)
     **TODO**: Should there be a test step here???
 
-1. Verify no untracked files will be included in the release.
+1. Before building the PyPI packages, double-check to make sure you aren't including files to the release that shouldn't go there, like one-off development files left lying around. If in doubt, use a fresh clone to do the build (for `version.py`) and package build!
     
-    Before building the PyPI packages, check the source and documentation directories for untracked files:
+    Check the source and documentation directories for untracked files:
     
     ```
     git status src/ docs/
@@ -82,12 +82,12 @@
        pip install --upgrade setuptools wheel build
        python -m build
 
-1. Double-check to make sure you aren't including files to the release that shouldn't go there, like one-off development files left lying around. If in doubt, use a fresh clone to do the build (for `version.py`) and package build!
-
 1. **PyPI** - **WARNING**: This step cannot be redone!  First make sure that the proper credentials are in `~/.pypirc`, then:
 
        pip install --upgrade twine 'packaging>=24.2'
        twine upload dist/*
+
+1. Mark the release you created on Github as the latest release.
 
 1. On http://readthedocs.org/projects/toil/, check to make sure that the latest docs built correctly.
 
