@@ -6,9 +6,13 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 
+ * Runtimes for slurm jobs can now be set using `--defaultWalltime` (#3037, #5502)
+
 ### Breaking Changes
 
 ### CWL
+
+ * Time limits from CWL's `ToolTimeLimit` are used in slurm batch submissions (#3037, #5502)
 
 ### WDL
 
