@@ -22,4 +22,6 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Misc
 
+ * Toil now uses an old version of the multi-arch support container in its CI Docker builds to work around https://github.com/tonistiigi/binfmt/issues/298 (#5536)
+
 Thank you to our contributors: 
