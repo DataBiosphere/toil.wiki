@@ -26,6 +26,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Fixed comment spelling (#5530)
  * Fix lock-vs-unlink race in `safe_lock()` (#5537)
  * Log more about cache database state if files appear to be missing (#5084)
+ * Toil no longer uses the old version of the multi-arch support container because it causes compiler crashes for other projects on our CI (#5540)
 
 
 Thank you to our contributors: 
