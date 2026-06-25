@@ -8,93 +8,93 @@ These systems only have addresses on our internal network, and so must be reache
 ## Setting up the Docker Hub registry mirror
 
 1. Connect to the machine through Courtyard.
-```
-ssh -J courtyard.gi.ucsc.edu anovak@dockerhub-mirror.gi
-```
+    ```
+    ssh -J courtyard.gi.ucsc.edu anovak@dockerhub-mirror.gi
+    ```
 
 2. Become root.
-```
-sudo su -
-```
+    ```
+    sudo su -
+    ```
 
 3. Set up Docker and a persistent registry container. `registry` major version 3 is current as of this writing.
-```
-DEBIAN_FRONTEND=noninteractive apt update && DEBIAN_FRONTEND=noninteractive apt upgrade -y
-DEBIAN_FRONTEND=noninteractive apt install -y docker.io
-docker run -d -e REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io -p 5000:5000 -p 80:5000 --restart always --name registry registry:3
-```
+    ```
+    DEBIAN_FRONTEND=noninteractive apt update && DEBIAN_FRONTEND=noninteractive apt upgrade -y
+    DEBIAN_FRONTEND=noninteractive apt install -y docker.io
+    docker run -d -e REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io -p 5000:5000 -p 80:5000 --restart always --name registry registry:3
+    ```
 
 Once this is done, you need to make sure `https://dockerhib-mirror.gi` is the `DOCKER_REGISTRY_PROXY` in the Gitlab CI variables for all the projects.
 
 ## Setting up the runners
 
 1. Connect to each machine through Courtyard.
-```
-ssh -J courtyard.gi.ucsc.edu anovak@gitlab-runner-01.gi
-```
+    ```
+    ssh -J courtyard.gi.ucsc.edu anovak@gitlab-runner-01.gi
+    ```
 
 2. Become root.
-```
-sudo su -
-```
+    ```
+    sudo su -
+    ```
 
 3. Make a new instance runner in the Gitlab web UI. Name it after the machine, set it to run untagged jobs, and start it paused.
 
 4. Grab the registration token, and set it as a Bash variable.
-```
-RUNNER_TOKEN=
-```
+    ```
+    RUNNER_TOKEN=
+    ```
 
 5. Install Gitlab and set up the runner. The VMs we are using are sized to run 3 jobs concurrently per runner. Also, our Ubuntu version is slightly too new for Gitlab to have officially released the runner for it as of now, so we force the packages to be the ones for the previous supported Ubuntu release.
-```
-TASK_MEMORY=25G
-TASKS_PER_NODE=3
-CPUS_PER_TASK=8
-bash -c "export DEBIAN_FRONTEND=noninteractive; export os=ubuntu; export dist=noble; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
-DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
-DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
-gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-cpus "${CPUS_PER_TASK}" --docker-image docker:dind
-sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
-echo "  output_limit = 40960" >>/etc/gitlab-runner/config.toml
-gitlab-runner restart
-```
+    ```
+    TASK_MEMORY=25G
+    TASKS_PER_NODE=3
+    CPUS_PER_TASK=8
+    bash -c "export DEBIAN_FRONTEND=noninteractive; export os=ubuntu; export dist=noble; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
+    DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
+    DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
+    gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-cpus "${CPUS_PER_TASK}" --docker-image docker:dind
+    sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
+    echo "  output_limit = 40960" >>/etc/gitlab-runner/config.toml
+    gitlab-runner restart
+    ```
 
 6. By default, stopping `gitlab-runner.service` does not wait for running builds to finish, and systemd doesn't know that `gitlab-runner.service` needs to stop before Docker can safely stop. Set up systemd to coordinate [graceful shutdowns](https://docs.gitlab.com/runner/commands/#gitlab-runner-stop-doesnt-shut-down-gracefully) that drain the node of jobs before stopping the services:
-```
-mkdir -p /etc/systemd/system/gitlab-runner.service.d/
-cat >/etc/systemd/system/gitlab-runner.service.d/kill.conf <<'EOF'
-[Service]
-KillSignal=SIGQUIT
-TimeoutStopSec=infinity
-EOF
-cat >/etc/systemd/system/gitlab-runner.service.d/depend-on-docker.conf <<'EOF'
-[Unit]
-After=docker.socket docker.service
-Requires=docker.socket docker.service
-EOF
-systemctl daemon-reload
-```
+    ```
+    mkdir -p /etc/systemd/system/gitlab-runner.service.d/
+    cat >/etc/systemd/system/gitlab-runner.service.d/kill.conf <<'EOF'
+    [Service]
+    KillSignal=SIGQUIT
+    TimeoutStopSec=infinity
+    EOF
+    cat >/etc/systemd/system/gitlab-runner.service.d/depend-on-docker.conf <<'EOF'
+    [Unit]
+    After=docker.socket docker.service
+    Requires=docker.socket docker.service
+    EOF
+    systemctl daemon-reload
+    ```
 
 7. Configure `unattended-upgrades`. It is installed and enabled by default, but it will not reboot the system to load new kernels. Tell it to do so:
-```
-cat >>/etc/apt/apt.conf.d/50unattended-upgrades <<'EOF'
-Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
-Unattended-Upgrade::Automatic-Reboot "true";
-Unattended-Upgrade::Automatic-Reboot-WithUsers "false";
-// Reboot time in UTC (since host is in UTC)
-Unattended-Upgrade::Automatic-Reboot-Time "10:00";
-EOF
-```
-These reboots *should* then wait for the Gitlab runner to drain the host of jobs.
+    ```
+    cat >>/etc/apt/apt.conf.d/50unattended-upgrades <<'EOF'
+    Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+    Unattended-Upgrade::Automatic-Reboot "true";
+    Unattended-Upgrade::Automatic-Reboot-WithUsers "false";
+    // Reboot time in UTC (since host is in UTC)
+    Unattended-Upgrade::Automatic-Reboot-Time "10:00";
+    EOF
+    ```
+    These reboots *should* then wait for the Gitlab runner to drain the host of jobs.
 
 8. Configure ARM emulation. Since these runners run multiple jobs at once, from different projects, we can't let each project use a pinned version of https://github.com/tonistiigi/binfmt like we used to do. Instead, we set up ARM emulation at the host level, so it gets registered at every boot. To uninstall any other registered emulators from old CI runs, you can run:
-```
-docker run --privileged --rm tonistiigi/binfmt --uninstall qemu-*
-```
-Then you can install the service to register the packaged emulators:
-```
-sudo apt install binfmt-support qemu-user-static
-```
+    ```
+    docker run --privileged --rm tonistiigi/binfmt --uninstall qemu-*
+    ```
+    Then you can install the service to register the packaged emulators:
+    ```
+    sudo apt install qemu-user-static
+    ```
 
 # Old Fixed-size Openstack Setup
 
