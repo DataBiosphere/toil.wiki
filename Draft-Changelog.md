@@ -19,10 +19,11 @@ The following items should be added to the changelog for the next Toil release, 
 ### Kubernetes
 
 ### Dependencies
+ * Bump [actions/checkout](https://github.com/actions/checkout) from 6 to 7. (#5541)
 
 ### Misc
 
- * Toil now uses an old version of the multi-arch support container in its CI Docker builds to work around https://github.com/tonistiigi/binfmt/issues/298 (#5536)
+ 
  * Fixed comment spelling (#5530)
  * Fix lock-vs-unlink race in `safe_lock()` (#5537)
  * Log more about cache database state if files appear to be missing (#5084)
