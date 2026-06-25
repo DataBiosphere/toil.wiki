@@ -91,9 +91,9 @@ Once this is done, you need to make sure `https://dockerhib-mirror.gi` is the `D
     ```
     sudo docker run --privileged --rm tonistiigi/binfmt --uninstall qemu-*
     ```
-    Then you can install the service to register the packaged emulators:
+    Then you can install the service to register the packaged emulators (see https://askubuntu.com/a/1557549):
     ```
-    sudo apt install qemu-user-static
+    sudo apt install qemu-user-binfmt
     ```
 
 # Old Fixed-size Openstack Setup
