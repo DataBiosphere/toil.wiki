@@ -89,7 +89,7 @@ Once this is done, you need to make sure `https://dockerhib-mirror.gi` is the `D
 
 8. Configure ARM emulation. Since these runners run multiple jobs at once, from different projects, we can't let each project use a pinned version of https://github.com/tonistiigi/binfmt like we used to do. Instead, we set up ARM emulation at the host level, so it gets registered at every boot. To uninstall any other registered emulators from old CI runs, you can run:
     ```
-    docker run --privileged --rm tonistiigi/binfmt --uninstall qemu-*
+    sudo docker run --privileged --rm tonistiigi/binfmt --uninstall qemu-*
     ```
     Then you can install the service to register the packaged emulators:
     ```
