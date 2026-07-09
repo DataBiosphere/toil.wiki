@@ -17,6 +17,7 @@ The following items should be added to the changelog for the next Toil release, 
  * `toil-cwl-runner --stats` now records resource usage from Docker containers so `toil stats` can read it. (#5477)
 
 ### WDL
+ * Ability to export files from WDL workflows after restart is now under test (#5247)
 
 ### Kubernetes
 
