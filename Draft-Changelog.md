@@ -13,6 +13,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### CWL
 
  * Time limits from CWL's `ToolTimeLimit` are used in slurm batch submissions (#3037, #5502)
+ * Toil now supports the `cwltool:Loop` extension (#4227)
 
 ### WDL
 
