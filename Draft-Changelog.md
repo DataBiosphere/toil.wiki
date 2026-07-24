@@ -15,6 +15,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Time limits from CWL's `ToolTimeLimit` are used in slurm batch submissions (#3037, #5502)
  * Toil now supports the `cwltool:Loop` extension (#4227)
  * `toil-cwl-runner --stats` now records resource usage from Docker containers so `toil stats` can read it. (#5477)
+ * CWL job error logs are now reported for failing jobs even if the job's standard error is captured to a file. (#2994)
 
 ### WDL
  * Ability to export files from WDL workflows after restart is now under test (#5247)
