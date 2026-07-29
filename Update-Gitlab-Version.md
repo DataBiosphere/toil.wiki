@@ -276,6 +276,59 @@ sudo less /var/opt/gitlab/nginx/conf/service_conf/gitlab-rails.conf
 sudo less /var/log/gitlab/nginx/current
 ```
 
+#### Too many crawlers are requesting blame pages while masquerading as normal users
+
+In addition to Facebook, it seems everyone wants to get their hands on our blame pages. We can set them to only be available from UCSC IP addresses.
+
+Edit `/etc/gitlab/gitlab.rb`:
+```
+# Configure nginx
+nginx['custom_nginx_config'] = <<~'END_CONFIG'
+    geo $remote_addr $is_ucsc {
+        default 0;
+        128.114.0.0/16 1;
+        2607:F5F0::/32 1;
+    }
+END_CONFIG
+nginx['custom_gitlab_server_config'] = <<~'END_CONFIG'
+    # Use a custom robots.txt
+    location =/robots.txt {
+        alias /etc/gitlab/custom/robots.txt;
+    }
+    # Prohibit badly-behaved user agents from everything but robots.txt
+    set $is_lost_robot 0;
+    if ($http_user_agent ~* "meta-externalagent") {
+        set $is_lost_robot 1;
+    }
+    if ($uri ~ ".*/robots.txt$") {
+        set $is_lost_robot 0;
+    }
+    if ($is_lost_robot = 1) {
+        return 444;
+    }
+    # Only allow UCSC IP addresses access to blame pages
+    # Note that this does not secure the GraphQL blame API, and you can get to blame
+    # pages by client-side routing, after which they will issue their expensive GraphQL
+    # queries.
+    # Blame pages may live under /blame/ under the project, or under /blob/ under the
+    # project with blame=1 in the query.
+    set $is_blame 0;
+    if ($uri ~ "^(/[^-/]*)*/-/blame/") {
+        set $is_blame 1;
+    }
+    if ($arg_blame = 1) {
+        set $is_blame 1;
+    }
+    set $is_blame_and_is_ucsc "${is_blame}${is_ucsc}";
+    if ($is_blame_and_is_ucsc = "10") {
+        return 403;
+    }
+END_CONFIG
+```
+
+Make sure to reconfigure Gitlab as above.
+
+
 
 
 
