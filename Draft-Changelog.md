@@ -34,6 +34,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Fix lock-vs-unlink race in `safe_lock()` (#5537)
  * Log more about cache database state if files appear to be missing (#5084)
  * Toil docs for running CWL workflows now properly talk about `--writeLogs` and not `--logDir`. (#5538)
+ * Toil now correctly accesses the database when complaining that files have gone missing from its cache (#5084).
+ * Toil no longer deletes files uploaded with `writeGlobalFile` when a job finishes with the caching file store (#5562).
 
 
 
