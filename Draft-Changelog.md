@@ -19,6 +19,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### WDL
  * Ability to export files from WDL workflows after restart is now under test (#5247)
+ * The WDL quickstart example now specifies a WDL version and is covered by a test. (#5534)
 
 ### Kubernetes
 
@@ -36,6 +37,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil docs for running CWL workflows now properly talk about `--writeLogs` and not `--logDir`. (#5538)
  * Toil now correctly accesses the database when complaining that files have gone missing from its cache (#5084).
  * Toil no longer deletes files uploaded with `writeGlobalFile` when a job finishes with the caching file store (#5562).
+ * Toil CI tests will no longer fail because the encrypted byte we overwrite to test message authentication happened to have the value we overwrote it with. (#5521)
 
 
 
