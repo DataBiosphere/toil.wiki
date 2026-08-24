@@ -16,6 +16,9 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil now supports the `cwltool:Loop` extension (#4227)
  * `toil-cwl-runner --stats` now records resource usage from Docker containers so `toil stats` can read it. (#5477)
  * CWL job error logs are now reported for failing jobs even if the job's standard error is captured to a file. (#2994)
+ * Fix failing read of toildir in ValueFrom.eval_prep when `loadContents: true` (#5568)
+ * Load only the concerned step input contents when `loadContents: true`  (#5568)
+ * Support step input `loadContents: true` for File array (#5568)
 
 ### WDL
  * Ability to export files from WDL workflows after restart is now under test (#5247)
