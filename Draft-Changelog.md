@@ -42,6 +42,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil no longer deletes files uploaded with `writeGlobalFile` when a job finishes with the caching file store (#5562).
  * Toil CI tests will no longer fail because the encrypted byte we overwrite to test message authentication happened to have the value we overwrote it with. (#5521)
  * Make the PID status test wait on a controlled workflow instead of racing a short sort workflow. (#5232)
+ * `edit_distance` package is now required only by tests that really need it (#5573)
 
 
 
