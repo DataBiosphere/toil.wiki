@@ -7,6 +7,8 @@ The following items should be added to the changelog for the next Toil release, 
 ### Highlighted Features Added
 
  * Runtimes for slurm jobs can now be set using `--defaultWalltime` (#3037, #5502)
+ * Toil now supports `--doubleTime=True` flag for increasing the `walltime` of failing jobs (#5575)
+ * Toil documentation now suggests `--defaultWalltime` instead of `--slurmTime` (#5576)
 
 ### Breaking Changes
 
@@ -45,6 +47,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Make the PID status test wait on a controlled workflow instead of racing a short sort workflow. (#5232)
  * `edit_distance` package is now required only by tests that really need it (#5573)
  * Toil no longer crashes when restarting a Toil workflow from a different machine (#5544)
+
 
 
 
