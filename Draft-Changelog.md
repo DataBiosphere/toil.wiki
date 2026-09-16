@@ -47,6 +47,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Make the PID status test wait on a controlled workflow instead of racing a short sort workflow. (#5232)
  * `edit_distance` package is now required only by tests that really need it (#5573)
  * Toil no longer crashes when restarting a Toil workflow from a different machine (#5544)
+ * Toil history database now uses transactions properly for schema changes on Python <3.12. (#5579)
 
 
 
