@@ -48,6 +48,8 @@ The following items should be added to the changelog for the next Toil release, 
  * `edit_distance` package is now required only by tests that really need it (#5573)
  * Toil no longer crashes when restarting a Toil workflow from a different machine (#5544)
  * Toil history database now uses transactions properly for schema changes on Python <3.12. (#5579)
+  * The Slurm batch system no longer crashes the leader when `scontrol show job` output contains a job with newlines in its fields (#5583). **Note that it is not possible to properly parse Slurm output on the oldest Slurm version we need to support.** Malicious users on the same cluster can construct jobs that mislead Toil about the state of its own jobs.
+
 
 
 
