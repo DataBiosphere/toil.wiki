@@ -323,6 +323,35 @@ nginx['custom_gitlab_server_config'] = <<~'END_CONFIG'
     if ($is_blame_and_is_ucsc = "10") {
         return 403;
     }
+    # Only allow UCSC IP addresses to most places
+    # Leave the API accessible to Github web hooks
+    set $is_public 0;
+    if ($uri ~ "^/api/") {
+        # Github needs to deliver web hooks to the API
+        set $is_public 1;
+    }
+    if ($uri ~ "^/assets/") {
+        set $is_public 1;
+    }
+    if ($uri ~ "^/databiosphere/toil/-/pipelines/") {
+        set $is_public 1;
+    }
+    if ($uri ~ "^/databiosphere/toil/-/jobs/") {
+        set $is_public 1;
+    }
+    set $is_public_and_is_ucsc "${is_public}${is_ucsc}";
+    if ($is_public_and_is_ucsc = "00") {
+        return 403;
+    }
+    # Only allow UCSC IP addresses to the GraphQL endpoint
+    #set $is_graphql 0;
+    #if ($uri ~ "^/api/graphql") {
+    #    set $is_graphql 1;
+    #}
+    #set $is_graphql_and_is_ucsc "${is_graphql}${is_ucsc}";
+    #if ($is_graphql_and_is_ucsc = "10") {
+    #    return 403;
+    #}
 END_CONFIG
 ```
 
