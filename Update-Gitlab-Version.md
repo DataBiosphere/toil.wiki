@@ -333,10 +333,17 @@ nginx['custom_gitlab_server_config'] = <<~'END_CONFIG'
     if ($uri ~ "^/assets/") {
         set $is_public 1;
     }
+    if ($uri ~ "^/users/") {
+        set $is_public 1;
+    }
     if ($uri ~ "^/databiosphere/toil/-/pipelines/") {
         set $is_public 1;
     }
     if ($uri ~ "^/databiosphere/toil/-/jobs/") {
+        set $is_public 1;
+    }
+    if ($cookie_known_sign_in) {
+        # If the user smells signed in, say everything is "public"
         set $is_public 1;
     }
     set $is_public_and_is_ucsc "${is_public}${is_ucsc}";
