@@ -35,6 +35,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Bump [actions/checkout](https://github.com/actions/checkout) from 6 to 7. (#5541)
  * Toil Docker container is now based on Ubuntu 26.04. (#5524)
  * Toil appliance container again includes the `rev` binary needed on the host to pass CWL conformance tests (#5548)
+ * Toil now installs aventer-mesos debs individually instead of using the repo properly (#5586)
 
 ### Misc
  * Fixed comment spelling (#5530)
