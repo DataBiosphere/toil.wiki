@@ -9,6 +9,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Runtimes for slurm jobs can now be set using `--defaultWalltime` (#3037, #5502)
  * Toil now supports `--doubleTime=True` flag for increasing the `walltime` of failing jobs (#5575)
  * Toil documentation now suggests `--defaultWalltime` instead of `--slurmTime` (#5576)
+ * Added `--runDir`/`TOIL_RUN_DIR` to derive the job store, work dir, coordination dir, and container image cache locations under one directory. `--workDir`/`--coordinationDir` are now created automatically if missing. (#5516)
 
 ### Breaking Changes
 
