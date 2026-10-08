@@ -27,6 +27,7 @@ The following items should be added to the changelog for the next Toil release, 
 ### WDL
  * Ability to export files from WDL workflows after restart is now under test (#5247)
  * The WDL quickstart example now specifies a WDL version and is covered by a test. (#5534)
+ * Upgraded MiniWDL to 1.15, improving WDL 1.2 compatibility (#5377)
 
 ### Kubernetes
 
