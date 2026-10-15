@@ -24,6 +24,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Load only the concerned step input contents when `loadContents: true`  (#5568)
  * Support step input `loadContents: true` for File array (#5568)
  * Toil now checks CWL `when` conditionals on the leader before scheduling, so steps that evaluate false are never submitted to the real batch system. (#3990)
+ * Pass mutable=True to readGlobalFile as appropriate (#5648)
 
 ### WDL
  * Ability to export files from WDL workflows after restart is now under test (#5247)
@@ -54,6 +55,9 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil history database now uses transactions properly for schema changes on Python <3.12. (#5579)
  * The Slurm batch system no longer crashes the leader when `scontrol show job` output contains a job with newlines in its fields (#5583). **Note that it is not possible to properly parse Slurm output on the oldest Slurm version we need to support.** Malicious users on the same cluster can construct jobs that mislead Toil about the state of its own jobs.
  * `--cleanWorkDir=always` now cleans more aggressively. (#5084)
+ * Skip exporting some Makefile variables as it slows down Make (#5648)
+ * Skip autoapi on most of the tests (#5648)
+
 
 
 
