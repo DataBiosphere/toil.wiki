@@ -32,6 +32,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Upgraded MiniWDL to 1.15, improving WDL 1.2 compatibility (#5377)
 
 ### Kubernetes
+ * Use better type stubs for Kubernetes (#5650)
 
 ### Dependencies
  * Toil now uses an old version of the multi-arch support container in its CI Docker builds to work around https://github.com/tonistiigi/binfmt/issues/298 (#5536)
