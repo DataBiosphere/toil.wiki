@@ -10,6 +10,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil now supports `--doubleTime=True` flag for increasing the `walltime` of failing jobs (#5575)
  * Toil documentation now suggests `--defaultWalltime` instead of `--slurmTime` (#5576)
  * Added `--runDir`/`TOIL_RUN_DIR` to derive the job store, work dir, coordination dir, and container image cache locations under one directory. `--workDir`/`--coordinationDir` are now created automatically if missing. (#5516)
+ * Toil should no longer crash due to "missing" files in the cache on nodes that have previously had the cache shut down. (#5084)
 
 ### Breaking Changes
 
@@ -51,7 +52,8 @@ The following items should be added to the changelog for the next Toil release, 
  * `edit_distance` package is now required only by tests that really need it (#5573)
  * Toil no longer crashes when restarting a Toil workflow from a different machine (#5544)
  * Toil history database now uses transactions properly for schema changes on Python <3.12. (#5579)
-  * The Slurm batch system no longer crashes the leader when `scontrol show job` output contains a job with newlines in its fields (#5583). **Note that it is not possible to properly parse Slurm output on the oldest Slurm version we need to support.** Malicious users on the same cluster can construct jobs that mislead Toil about the state of its own jobs.
+ * The Slurm batch system no longer crashes the leader when `scontrol show job` output contains a job with newlines in its fields (#5583). **Note that it is not possible to properly parse Slurm output on the oldest Slurm version we need to support.** Malicious users on the same cluster can construct jobs that mislead Toil about the state of its own jobs.
+ * `--cleanWorkDir=always` now cleans more aggressively. (#5084)
 
 
 
