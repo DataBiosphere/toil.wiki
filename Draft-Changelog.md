@@ -58,6 +58,7 @@ The following items should be added to the changelog for the next Toil release, 
  * `--cleanWorkDir=always` now cleans more aggressively. (#5084)
  * Skip exporting some Makefile variables as it slows down Make (#5648)
  * Skip autoapi on most of the tests (#5648)
+ * Handle new node descriptions and update EC2 instance types (#5651)
 
 
 
