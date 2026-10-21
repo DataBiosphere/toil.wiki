@@ -96,6 +96,26 @@ Once this is done, you need to make sure `https://dockerhib-mirror.gi` is the `D
     sudo apt install qemu-user-binfmt
     ```
 
+## Solving Problems
+
+### The Disks Are Full
+
+If you see jobs failing with complaints from Toil about disk space, like:
+
+`FAILED vgci/vgci.py::VGCITest::test_sim_chr21_snp1kg - toil.batchSystems.abstractBatchSystem.InsufficientSystemResources: The job 'run_make_haplo_thread_graphs' kind-run_make_haplo_thread_graphs/instance-nlxmmumr v1 is requesting 2147483648 bytes of disk for temporary space, more than the maximum of 1600675840 bytes of disk that SingleMachineBatchSystem was configured with, or enforced by --maxDisk. Try setting/changing the toil option "--workDir" or changing the base temporary directory by setting TMPDIR. Scale is set to 1.
+`
+
+Then you might have left-behind job containers and their volumes taking up all the disk space on the runner. Each job can need something like 20G of space, so even if the runner seems to have about 60G of space or so available, that can be too little.
+
+To clear old containers and then detached volumes:
+
+```
+sudo docker container prune
+sudo docker volume prune -a
+```
+
+TODO: This will also delete actual cache volumes that are meant to persist between jobs, if they are not actively in use. We should work out how not to do that, or if the Gitlab runner will get upset by the cache emptying itself.
+
 # Old Fixed-size Openstack Setup
 
 Since we got rid of our Kubernetes cluster (which was also on AWS and so still expensive), we now use a fixed-size collection of Gitlab runners living on our Openstack cluster, which we bought already.
