@@ -38,6 +38,41 @@ See also:
 * [[Gitlab Object Storage]], for how Gitlab stores its artifacts and caches
 * [[Renew Gitlab License]], for how and when to renew the Gitlab license
 
+# Automatic Updates
+
+Since Gitlab is in the practice of having critical emergency immediately required security patches at unpredictable times, we now have an automatic-update script installed at `/root/auto-upgrade-gitlab.sh` that will update Gitlab by one release every time its cronjob runs.
+
+```
+#!/usr/bin/env bash
+# auto-upgrade-gitlab.sh: Upgrade Gitlab by one version if a new version is available.
+set -e
+
+# Stop if another copy is running
+exec 4<>/var/lock/auto-upgrade-gitlab
+flock -n 4 || (echo 1>&2 "Upgrade already in progress" ; exit 0)
+
+# Get the next available Gitlab version, or an empty string if we have the latest version
+NEXT_VERSION="$(apt-cache policy gitlab-ee | tail -n+5 | grep -B2 -A0 '\*\*\*' | grep -v '\*\*\*' | head -n1 | sed 's/^ *//' | cut -f1 -d' ')"
+
+if [[ -z "${NEXT_VERSION}" ]] ; then
+    # We don't know a new version already, but there might be one
+    echo 1>&2 "Checking for newer Gitlab version"
+    apt-get update || true
+    NEXT_VERSION="$(apt-cache policy gitlab-ee | tail -n+5 | grep -B2 -A0 '\*\*\*' | grep -v '\*\*\*' | head -n1 | sed 's/^ *//' | cut -f1 -d' ')"
+fi
+
+if [[ -z "${NEXT_VERSION}" ]] ; then
+    echo 1>&2 "Gitlab already up to date"
+    exit 0
+fi
+
+echo 1>&2 "Upgrading Gitlab to ${NEXT_VERSION}"
+apt-get install gitlab-ee="${NEXT_VERSION}" && \
+    gitlab-ctl reconfigure && \
+    gitlab-ctl restart && \
+    gitlab-ctl restart redis
+echo 1>&2 "Upgraded Gitlab"
+```
 
 # Doing Updates
 Updating gitlab for ucsc-ci.com:
