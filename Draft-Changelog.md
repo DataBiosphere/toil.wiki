@@ -5,6 +5,7 @@ The following items should be added to the changelog for the next Toil release, 
 ## Changelog
 
 ### Highlighted Features Added
+* Toil no longer crashes when submitting jobs to Grid Engine, Torque or LSF (#5577)
 
 ### Breaking Changes
 
