@@ -22,5 +22,6 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil can no longer have undefined pytest markers in its testing system (#5674)
  * More test fixes that enable more of the Toil tests to be run as part of the Debian packaging (#5678)
  * Toil now prints `log_to_leader` messages sorted and timestamped by creation time, within a batch (#5656)
+ * Many typos fixed; `codespell` will now be used to prevent future typos (#5677)
 
 Thank you to our contributors: 
