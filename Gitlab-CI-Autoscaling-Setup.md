@@ -75,7 +75,21 @@ Once this is done, you need to make sure `https://dockerhib-mirror.gi` is the `D
     systemctl daemon-reload
     ```
 
-7. Configure `unattended-upgrades`. It is installed and enabled by default, but it will not reboot the system to load new kernels. Tell it to do so:
+7. Configure cleanup of left-behind containers at startup. When the VM reboots unexpectedly, stopped containers are left behind, including large scratch Docker volumes, that the Gitlab runner does not clean up on startup. Add another drop-in to clean these up when the Gitlab service is starting:
+    ```
+    cat >/etc/systemd/system/gitlab-runner.service.d/cleanup.conf <<'EOF'
+    [Service]
+    # Get rid of containers left behind after a reboot
+    ExecStartPre=docker container prune -f
+    # Get rid of volumes left behind after a reboot.
+    # This is needed to get rid of scratch volumes from previous jobs, but also
+    # includes cache volumes.
+    ExecStartPre=docker volume prune -a -f
+    EOF
+    systemctl daemon-reload
+    ```
+
+8. Configure `unattended-upgrades`. It is installed and enabled by default, but it will not reboot the system to load new kernels. Tell it to do so:
     ```
     cat >>/etc/apt/apt.conf.d/50unattended-upgrades <<'EOF'
     Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
@@ -87,7 +101,7 @@ Once this is done, you need to make sure `https://dockerhib-mirror.gi` is the `D
     ```
     These reboots *should* then wait for the Gitlab runner to drain the host of jobs.
 
-8. Configure ARM emulation. Since these runners run multiple jobs at once, from different projects, we can't let each project use a pinned version of https://github.com/tonistiigi/binfmt like we used to do. Instead, we set up ARM emulation at the host level, so it gets registered at every boot. To uninstall any other registered emulators from old CI runs, you can run:
+9. Configure ARM emulation. Since these runners run multiple jobs at once, from different projects, we can't let each project use a pinned version of https://github.com/tonistiigi/binfmt like we used to do. Instead, we set up ARM emulation at the host level, so it gets registered at every boot. To uninstall any other registered emulators from old CI runs, you can run:
     ```
     sudo docker run --privileged --rm tonistiigi/binfmt --uninstall qemu-*
     ```
