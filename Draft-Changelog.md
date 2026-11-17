@@ -11,6 +11,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### CWL
  * CWL: a step reading a `cwltool:Loop` step's output now runs after the loop's last iteration instead of failing on an unresolved promise. (#5671)
+ * CWL MPI test: only use standard library Python modules. (#5681)
 
 ### WDL
 
