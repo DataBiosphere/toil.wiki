@@ -26,5 +26,6 @@ The following items should be added to the changelog for the next Toil release, 
  * More test fixes that enable more of the Toil tests to be run as part of the Debian packaging (#5678)
  * Toil now prints `log_to_leader` messages sorted and timestamped by creation time, within a batch (#5656)
  * Many typos fixed; `codespell` will now be used to prevent future typos (#5677)
+ * Toil contributing docs now cover linting and focus on testing changed code. (#5572)
 
 Thank you to our contributors: 
