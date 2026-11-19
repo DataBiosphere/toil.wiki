@@ -6,6 +6,7 @@ The following items should be added to the changelog for the next Toil release, 
 
 ### Highlighted Features Added
 * Toil no longer crashes when submitting jobs to Grid Engine, Torque or LSF (#5577)
+* The file job store no longer kills the workflow with "Stats and logging thread has quit" if its stats/inbox directory is deleted out from under it, as a scratch filesystem purge can do. (#5679)
 
 ### Breaking Changes
 
