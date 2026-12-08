@@ -30,5 +30,6 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil now prints `log_to_leader` messages sorted and timestamped by creation time, within a batch (#5656)
  * Many typos fixed; `codespell` will now be used to prevent future typos (#5677)
  * Toil contributing docs now cover linting and focus on testing changed code. (#5572)
+ * AWS: Fix test collection when optional CWL dependencies are not installed (#5738)
 
 Thank you to our contributors: 
