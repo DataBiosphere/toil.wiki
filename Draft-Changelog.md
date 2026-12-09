@@ -31,5 +31,6 @@ The following items should be added to the changelog for the next Toil release, 
  * Many typos fixed; `codespell` will now be used to prevent future typos (#5677)
  * Toil contributing docs now cover linting and focus on testing changed code. (#5572)
  * AWS: Fix test collection when optional CWL dependencies are not installed (#5738)
+ * Tolerate S3-compatible object stores that do not implement bucket tagging, public access block, ownership controls, or bucket encryption configuration (#5723)
 
 Thank you to our contributors: 
