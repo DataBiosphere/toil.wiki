@@ -33,5 +33,6 @@ The following items should be added to the changelog for the next Toil release, 
  * AWS: Fix test collection when optional CWL dependencies are not installed (#5738)
  * Tolerate S3-compatible object stores that do not implement bucket tagging, public access block, ownership controls, or bucket encryption configuration (#5723)
  * Jobs are no longer chained into their predecessor's allocation when their accelerator requirements differ. (#5740)
+ * Add script to clean up quay.io. (#3772)
 
 Thank you to our contributors: 
