@@ -34,5 +34,7 @@ The following items should be added to the changelog for the next Toil release, 
  * Tolerate S3-compatible object stores that do not implement bucket tagging, public access block, ownership controls, or bucket encryption configuration (#5723)
  * Jobs are no longer chained into their predecessor's allocation when their accelerator requirements differ. (#5740)
  * Add script to clean up quay.io. (#3772)
+ * Enable importing more tests without requiring optional dependencies (#5684)
+ * Avoid using deprecated functions names ourselves (#5684)
 
 Thank you to our contributors: 
