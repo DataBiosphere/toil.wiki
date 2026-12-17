@@ -23,6 +23,8 @@ The following items should be added to the changelog for the next Toil release, 
  * Toil now accepts `kubernetes.client.exceptions.ServiceException` as indicating the metrics service is not available
 
 ### Dependencies
+ * Toil now requires Python 3.11 or newer, and the `mesos` extra no longer installs `pymesos` (#5626)
+
 
 ### Misc
  * Toil can no longer have undefined pytest markers in its testing system (#5674)
